@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/utilities.css" />
   <link rel="stylesheet" href="assets/css/hero.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
 
   <!-- Schema.org Structured Data (SEO & GEO) -->
   <script type="application/ld+json">
@@ -66,7 +67,21 @@
         { "@type": "Place", "name": "المنصورة" },
         { "@type": "Place", "name": "دمياط" },
         { "@type": "Place", "name": "السواحل" }
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "خدمات نقل وتغليف الأثاث",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "نقل أثاث الشقق والفيلات" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ونش رفع الأثاث الهيدروليكي" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "التغليف الشامل للأثاث والأجهزة" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "فك وتركيب الأثاث بواسطة نجارين" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "فك وتركيب الأجهزة الكهربائية والتكييفات" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "نقل المكاتب والشركات" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "تخزين الأثاث الآمن" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "نقل القطع الثقيلة والحساسة" } }
+        ]
+      }
     }
   </script>
 </head>
@@ -327,18 +342,345 @@
       </div>
     </section>
 
-    <!-- Compact Phase 4 Review Bridge (Removed when Phases 5–7 sections land) -->
-    <section class="section section--ivory" style="padding-top: 0;">
+    <!-- 5. Services Showcase (8 Complete Services) -->
+    <section id="services" class="section section--ivory" aria-labelledby="services-heading">
       <div class="container">
-        <div class="phase-bridge">
-          <div>
-            <span class="eyebrow mb-2">المرحلة 4 مكتملة</span>
-            <h3 class="mb-0">الهيدر + الإنترو والهيرو + جسر التسعير العائم + شريط الثقة</h3>
-            <p class="text-sm mb-0">تم ربط الجسر بواتساب <strong>01030058104</strong> بكل المناطق الـ 13 والمحافظات الـ 6 تلقائيًا.</p>
+        <div class="section-header section-header--start">
+          <span class="eyebrow">✦ خدمات متكاملة من الباب للباب</span>
+          <h2 id="services-heading" class="section-title">كل ما تحتاجه لنقل أثاثك بأمان كامل</h2>
+          <p class="section-subtitle">
+            من الفك والتغليف والرفع بالونش الهيدروليكي وحتى إعادة التركيب في المكان الجديد — فريق متكامل يخلّصلك النقلة في نفس اليوم بدون تعب.
+          </p>
+        </div>
+
+        <!-- Top 2x2 Featured Visual Services -->
+        <div class="grid-2">
+          <article class="service-visual-card">
+            <div class="service-visual-card__media">
+              <span class="service-visual-card__tag">الأكثر طلبًا</span>
+              <img
+                src="assets/images/optimized/winch-compound-villa.webp"
+                alt="نقل أثاث شقق وفيلات داخل كمبوند سكني بالقاهرة الجديدة"
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="service-visual-card__body">
+              <h3 class="service-visual-card__title">نقل أثاث الشقق والفيلات</h3>
+              <p class="service-visual-card__desc">
+                نقل من الباب للباب داخل القاهرة الكبرى والكمبوندات والمحافظات بسيارات صندوق مغلقة ومبطنة، مع حماية كاملة للمداخل وتشطيبات الشقق الجديدة.
+              </p>
+              <div class="service-visual-card__footer">
+                <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لخدمة نقل أثاث شقة / فيلا." data-track-label="service_apartments_wa">
+                  <span>استفسر عبر واتساب</span>
+                  <span aria-hidden="true">←</span>
+                </a>
+                <span class="badge badge--subtle">سيارات مغلقة</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-visual-card">
+            <div class="service-visual-card__media">
+              <span class="service-visual-card__tag">صور حقيقية</span>
+              <img
+                src="assets/images/optimized/winch-highrise-tower-red.webp"
+                alt="ونش رفع أثاث هيدروليكي يصل للأدوار المرتفعة أمام برج سكني"
+                width="1000"
+                height="1331"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="service-visual-card__body">
+              <h3 class="service-visual-card__title">ونش رفع الأثاث الهيدروليكي</h3>
+              <p class="service-visual-card__desc">
+                رفع وتنزيل آمن للأدوار المرتفعة والسلالم الضيقة بأوناش هيدروليكية حديثة تمنع أي احتكاك أو خدش للموبيليا والأجهزة الكبيرة.
+              </p>
+              <div class="service-visual-card__footer">
+                <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لخدمة ونش رفع الأثاث." data-track-label="service_winch_wa">
+                  <span>اطلب الونش عبر واتساب</span>
+                  <span aria-hidden="true">←</span>
+                </a>
+                <span class="badge badge--gold-light">للأدوار العليا</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-visual-card">
+            <div class="service-visual-card__media">
+              <span class="service-visual-card__tag">حماية قصوى</span>
+              <img
+                src="assets/images/editorial/service-packing.webp"
+                alt="تغليف أثاث وأجهزة بالكرتون والبابلز والاسترتش"
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="service-visual-card__body">
+              <h3 class="service-visual-card__title">التغليف الشامل للأثاث والأجهزة</h3>
+              <p class="service-visual-card__desc">
+                تغليف احترافي بالبابلز والاسترتش والكرتون المقوى والبطاطين لحماية الزجاج، الشاشات، الثلاجات، والتحف ضد الصدمات والأتربة خاصة في السفر للمحافظات.
+              </p>
+              <div class="service-visual-card__footer">
+                <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن خدمة التغليف الشامل للأثاث." data-track-label="service_packing_wa">
+                  <span>استفسر عبر واتساب</span>
+                  <span aria-hidden="true">←</span>
+                </a>
+                <span class="badge badge--subtle">تغليف مزدوج للسفر</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-visual-card">
+            <div class="service-visual-card__media">
+              <span class="service-visual-card__tag">نجارين متخصصين</span>
+              <img
+                src="assets/images/editorial/service-carpentry.webp"
+                alt="نجار متخصص يفك ويركب دولاب غرفة نوم داخل شقة حديثة"
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="service-visual-card__body">
+              <h3 class="service-visual-card__title">فك وتركيب الأثاث بواسطة نجارين</h3>
+              <p class="service-visual-card__desc">
+                نجارون محترفون لفك وتركيب غرف النوم المودرن والكلاسيك، أثاث إيكيا، المطابخ، والستائر بأدوات حديثة وحفاظ تام على المسامير والإكسسوارات.
+              </p>
+              <div class="service-visual-card__footer">
+                <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن خدمة فك وتركيب الأثاث (نجارين)." data-track-label="service_carpentry_wa">
+                  <span>استفسر عبر واتساب</span>
+                  <span aria-hidden="true">←</span>
+                </a>
+                <span class="badge badge--subtle">إيكيا ومودرن</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom 4-Column Additional Core Services -->
+        <h3 class="services-subhead">خدمات متخصصة إضافية</h3>
+        <div class="grid-4">
+          <article class="service-compact-card">
+            <div class="service-compact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h4 class="service-compact-card__title">الأجهزة والتكييفات</h4>
+            <p class="service-compact-card__desc">فك وتركيب ونقل التكييفات والثلاجات والغسالات والبوتاجازات بعناية كاملة وتجهيزها للتشغيل.</p>
+            <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن نقل وفك وتركيب أجهزة وتكييفات." data-track-label="service_ac_wa">
+              <span>اطلب عبر واتساب</span><span aria-hidden="true">←</span>
+            </a>
+          </article>
+
+          <article class="service-compact-card">
+            <div class="service-compact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <h4 class="service-compact-card__title">نقل المكاتب والشركات</h4>
+            <p class="service-compact-card__desc">نقل منظم للمقرات الإدارية والعيادات بالترقيم الكامل للأجهزة والملفات دون تعطيل العمل.</p>
+            <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن نقل مكتب أو شركة." data-track-label="service_office_wa">
+              <span>اطلب عبر واتساب</span><span aria-hidden="true">←</span>
+            </a>
+          </article>
+
+          <article class="service-compact-card">
+            <div class="service-compact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                <path d="m3.3 7 8.7 5 8.7-5"></path>
+                <path d="M12 22V12"></path>
+              </svg>
+            </div>
+            <h4 class="service-compact-card__title">تخزين الأثاث الآمن</h4>
+            <p class="service-compact-card__desc">تغليف وحفظ الأثاث لفترات مؤقتة أو طويلة أثناء التشطيب أو السفر في أماكن آمنة ونظيفة.</p>
+            <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن خدمة تخزين الأثاث." data-track-label="service_storage_wa">
+              <span>اطلب عبر واتساب</span><span aria-hidden="true">←</span>
+            </a>
+          </article>
+
+          <article class="service-compact-card">
+            <div class="service-compact-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h4 class="service-compact-card__title">القطع الثقيلة والحساسة</h4>
+            <p class="service-compact-card__desc">تعامل خاص مع الرخام، البيانو، الخزن الحديدية، النجف، والتحف واللوحات الكبيرة.</p>
+            <a href="#" class="service-action-link" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار عن نقل قطع ثقيلة أو حساسة." data-track-label="service_heavy_wa">
+              <span>اطلب عبر واتساب</span><span aria-hidden="true">←</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Al-Assema + Dark VIP Spotlight (7/5 Split) -->
+    <section id="why-us" class="section section--surface" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="grid-split">
+          <!-- 7 Columns: Core Differentiators -->
+          <div class="why-panel">
+            <div class="section-header section-header--start mb-0">
+              <span class="eyebrow">✦ لماذا يختار العملاء شركة العاصمة؟</span>
+              <h2 id="why-heading" class="section-title">خبرة 12 سنة تحل أكبر مشاكل نقل العفش في مصر</h2>
+              <p class="section-subtitle mb-0">
+                بدل الوعود العشوائية والخصومات الوهمية، بنركز على اللي يهمك فعلًا يوم النقل: الأمان، الموعد المظبوط، والسعر النهائي الواضح.
+              </p>
+            </div>
+
+            <div class="grid-2">
+              <article class="why-card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <h3 class="why-card__title">سعر نهائي بدون مفاجآت</h3>
+                <p class="why-card__desc">بنتفق على كل التفاصيل والتكلفة النهائية قبل التحرك — مفيش أي زيادات أو مصاريف مخفية يوم النقل.</p>
+              </article>
+
+              <article class="why-card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                    <path d="M9 22v-4h6v4"></path>
+                    <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01"></path>
+                  </svg>
+                </div>
+                <h3 class="why-card__title">خبرة بتصاريح الكمبوندات</h3>
+                <p class="why-card__desc">جاهزون بقواعد دخول السيارات والعمال في التجمع الخامس ومدينتي والرحاب والشروق والشيخ زايد مع حماية التشطيبات.</p>
+              </article>
+
+              <article class="why-card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <h3 class="why-card__title">موعد 8 صباحًا وبدون إجازات</h3>
+                <p class="why-card__desc">شغالين طوال أيام الأسبوع حتى الجمعة والإجازات الرسمية وفي أي وقت يناسبك — ونرشح البداية 8 صباحًا لإنهاء النقلة بهدوء.</p>
+              </article>
+
+              <article class="why-card">
+                <div class="why-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                </div>
+                <h3 class="why-card__title">سيارات مغلقة وأوناش حديثة</h3>
+                <p class="why-card__desc">سيارات صندوق مجهزة تحمي العفش من الشمس والأتربة والأمطار على الطرق السريعة، مع أوناش هيدروليك للأدوار الشاهقة.</p>
+              </article>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="media-showcase.html" class="btn btn--outline btn--sm">مراجعة الصور والريل</a>
-            <a href="design-system.html" class="btn btn--dark btn--sm">الديزاين سيستم</a>
+
+          <!-- 5 Columns: Dark VIP Spotlight Card -->
+          <aside class="card--vip vip-card-full" aria-label="باقة النقل الشامل VIP">
+            <div>
+              <span class="eyebrow eyebrow--dark mb-4">باقة VIP • سلّمنا المفتاح</span>
+              <h3>انقل بيتك بالكامل بدون ما تشيل هم</h3>
+              <p class="text-sm">
+                مناسبة للفيلات، الشقق الجديدة، الكمبوندات، والنقل بين المحافظات — إحنا بنشيل عنك اليوم بالكامل من أول مسمار لآخر كرتونة.
+              </p>
+              <ul class="vip-list">
+                <li><span class="vip-list__star" aria-hidden="true">✦</span><span>فك وتركيب كامل للغرف والمطابخ والستائر بواسطة نجارين محترفين</span></li>
+                <li><span class="vip-list__star" aria-hidden="true">✦</span><span>تغليف شامل بالبابلز والاسترتش والكرتون المقوى والبطاطين</span></li>
+                <li><span class="vip-list__star" aria-hidden="true">✦</span><span>فك وتركيب الأجهزة الكهربائية والتكييفات بأمان</span></li>
+                <li><span class="vip-list__star" aria-hidden="true">✦</span><span>ونش هيدروليك مخصص للأدوار العالية والمداخل الضيقة</span></li>
+                <li><span class="vip-list__star" aria-hidden="true">✦</span><span>ترتيب كامل داخل سيارات مغلقة وتسليم بعد مراجعتك لكل قطعة</span></li>
+              </ul>
+            </div>
+
+            <div class="flex-col gap-3">
+              <a href="#" class="btn btn--gold btn--lg btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تفاصيل وتسعير باقة النقل الشامل (سلّمنا المفتاح)." data-track-label="vip_card_wa">
+                <span>استفسر عن الباقة الشاملة عبر واتساب</span>
+                <span aria-hidden="true">←</span>
+              </a>
+              <div class="text-xs text-center" style="color: var(--text-on-dark-dim);">
+                تقدر تبعت صور أو فيديو سريع للعفش ونرد عليك خلال دقائق
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 4-Step Process & Transparent Pricing Factors -->
+    <section id="process" class="section section--subtle" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header section-header--start">
+          <span class="eyebrow">✦ خطوات واضحة بدون تعقيد</span>
+          <h2 id="process-heading" class="section-title">إزاي بتتم النقلة مع شركة العاصمة؟</h2>
+          <p class="section-subtitle">أربع خطوات بسيطة تخليك تنقل من غير توتر ولا إضاعة وقت في مكالمات طويلة.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="process-step__num">01</span>
+            <h3 class="process-step__title">تواصل واستفسار فوري</h3>
+            <p class="process-step__desc">ابعتلنا المنطقة والدور ونوع الوحدة من نموذج التسعير أو مباشرة على واتساب <span class="phone-ltr">01030058104</span>.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">02</span>
+            <h3 class="process-step__title">تسعير نهائي بدون تعطيلك</h3>
+            <p class="process-step__desc">أغلب النقلات بتتسعر بالصور أو فيديو سريع للعفش — والمعاينة متاحة فقط عند الحاجة للفيلات أو الشركات الكبيرة.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">03</span>
+            <h3 class="process-step__title">وصول الفريق في الموعد</h3>
+            <p class="process-step__desc">بنوصل في الميعاد المتفق عليه (المفضل 8 صباحًا) مع النجارين وخامات التغليف والونش والسيارة المغلقة.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="process-step__num">04</span>
+            <h3 class="process-step__title">نقل وتركيب وتسليم</h3>
+            <p class="process-step__desc">بنركّب كل الغرف والأجهزة في مكانها الجديد وما بنمشيش غير بعد مراجعتك الكاملة ورضاك عن الشغل.</p>
+          </article>
+        </div>
+
+        <!-- Transparent Pricing Factors (No Fake Fixed Prices) -->
+        <div class="pricing-transparency" aria-label="كيف يتم تحديد سعر نقل الأثاث">
+          <div>
+            <span class="eyebrow mb-2">✦ الشفافية في التسعير</span>
+            <h3 class="mb-2">ليه مفيش أسعار ثابتة على الموقع؟ وإزاي بيتحدد سعرك؟</h3>
+            <p class="text-sm mb-0">
+              بدل ما نحط أسعار تقريبية أو «خصومات وهمية» تتغير يوم النقل، بنديك <strong>سعر نهائي حقيقي ومظبوط</strong> بناءً على تفاصيل شقتك الفعلية:
+            </p>
+            <div class="pricing-factors">
+              <span class="pricing-factor-pill"><span class="pricing-factor-pill__dot"></span>المسافة والمنطقة</span>
+              <span class="pricing-factor-pill"><span class="pricing-factor-pill__dot"></span>كمية العفش وعدد الغرف</span>
+              <span class="pricing-factor-pill"><span class="pricing-factor-pill__dot"></span>رقم الدور ووجود أسانسير</span>
+              <span class="pricing-factor-pill"><span class="pricing-factor-pill__dot"></span>الحاجة لونش رفع</span>
+              <span class="pricing-factor-pill"><span class="pricing-factor-pill__dot"></span>الفك والتركيب والتغليف</span>
+            </div>
+          </div>
+
+          <div class="pricing-transparency__actions">
+            <p class="text-sm mb-0 font-bold" style="color: var(--text-primary);">
+              مش كل الشغل محتاج معاينة — ابعت فيديو سريع على واتساب وخد سعرك النهائي فورًا.
+            </p>
+            <a href="#quick-quote" class="btn btn--dark btn--block">اطلب تسعيرك من النموذج السريع ↑</a>
+            <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، هبعتلكم صور / فيديو سريع للعفش لمعرفة السعر النهائي." data-track-label="pricing_box_wa">
+              ابعت فيديو العفش على واتساب
+            </a>
           </div>
         </div>
       </div>
