@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شركة العاصمة لنقل الأثاث | خبرة +12 سنة بالقاهرة الكبرى والمحافظات</title>
-  <meta name="description" content="شركة العاصمة لنقل وتغليف وفك وتركيب الأثاث وونش الرفع الهيدروليكي في المقطم والتجمع الخامس ومدينتي والرحاب وأكتوبر والشيخ زايد والمحافظات. متاح يوميًا بدون إجازات." />
+  <meta name="theme-color" content="#14161A" />
+  <title>شركة العاصمة لنقل الأثاث | نقل وتغليف وونش رفع بالقاهرة الكبرى والمحافظات</title>
+  <meta name="description" content="شركة العاصمة لنقل الأثاث بخبرة أكثر من 12 سنة منذ 2014. نقل شقق وفيلات ومكاتب، فك وتركيب، تغليف شامل، وونش رفع هيدروليكي في المقطم والتجمع الخامس ومدينتي والرحاب وأكتوبر والشيخ زايد والمحافظات. متاح يوميًا بدون إجازات." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="شركة العاصمة لنقل الأثاث — خبرة +12 سنة بالقاهرة الكبرى والمحافظات" />
+  <meta property="og:description" content="نقل أثاث بمستوى فندقي من الباب للباب بدون خدش واحد. ونش هيدروليك، فك وتركيب وتغليف شامل، والتزام بموعد 8 صباحًا يوميًا بدون إجازات." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:image" content="assets/images/editorial/hero-compound-lift.webp" />
+
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preload" as="image" href="assets/images/editorial/hero-compound-lift.webp" fetchpriority="high" />
 
   <!-- Approved Arabic Typography: IBM Plex Sans Arabic + Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,14 +27,56 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+
+  <!-- Schema.org Structured Data (SEO & GEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MovingCompany",
+      "name": "شركة العاصمة لنقل الأثاث",
+      "description": "شركة متخصصة في نقل وتغليف وفك وتركيب الأثاث وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات بخبرة تتجاوز 12 عامًا.",
+      "foundingDate": "2014",
+      "telephone": "+201030058104",
+      "openingHours": "Mo-Su 00:00-23:59",
+      "image": "assets/images/editorial/hero-compound-lift.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "المقطم",
+        "addressRegion": "القاهرة",
+        "addressCountry": "EG"
+      },
+      "areaServed": [
+        { "@type": "Place", "name": "المقطم" },
+        { "@type": "Place", "name": "التجمع الخامس" },
+        { "@type": "Place", "name": "التجمع الأول" },
+        { "@type": "Place", "name": "مدينتي" },
+        { "@type": "Place", "name": "الرحاب" },
+        { "@type": "Place", "name": "الشروق" },
+        { "@type": "Place", "name": "العاصمة الإدارية" },
+        { "@type": "Place", "name": "المعادي" },
+        { "@type": "Place", "name": "زهراء المعادي" },
+        { "@type": "Place", "name": "مدينة نصر" },
+        { "@type": "Place", "name": "حلوان" },
+        { "@type": "Place", "name": "6 أكتوبر" },
+        { "@type": "Place", "name": "الشيخ زايد" },
+        { "@type": "Place", "name": "الإسكندرية" },
+        { "@type": "Place", "name": "السويس" },
+        { "@type": "Place", "name": "الإسماعيلية" },
+        { "@type": "Place", "name": "المنصورة" },
+        { "@type": "Place", "name": "دمياط" },
+        { "@type": "Place", "name": "السواحل" }
+      ]
+    }
+  </script>
 </head>
 <body class="has-mobile-bar">
   <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Dark Executive Header (#14161A) -->
+  <!-- 1. Dark Executive Navbar (#14161A) -->
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="brand-lockup">
+      <a href="index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
         <img src="assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
@@ -33,19 +85,23 @@
       </a>
 
       <nav class="nav-links" aria-label="القائمة الرئيسية">
-        <a href="index.html" class="is-active">الرئيسية</a>
-        <a href="design-system.html">الديزاين سيستم</a>
+        <a href="#services">الخدمات</a>
+        <a href="#why-us">لماذا العاصمة</a>
+        <a href="media-showcase.html">أعمالنا</a>
+        <a href="#areas">المناطق</a>
+        <a href="#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
         <a href="tel:+201030058104" class="header-phone" data-call-link data-track-label="header_call">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.34 1.7.65 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.22a2 2 0 0 1 2.11-.45c.8.31 1.64.53 2.5.65A2 2 0 0 1 22 16.92z"></path>
+          </svg>
           <span class="phone-ltr">01030058104</span>
         </a>
-        <a href="#" class="btn btn--gold btn--sm" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج عرض سعر فوري." data-track-label="header_quote">
-          عرض سعر فوري
-        </a>
+        <a href="#quick-quote" class="btn btn--gold btn--sm">عرض سعر فوري</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -55,7 +111,7 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__backdrop" data-drawer-close></div>
     <aside class="mobile-drawer__panel" aria-label="القائمة الجانبية">
@@ -67,71 +123,229 @@
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="design-system.html">الديزاين سيستم — الهجين الفخم</a>
+        <a href="#quick-quote">اطلب تسعير فوري</a>
+        <a href="#services">الخدمات</a>
+        <a href="#why-us">لماذا شركة العاصمة</a>
+        <a href="media-showcase.html">أعمالنا والصور الحقيقية</a>
+        <a href="#areas">المناطق والمحافظات</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+        <a href="design-system.html">الديزاين سيستم</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
-        <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link><span class="phone-ltr">01030058104</span></a>
-        <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
+        <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link data-track-label="drawer_call">
+          اتصال مباشر: <span class="phone-ltr">01030058104</span>
+        </a>
+        <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج تسعير لنقل عفش." data-track-label="drawer_wa">
+          محادثة واتساب فورية
+        </a>
       </div>
     </aside>
   </div>
 
-  <!-- Phase 2 Foundation Placeholder (Hybrid Executive) -->
   <main id="main-content">
-    <section class="section section--dark">
+    <!-- 2. Executive Hero Section (12-Column Split on Obsidian Gradient) -->
+    <section class="hero" aria-label="مقدمة شركة العاصمة لنقل الأثاث">
       <div class="container">
-        <div class="flex-col gap-6" style="max-width: 720px;">
-          <span class="eyebrow eyebrow--dark">المرحلة 2 • الهجين الفخم (Hybrid Executive)</span>
-          <h1 style="font-size: var(--text-display);">
-            شركة العاصمة <span class="text-gold-light">لنقل الأثاث</span>
-          </h1>
-          <p class="section-subtitle">
-            تم تطبيق ألوان <strong>الهجين الفخم</strong> (الفحمي الداكن <code>#14161A</code>، العاجي الدافئ <code>#F9F9F7</code>، والذهبي المطفي <code>#C89B3C</code>) على اللوجو المعتمد (المقترح ج) والديزاين سيستم بالكامل مع خطي <strong>IBM Plex Sans Arabic</strong> و<strong>Tajawal</strong>.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <a href="design-system.html" class="btn btn--gold btn--lg">استعرض الديزاين سيستم كاملًا</a>
-            <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج تسعير لنقل عفش." data-track-label="foundation_wa">
-              واتساب فوري
-            </a>
-            <a href="tel:+201030058104" class="btn btn--outline-dark btn--lg" data-call-link data-track-label="foundation_call">
-              اتصل: <span class="phone-ltr">01030058104</span>
-            </a>
+        <div class="hero__grid">
+          <!-- Copy Column (7 cols) -->
+          <div class="hero__content">
+            <span class="eyebrow eyebrow--dark">
+              <span aria-hidden="true">✦</span>
+              <span>خبرة +12 سنة منذ 2014 • المقطم • القاهرة الكبرى والمحافظات</span>
+            </span>
+
+            <h1 class="hero__title">
+              نقل أثاث بمستوى فندقي…
+              <span class="hero__title-accent">من الباب للباب بدون خدش واحد</span>
+            </h1>
+
+            <p class="hero__lead">
+              خدمة شاملة للشقق والفيلات والمكاتب تشمل الفك والتركيب، التغليف الكامل، وأوناش الرفع الهيدروليكية للأدوار المرتفعة. نعرف نظام الكمبوندات والتصاريح في التجمع الخامس ومدينتي والرحاب والشيخ زايد — ونلتزم بموعد 8 صباحًا يوميًا بدون إجازات.
+            </p>
+
+            <div class="hero__ctas">
+              <a href="#quick-quote" class="btn btn--gold btn--lg">
+                <span>اطلب تسعير فوري</span>
+                <span aria-hidden="true">←</span>
+              </a>
+              <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج عرض سعر لنقل عفش." data-track-label="hero_wa">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.57.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.26.1 1.66.78 1.95.92.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>واتساب فوري</span>
+              </a>
+              <a href="tel:+201030058104" class="btn btn--outline-dark btn--lg" data-call-link data-track-label="hero_call">
+                <span>اتصل:</span>
+                <span class="phone-ltr">01030058104</span>
+              </a>
+            </div>
+
+            <div class="hero__highlights" aria-label="أهم المميزات">
+              <span class="hero__highlight-item">
+                <span class="hero__highlight-icon" aria-hidden="true">✓</span>
+                <span>سعر نهائي واضح بدون مفاجآت</span>
+              </span>
+              <span class="hero__highlight-item">
+                <span class="hero__highlight-icon" aria-hidden="true">✓</span>
+                <span>متاح الجمعة والإجازات الرسمية</span>
+              </span>
+              <span class="hero__highlight-item">
+                <span class="hero__highlight-icon" aria-hidden="true">✓</span>
+                <span>نجارين وفنيين تكييف وتغليف</span>
+              </span>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span class="badge badge--dark">+12 سنة خبرة</span>
-            <span class="badge badge--dark">المقطم • القاهرة الكبرى • المحافظات</span>
-            <span class="badge badge--dark">بدون إجازات • البدء المفضل 8 صباحًا</span>
+
+          <!-- Visual Stage Column (5 cols) -->
+          <div class="hero__stage">
+            <div class="hero__frame">
+              <span class="hero__badge-top">
+                <span aria-hidden="true">★</span>
+                <span>موعدنا المفضل 8 صباحًا • بدون إجازات</span>
+              </span>
+              <img
+                src="assets/images/editorial/hero-compound-lift.webp"
+                alt="سيارة نقل أثاث مغلقة وونش رفع هيدروليكي يعملان داخل كمبوند سكني بالقاهرة الجديدة"
+                class="hero__img"
+                width="1344"
+                height="756"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+
+            <a href="media-showcase.html" class="hero__proof-card" aria-label="شاهد صور حقيقية لأوناش وأسطول شركة العاصمة">
+              <img
+                src="assets/images/optimized/fleet-winch-highrise-hero.webp"
+                alt="لقطة حقيقية لونش رفع أثاث أمام أبراج سكنية بالقاهرة"
+                class="hero__proof-thumb"
+                width="52"
+                height="52"
+                loading="eager"
+              />
+              <div>
+                <div class="hero__proof-title">أوناش هيدروليك للأدوار العليا</div>
+                <div class="hero__proof-sub">شاهد صور حقيقية من أرض الواقع ←</div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--ivory section--compact">
+    <!-- 3. Floating Quick-Quote Bridge (-3rem over Dark/Ivory Seam) -->
+    <section id="quick-quote" class="container quote-bridge-wrap" aria-label="اطلب تسعير فوري لنقل الأثاث">
+      <div class="floating-quote-card">
+        <div class="quote-bridge-head">
+          <h2 class="quote-bridge-title">اعرف سعرك النهائي في 60 ثانية عبر واتساب</h2>
+          <span class="quote-bridge-meta">بدون أسعار مضللة • رد مباشر من الإدارة</span>
+        </div>
+
+        <form id="quick-quote-form" novalidate>
+          <div class="floating-quote-grid">
+            <div class="field">
+              <label class="field__label" for="qq-unit">نوع النقل</label>
+              <select id="qq-unit" class="select">
+                <option value="شقة سكنية">شقة سكنية</option>
+                <option value="فيلا أو دوبلكس">فيلا أو دوبلكس</option>
+                <option value="مكتب أو شركة">مكتب أو شركة</option>
+                <option value="ونش رفع أثاث فقط">ونش رفع أثاث فقط</option>
+                <option value="قطع محددة / أجهزة">قطع محددة / أجهزة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="qq-from">من منطقة</label>
+              <select id="qq-from" class="select">
+                <option value="المقطم">المقطم</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="qq-to">إلى منطقة</label>
+              <select id="qq-to" class="select">
+                <option value="التجمع الخامس">التجمع الخامس</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn--dark">
+              <span>احصل على التسعير عبر واتساب</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+
+          <div class="quote-bridge-services" role="group" aria-label="خدمات إضافية مطلوبة">
+            <span class="quote-bridge-services__label">الخدمات المطلوبة:</span>
+            <label class="check-pill">
+              <input type="checkbox" name="qq-service" value="فك وتركيب" checked />
+              <span>فك وتركيب</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" name="qq-service" value="تغليف شامل" checked />
+              <span>تغليف شامل</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" name="qq-service" value="ونش رفع" />
+              <span>ونش رفع</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" name="qq-service" value="فك وتركيب تكييف" />
+              <span>فك وتركيب تكييف</span>
+            </label>
+          </div>
+        </form>
+
+        <div id="qq-status" class="notice-gold mt-4" role="status" aria-live="polite">
+          <span aria-hidden="true">✦</span>
+          <span>مش كل الشغل محتاج معاينة — ابعت تفاصيلك أو فيديو سريع للعفش على واتساب وهنديك السعر النهائي خلال دقائق بدون أي مصاريف مخفية.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Trust & Metrics Strip (Alternating Gold / Obsidian Top Borders on Ivory) -->
+    <section class="section section--ivory section--compact" aria-label="أرقام ومؤشرات الثقة">
       <div class="container">
         <div class="grid-4">
           <div class="metric-card">
             <div class="metric-card__value">+12 سنة</div>
-            <div class="metric-card__label">خبرة منذ 2014</div>
+            <div class="metric-card__label">خبرة مستمرة منذ عام 2014</div>
           </div>
           <div class="metric-card metric-card--dark">
             <div class="metric-card__value">13 منطقة</div>
-            <div class="metric-card__label">داخل القاهرة الكبرى</div>
+            <div class="metric-card__label">القاهرة الكبرى والكمبوندات</div>
           </div>
           <div class="metric-card">
             <div class="metric-card__value">6 محافظات</div>
-            <div class="metric-card__label">نقل وتغليف للسفر</div>
+            <div class="metric-card__label">خطوط سفر مجهزة بسيارات مغلقة</div>
           </div>
           <div class="metric-card metric-card--dark">
             <div class="metric-card__value">24/7</div>
-            <div class="metric-card__label">متاح يوميًا بدون إجازات</div>
+            <div class="metric-card__label">بدون إجازات • نبدأ 8 صباحًا</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Phase 4 Review Bridge (Removed when Phases 5–7 sections land) -->
+    <section class="section section--ivory" style="padding-top: 0;">
+      <div class="container">
+        <div class="phase-bridge">
+          <div>
+            <span class="eyebrow mb-2">المرحلة 4 مكتملة</span>
+            <h3 class="mb-0">الهيدر + الإنترو والهيرو + جسر التسعير العائم + شريط الثقة</h3>
+            <p class="text-sm mb-0">تم ربط الجسر بواتساب <strong>01030058104</strong> بكل المناطق الـ 13 والمحافظات الـ 6 تلقائيًا.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="media-showcase.html" class="btn btn--outline btn--sm">مراجعة الصور والريل</a>
+            <a href="design-system.html" class="btn btn--dark btn--sm">الديزاين سيستم</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Dark Executive Footer -->
+  <!-- Dark Executive Footer (#14161A) -->
   <footer class="site-footer">
     <div class="container">
       <div class="flex flex-wrap items-center justify-between gap-6">
@@ -143,18 +357,22 @@
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 شركة العاصمة لنقل الأثاث — جميع الحقوق محفوظة</span>
-        <a href="design-system.html">عرض الديزاين سيستم</a>
+        <div class="flex flex-wrap gap-4">
+          <a href="media-showcase.html">أعمالنا والصور</a>
+          <a href="design-system.html">الديزاين سيستم</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Fixed Sticky Mobile Bar (50/50 Dark Executive, < 768px) -->
+  <!-- Fixed Sticky Mobile Conversion Bar (50/50 Dark Executive, < 768px) -->
   <div class="mobile-sticky-bar" aria-label="أزرار التواصل السريع">
-    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال مباشر</a>
-    <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
+    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link data-track-label="mobile_bar_call">اتصال مباشر</a>
+    <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج تسعير لنقل عفش." data-track-label="mobile_bar_wa">واتساب فوري</a>
   </div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/hero-quote.js"></script>
 </body>
 </html>
