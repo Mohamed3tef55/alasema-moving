@@ -1,0 +1,133 @@
+/* ==========================================================================
+   شركة العاصمة لنقل الأثاث — Design System Tokens
+   Phase 2: Foundation & Visual Identity (Approved Concept C)
+   ========================================================================== */
+
+:root {
+  /* --- Brand Primary: Royal Capital Navy --- */
+  --color-navy-950: #09172B;
+  --color-navy-900: #0F2544;
+  --color-navy-800: #17345E;
+  --color-navy-700: #23497D;
+  --color-navy-600: #315D96;
+  --color-navy-100: #E7EEF7;
+  --color-navy-50:  #F2F6FB;
+
+  /* --- Brand Accent: Warm Amber Orange --- */
+  --color-amber-700: #B4560A;
+  --color-amber-600: #D06812;
+  --color-amber-500: #E87A1E;
+  --color-amber-400: #F49542;
+  --color-amber-200: #FAD7B8;
+  --color-amber-100: #FEF0E3;
+
+  /* --- Secondary Warm Accent: Brass Gold --- */
+  --color-gold-500: #C9932E;
+  --color-gold-100: #FBF3E2;
+
+  /* --- Conversion Channel: WhatsApp Official --- */
+  --color-whatsapp-600: #1DA851;
+  --color-whatsapp-500: #25D366;
+  --color-whatsapp-100: #E7FBEF;
+
+  /* --- Neutrals & Surfaces --- */
+  --color-white:      #FFFFFF;
+  --color-surface:    #F7F9FC;
+  --color-surface-alt:#EEF2F7;
+  --color-border:     #DCE4EF;
+  --color-border-strong: #C3D0E2;
+
+  /* --- Text Semantic Tokens --- */
+  --color-text:         #0F2544;
+  --color-text-secondary:#425570;
+  --color-text-muted:   #647791;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: #CBD5E1;
+
+  /* --- Status Semantic Tokens --- */
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger:  #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-info:    #1D4ED8;
+  --color-info-bg: #DBEAFE;
+
+  /* --- Typography --- */
+  --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+  --font-body:    'Tajawal', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono:    ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.1rem, 4.4vw, 3.35rem);
+  --text-h1:      clamp(1.85rem, 3.6vw, 2.75rem);
+  --text-h2:      clamp(1.5rem, 2.8vw, 2.15rem);
+  --text-h3:      clamp(1.2rem, 1.9vw, 1.45rem);
+  --text-h4:      1.08rem;
+  --text-lead:    clamp(1.02rem, 1.5vw, 1.18rem);
+  --text-body:    1rem;
+  --text-sm:      0.875rem;
+  --text-xs:      0.78rem;
+
+  /* Line Heights */
+  --leading-tight:  1.25;
+  --leading-snug:   1.4;
+  --leading-normal: 1.65;
+  --leading-loose:  1.8;
+
+  /* Font Weights */
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* --- Spacing Scale (4px base) --- */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* --- Layout --- */
+  --container-max: 1200px;
+  --container-narrow: 860px;
+  --header-height: 76px;
+  --mobile-bar-height: 68px;
+
+  /* --- Border Radii --- */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-xs:    0 1px 2px rgba(15, 37, 68, 0.05);
+  --shadow-sm:    0 2px 8px rgba(15, 37, 68, 0.06);
+  --shadow-md:    0 8px 24px rgba(15, 37, 68, 0.08);
+  --shadow-lg:    0 16px 40px rgba(15, 37, 68, 0.12);
+  --shadow-navy:  0 10px 26px rgba(15, 37, 68, 0.24);
+  --shadow-amber: 0 10px 24px rgba(232, 122, 30, 0.28);
+  --shadow-wa:    0 10px 24px rgba(37, 211, 102, 0.28);
+
+  /* --- Transitions --- */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- Z-Index Layers --- */
+  --z-base:    1;
+  --z-header:  100;
+  --z-sticky:  200;
+  --z-drawer:  300;
+  --z-modal:   400;
+}
