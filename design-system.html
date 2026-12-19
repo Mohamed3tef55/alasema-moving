@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الديزاين سيستم والهوية البصرية — شركة العاصمة لنقل الأثاث</title>
-  <meta name="description" content="النظام التصميمي المعتمد والهوية البصرية لموقع شركة العاصمة لنقل الأثاث — المرحلة الثانية." />
+  <title>الديزاين سيستم — الهجين الفخم | شركة العاصمة لنقل الأثاث</title>
+  <meta name="description" content="النظام التصميمي المعتمد بأسلوب الهجين الفخم (Hybrid Executive) لموقع شركة العاصمة لنقل الأثاث." />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
 
   <!-- Approved Arabic Typography: IBM Plex Sans Arabic + Tajawal -->
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Modular RTL Design System CSS -->
+  <!-- Modular RTL Design System CSS (Hybrid Executive) -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -20,13 +20,14 @@
 
   <style>
     .swatch {
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--color-border);
-      background: var(--color-white);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
     }
     .swatch__color {
-      height: 84px;
+      height: 78px;
       display: flex;
       align-items: flex-end;
       padding: var(--space-2) var(--space-3);
@@ -34,34 +35,32 @@
       font-size: var(--text-xs);
       font-weight: var(--weight-bold);
     }
-    .swatch__meta {
-      padding: var(--space-3);
-    }
+    .swatch__meta { padding: var(--space-3); }
     .swatch__name {
       font-family: var(--font-heading);
       font-size: var(--text-sm);
       font-weight: var(--weight-bold);
-      color: var(--color-navy-900);
+      color: var(--text-primary);
     }
     .swatch__use {
       font-size: var(--text-xs);
-      color: var(--color-text-muted);
+      color: var(--text-muted);
       margin-top: 2px;
     }
     .logo-tile {
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
       padding: var(--space-6);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: var(--space-4);
-      min-height: 190px;
+      min-height: 185px;
     }
-    .logo-tile--light { background: var(--color-white); }
-    .logo-tile--soft  { background: var(--color-surface); }
-    .logo-tile--dark  { background: var(--color-navy-900); border-color: var(--color-navy-800); color: var(--color-white); }
+    .logo-tile--white { background: var(--bg-surface); }
+    .logo-tile--ivory { background: var(--bg-ivory); }
+    .logo-tile--dark  { background: var(--dark-obsidian); border-color: var(--border-dark-gold); }
     .type-row {
       display: flex;
       flex-wrap: wrap;
@@ -69,26 +68,34 @@
       justify-content: space-between;
       gap: var(--space-3);
       padding-block: var(--space-4);
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--border-light);
     }
     .type-row:last-child { border-bottom: none; }
     .type-spec {
       font-family: var(--font-mono);
       font-size: var(--text-xs);
-      color: var(--color-text-muted);
+      color: var(--text-muted);
       direction: ltr;
       unicode-bidi: embed;
     }
+    .contrast-rule {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .contrast-rule strong { color: var(--text-primary); }
   </style>
 </head>
 <body class="has-mobile-bar">
   <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Live Site Header Preview -->
+  <!-- Dark Executive Navbar (#14161A) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-lockup">
-        <img src="assets/brand/logo-mark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="44" height="44" />
+        <img src="assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
           <span class="brand-lockup__tagline">لنقل وتغليف الأثاث • منذ 2014</span>
@@ -101,18 +108,15 @@
         <a href="#typography">الخطوط</a>
         <a href="#buttons">الأزرار</a>
         <a href="#components">المكونات</a>
-        <a href="#forms">النماذج</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#" class="btn btn--whatsapp btn--sm" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج استفسار عن نقل عفش." data-track-label="ds_header_wa">
-          واتساب فوري
-        </a>
-        <a href="tel:+201030058104" class="btn btn--navy btn--sm" data-call-link data-track-label="ds_header_call">
+        <a href="tel:+201030058104" class="header-phone" data-call-link data-track-label="ds_header_call">
           <span class="phone-ltr">01030058104</span>
         </a>
+        <a href="#floating-quote" class="btn btn--gold btn--sm">عرض سعر فوري</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -128,7 +132,7 @@
     <aside class="mobile-drawer__panel" aria-label="القائمة الجانبية">
       <div class="mobile-drawer__head">
         <div class="brand-lockup">
-          <img src="assets/brand/logo-mark.svg" alt="" width="36" height="36" />
+          <img src="assets/brand/logo-mark-dark.svg" alt="" width="36" height="36" />
           <span class="brand-lockup__name">شركة العاصمة</span>
         </div>
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
@@ -136,160 +140,225 @@
       <nav class="mobile-drawer__nav">
         <a href="index.html">العودة لصفحة الأساس</a>
         <a href="#logos">1. اللوجو المعتمد</a>
-        <a href="#colors">2. نظام الألوان</a>
+        <a href="#colors">2. ألوان الهجين الفخم</a>
         <a href="#typography">3. الخطوط العربية</a>
-        <a href="#buttons">4. الأزرار</a>
-        <a href="#components">5. البطاقات والمناطق</a>
-        <a href="#forms">6. عناصر النماذج</a>
+        <a href="#buttons">4. الأزرار وقواعد التباين</a>
+        <a href="#components">5. البطاقات والمكونات</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
+        <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link><span class="phone-ltr">01030058104</span></a>
         <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
-        <a href="tel:+201030058104" class="btn btn--navy btn--block" data-call-link><span class="phone-ltr">01030058104</span></a>
       </div>
     </aside>
   </div>
 
   <main id="main-content">
-    <!-- Hero Banner for Design System -->
-    <section class="section section--navy section--compact">
+    <!-- Dark Executive Hero (#14161A → #1E2128) -->
+    <section class="section section--dark" style="padding-bottom: 5.5rem;">
       <div class="container">
-        <div class="flex flex-wrap items-center justify-between gap-6">
-          <div style="max-width: 680px;">
-            <span class="eyebrow">المرحلة 2 • تأسيس المشروع والديزاين سيستم</span>
-            <h1 style="font-size: var(--text-display);">النظام التصميمي المعتمد لشركة العاصمة</h1>
-            <p class="section-subtitle mb-0">
-              توثيق حي للأصول المعتمدة: الشعار (المقترح ج — أبراج العاصمة وقوس الانتقال)، الألوان الرسمية، خطي
-              <strong>IBM Plex Sans Arabic</strong> و<strong>Tajawal</strong>، والمكونات الأساسية الجاهزة لبناء الموقع الكامل.
-            </p>
+        <div style="max-width: 740px;">
+          <span class="eyebrow eyebrow--dark">المرحلة 2 • الهجين الفخم (Hybrid Executive)</span>
+          <h1 style="font-size: var(--text-display);">
+            النظام التصميمي المعتمد <span class="text-gold-light">لشركة العاصمة</span>
+          </h1>
+          <p class="section-subtitle">
+            تم تحديث الألوان بالكامل وفق قاعدة <strong>60-30-10</strong>: عاجي دافئ (<code>#F9F9F7</code>) للأقسام، فحمي داكن (<code>#14161A</code>) للانطباع الأول والختام، وذهبي مطفي (<code>#C89B3C</code>) للمسات الفاخرة، مع خطي <strong>IBM Plex Sans Arabic</strong> و<strong>Tajawal</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Quick-Quote Bridge (-mt-12) -->
+    <div id="floating-quote" class="container">
+      <div class="floating-quote-card">
+        <div class="floating-quote-grid">
+          <div class="field">
+            <label class="field__label" for="fq-type">نوع النقل</label>
+            <select id="fq-type" class="select">
+              <option>شقة سكنية</option>
+              <option>فيلا / دوبلكس</option>
+              <option>مكتب أو شركة</option>
+              <option>ونش رفع أثاث فقط</option>
+            </select>
           </div>
-          <div class="flex flex-wrap gap-3">
-            <a href="index.html" class="btn btn--amber">صفحة الأساس (index.html)</a>
-            <a href="#components" class="btn btn--outline-light">استعراض المكونات</a>
+          <div class="field">
+            <label class="field__label" for="fq-area">المنطقة</label>
+            <select id="fq-area" class="select">
+              <option>المقطم</option>
+              <option>التجمع الخامس</option>
+              <option>مدينتي</option>
+              <option>الرحاب</option>
+              <option>الشيخ زايد</option>
+              <option>6 أكتوبر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fq-phone">رقم الموبايل / واتساب</label>
+            <input id="fq-phone" type="tel" inputmode="tel" class="input phone-ltr" placeholder="010 xxxx xxxx" />
+          </div>
+          <a href="#" class="btn btn--dark" data-wa-message="السلام عليكم شركة العاصمة، محتاج عرض سعر فوري لنقل أثاث." data-track-label="ds_bridge_quote">
+            احصل على التسعير الآن ←
+          </a>
+        </div>
+        <div class="notice-gold mt-4">
+          <span>✦</span>
+          <span>جسر التحويل العائم فوق الحد الفاصل بين الـ Hero الداكن (`#14161A`) والجسم العاجي (`#F9F9F7`) — بدون أسعار ثابتة على الموقع.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Metric Strip Preview (Alternating Gold / Obsidian Top Borders) -->
+    <section class="section section--ivory section--compact">
+      <div class="container">
+        <div class="grid-4">
+          <div class="metric-card">
+            <div class="metric-card__value">+12 سنة</div>
+            <div class="metric-card__label">خبرة منذ 2014</div>
+          </div>
+          <div class="metric-card metric-card--dark">
+            <div class="metric-card__value">13 منطقة</div>
+            <div class="metric-card__label">تغطية القاهرة الكبرى</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__value">6 محافظات</div>
+            <div class="metric-card__label">نقل آمن للسفر</div>
+          </div>
+          <div class="metric-card metric-card--dark">
+            <div class="metric-card__value">24/7</div>
+            <div class="metric-card__label">بدون إجازات • نبدأ 8 ص</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. Approved Brand Logo (Concept C) -->
-    <section id="logos" class="section">
+    <!-- 2. Approved Logo Concept C Recolored -->
+    <section id="logos" class="section section--surface">
       <div class="container">
         <div class="section-header section-header--start">
           <span class="eyebrow">01 • الشعار المعتمد</span>
-          <h2 class="section-title">المقترح (ج): أبراج العاصمة وقوس الانتقال</h2>
-          <p class="section-subtitle">نسخ Vector SVG فائقة الوضوح ومهيأة للهيدر، الفوتر، تاب المتصفح (Favicon)، وواتساب الأعمال.</p>
+          <h2 class="section-title">المقترح (ج) بألوان الهجين الفخم</h2>
+          <p class="section-subtitle">أبراج العاصمة وقوس الانتقال باللون الفحمي والعاجي والذهبي المطفي (<span class="font-mono">#C89B3C</span>).</p>
         </div>
 
         <div class="grid-3 mb-6">
-          <div class="logo-tile logo-tile--light">
-            <img src="assets/brand/logo-mark.svg" alt="الشعار الفاتح" width="104" height="104" />
-            <span class="badge badge--navy">logo-mark.svg — خلفية فاتحة</span>
+          <div class="logo-tile logo-tile--white">
+            <img src="assets/brand/logo-mark.svg" alt="الشعار الفاتح" width="102" height="102" />
+            <span class="badge badge--subtle">logo-mark.svg • فاتح</span>
           </div>
           <div class="logo-tile logo-tile--dark">
-            <img src="assets/brand/logo-mark-dark.svg" alt="الشعار الداكن" width="104" height="104" />
-            <span class="badge badge--dark">logo-mark-dark.svg — خلفية داكنة</span>
+            <img src="assets/brand/logo-mark-dark.svg" alt="الشعار الداكن" width="102" height="102" />
+            <span class="badge badge--dark">logo-mark-dark.svg • داكن</span>
           </div>
-          <div class="logo-tile logo-tile--soft">
-            <img src="assets/brand/favicon.svg" alt="أيقونة المتصفح Favicon" width="84" height="84" />
-            <span class="badge badge--amber">favicon.svg — أيقونة التاب والتطبيق</span>
+          <div class="logo-tile logo-tile--ivory">
+            <img src="assets/brand/favicon.svg" alt="أيقونة Favicon" width="82" height="82" />
+            <span class="badge badge--gold-light">favicon.svg • المتصفح</span>
           </div>
         </div>
 
         <div class="grid-2">
-          <div class="logo-tile logo-tile--light">
+          <div class="logo-tile logo-tile--ivory">
             <img src="assets/brand/logo-horizontal.svg" alt="الشعار الأفقي الفاتح" style="max-width: 340px; width: 100%;" />
             <span class="text-xs font-mono text-muted">assets/brand/logo-horizontal.svg</span>
           </div>
           <div class="logo-tile logo-tile--dark">
             <img src="assets/brand/logo-horizontal-dark.svg" alt="الشعار الأفقي الداكن" style="max-width: 340px; width: 100%;" />
-            <span class="text-xs font-mono" style="color: var(--color-text-inverse-muted);">assets/brand/logo-horizontal-dark.svg</span>
+            <span class="text-xs font-mono" style="color: var(--text-on-dark-dim);">assets/brand/logo-horizontal-dark.svg</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Color Palette -->
-    <section id="colors" class="section section--soft">
-      <div class="container">
-        <div class="section-header section-header--start">
-          <span class="eyebrow">02 • نظام الألوان</span>
-          <h2 class="section-title">الألوان الرسمية ودلالات الاستخدام</h2>
-          <p class="section-subtitle">لوحة ألوان مؤسسية تعكس الثقة والخبرة (+12 سنة) وتفصل بوضوح بين أزرار الاتصال والواتساب.</p>
+    <!-- 3. Hybrid Executive 60-30-10 Color Palette -->
+    <section id="colors" class="section section--ivory">
+      <div class="container flex-col gap-6">
+        <div class="section-header section-header--start mb-0">
+          <span class="eyebrow">02 • نظام الألوان (60-30-10)</span>
+          <h2 class="section-title">لوحة الهجين الفخم المعتمدة</h2>
+          <p class="section-subtitle">60% أسطح فاتحة عاجية · 30% أسطح فحمية تنفيذية · 10% لمسات ذهبية مطفية.</p>
         </div>
 
+        <h3 class="mb-0">أ) الأسطح الفاتحة — 60%</h3>
         <div class="grid-4">
           <div class="swatch">
-            <div class="swatch__color" style="background: #09172B; color: #FFFFFF;">#09172B</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">كحلي عميق (Navy 950)</div>
-              <div class="swatch__use">الفوتر والخلفيات التباينية</div>
-            </div>
+            <div class="swatch__color" style="background:#F9F9F7; color:#18181B; border-bottom:1px solid #E5E2DC;">#F9F9F7</div>
+            <div class="swatch__meta"><div class="swatch__name">Ivory</div><div class="swatch__use">الخلفية الأساسية للمحتوى</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #0F2544; color: #FFFFFF;">#0F2544</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">كحلي ملكي (Navy 900)</div>
-              <div class="swatch__use">اللون الأساسي والعناوين</div>
-            </div>
+            <div class="swatch__color" style="background:#FFFFFF; color:#18181B; border-bottom:1px solid #E5E2DC;">#FFFFFF</div>
+            <div class="swatch__meta"><div class="swatch__name">Surface</div><div class="swatch__use">البطاقات والحقول</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #E87A1E; color: #FFFFFF;">#E87A1E</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">عنبري دافئ (Amber 500)</div>
-              <div class="swatch__use">أزرار التحويل والتمييز</div>
-            </div>
+            <div class="swatch__color" style="background:#F2F0EB; color:#18181B; border-bottom:1px solid #E5E2DC;">#F2F0EB</div>
+            <div class="swatch__meta"><div class="swatch__name">Subtle</div><div class="swatch__use">خلفيات الأيقونات والأقسام الفرعية</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #C9932E; color: #FFFFFF;">#C9932E</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">ذهبي نحاسي (Gold 500)</div>
-              <div class="swatch__use">شارات الخبرة والتميز</div>
-            </div>
+            <div class="swatch__color" style="background:#E5E2DC; color:#18181B;">#E5E2DC</div>
+            <div class="swatch__meta"><div class="swatch__name">Border Light</div><div class="swatch__use">حدود البطاقات الناعمة</div></div>
+          </div>
+        </div>
+
+        <h3 class="mb-0 mt-4">ب) الأسطح الداكنة التنفيذية — 30% &nbsp;/&nbsp; ج) الذهبي المطفي — 10%</h3>
+        <div class="grid-4">
+          <div class="swatch">
+            <div class="swatch__color" style="background:#14161A; color:#F9F9F7;">#14161A</div>
+            <div class="swatch__meta"><div class="swatch__name">Dark Obsidian</div><div class="swatch__use">الهيدر، الهيرو، الفوتر، VIP</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #25D366; color: #FFFFFF;">#25D366</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">أخضر واتساب</div>
-              <div class="swatch__use">مخصص لأزرار واتساب فقط</div>
-            </div>
+            <div class="swatch__color" style="background:#1E2128; color:#F9F9F7;">#1E2128</div>
+            <div class="swatch__meta"><div class="swatch__name">Dark Elevated</div><div class="swatch__use">تدرج الهيرو والبطاقات الداكنة</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #FEF0E3; color: #B4560A;">#FEF0E3</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">خلفية عنبرية فاتحة</div>
-              <div class="swatch__use">الأيقونات والشارات</div>
-            </div>
+            <div class="swatch__color" style="background:#C89B3C; color:#14161A;">#C89B3C</div>
+            <div class="swatch__meta"><div class="swatch__name">Gold Primary</div><div class="swatch__use">الأزرار الذهبية (بنص داكن فقط)</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #F7F9FC; color: #0F2544;">#F7F9FC</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">سطح ناعم (Surface)</div>
-              <div class="swatch__use">فصل الأقسام بالتبادل</div>
-            </div>
+            <div class="swatch__color" style="background:#D9AC4A; color:#14161A;">#D9AC4A</div>
+            <div class="swatch__meta"><div class="swatch__name">Gold Hover</div><div class="swatch__use">حالة Hover للزر الذهبي</div></div>
           </div>
           <div class="swatch">
-            <div class="swatch__color" style="background: #DCE4EF; color: #0F2544;">#DCE4EF</div>
-            <div class="swatch__meta">
-              <div class="swatch__name">حدود البطاقات (Border)</div>
-              <div class="swatch__use">خطوط الفصل الهادئة</div>
-            </div>
+            <div class="swatch__color" style="background:#E5C675; color:#14161A;">#E5C675</div>
+            <div class="swatch__meta"><div class="swatch__name">Gold Light</div><div class="swatch__use">نصوص ذهبية فوق الداكن</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background:#A17A26; color:#FFFFFF;">#A17A26</div>
+            <div class="swatch__meta"><div class="swatch__name">Gold Deep</div><div class="swatch__use">نصوص وروابط ذهبية فوق الفاتح</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background:#FEF9E7; color:#854D0E; border-bottom:1px solid #E5E2DC;">#FEF9E7</div>
+            <div class="swatch__meta"><div class="swatch__name">Gold Tint</div><div class="swatch__use">الشارات ورسائل التأكيد</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch__color" style="background:#25D366; color:#FFFFFF;">#25D366</div>
+            <div class="swatch__meta"><div class="swatch__name">WhatsApp Only</div><div class="swatch__use">محصور حصريًا لأزرار واتساب</div></div>
+          </div>
+        </div>
+
+        <!-- Contrast Rules Box -->
+        <div class="card">
+          <h4 class="mb-4">قواعد التباين الصارمة (WCAG AA+)</h4>
+          <div class="grid-2">
+            <div class="contrast-rule"><span>✅</span><span>فوق الزر الذهبي <code>#C89B3C</code>: نص فحمي <strong><code>#14161A</code></strong> دائمًا (يُمنع الأبيض).</span></div>
+            <div class="contrast-rule"><span>✅</span><span>فوق الفاتح (<code>#FFFFFF</code> / <code>#F9F9F7</code>): استخدم <strong><code>#A17A26</code></strong> للذهبي.</span></div>
+            <div class="contrast-rule"><span>✅</span><span>فوق الداكن (<code>#14161A</code> / <code>#1E2128</code>): استخدم <strong><code>#E5C675</code></strong> أو <code>#F9F9F7</code>.</span></div>
+            <div class="contrast-rule"><span>✅</span><span>الأخضر <code>#25D366</code> معزول تمامًا لأزرار <strong>واتساب</strong> فقط.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Typography -->
-    <section id="typography" class="section">
+    <!-- 4. Typography -->
+    <section id="typography" class="section section--surface">
       <div class="container">
         <div class="section-header section-header--start">
           <span class="eyebrow">03 • الخطوط العربية</span>
           <h2 class="section-title">IBM Plex Sans Arabic + Tajawal</h2>
-          <p class="section-subtitle">تناغم مثالي بين وضوح العناوين المؤسسية وسلاسة قراءة الفقرات على شاشات الموبايل.</p>
+          <p class="section-subtitle">مقياس الخطوط المتجاوب مع <code>letter-spacing: 0</code> للحروف العربية المتصلة وأرقام الهواتف بنمط <code>tabular-nums</code>.</p>
         </div>
 
         <div class="card">
           <div class="type-row">
-            <div style="font-family: var(--font-heading); font-size: var(--text-display); font-weight: 800; line-height: 1.2;">
-              انقل بيتك بأمان كامل
+            <div style="font-family: var(--font-heading); font-size: var(--text-display); font-weight: 800; line-height: 1.25;">
+              نقل أثاث بمستوى فندقي
             </div>
             <span class="type-spec">Display • IBM Plex Sans Arabic • 800</span>
           </div>
@@ -299,217 +368,149 @@
           </div>
           <div class="type-row">
             <h2 class="mb-0">خدمات نقل متكاملة بالقاهرة الكبرى والمحافظات</h2>
-            <span class="type-spec">H2 • IBM Plex Sans Arabic • 700</span>
-          </div>
-          <div class="type-row">
-            <h3 class="mb-0">ونش رفع هيدروليكي للأدوار العالية والكمبوندات</h3>
-            <span class="type-spec">H3 • IBM Plex Sans Arabic • 700</span>
+            <span class="type-spec">H2 • IBM Plex Sans Arabic • 800</span>
           </div>
           <div class="type-row">
             <p class="mb-0" style="max-width: 680px;">
-              نبدأ يومنا الساعة 8 صباحًا ونعمل يوميًا بدون إجازات — حتى الجمعة والإجازات الرسمية. خبرة أكثر من 12 سنة في فك وتركيب وتغليف الأثاث في التجمع الخامس، مدينتي، الرحاب، المقطم، المعادي، أكتوبر والشيخ زايد.
+              نبدأ يومنا الساعة 8 صباحًا ونعمل طوال الأسبوع بدون إجازات — حتى الجمعة والإجازات الرسمية. خبرة أكثر من 12 سنة في التجمع الخامس، مدينتي، الرحاب، المقطم، المعادي، أكتوبر والشيخ زايد.
             </p>
-            <span class="type-spec">Body • Tajawal • 400 / 16px</span>
+            <span class="type-spec">Body • Tajawal • 400 / 15px</span>
           </div>
           <div class="type-row">
-            <div style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; color: var(--color-navy-900);">
-              اتصل بنا الآن: <span class="phone-ltr text-amber">01030058104</span>
+            <div style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; color: var(--text-primary);">
+              الخط المباشر: <span class="phone-ltr text-gold">01030058104</span>
             </div>
-            <span class="type-spec">.phone-ltr • tabular-nums • LTR embed</span>
+            <span class="type-spec">.phone-ltr • tabular-nums • dir="ltr"</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Buttons -->
-    <section id="buttons" class="section section--soft">
+    <!-- 5. Buttons -->
+    <section id="buttons" class="section section--ivory">
       <div class="container">
         <div class="section-header section-header--start">
           <span class="eyebrow">04 • الأزرار</span>
-          <h2 class="section-title">أزرار التحويل والتفاعل</h2>
-          <p class="section-subtitle">أحجام مريحة للمس بالإصبع على الموبايل (ارتفاع أدنى 46px للأزرار الأساسية).</p>
-        </div>
-
-        <div class="card flex-col gap-6">
-          <div class="flex flex-wrap items-center gap-3">
-            <a href="#forms" class="btn btn--amber btn--lg">اطلب تسعير فوري</a>
-            <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
-            <a href="tel:+201030058104" class="btn btn--navy btn--lg" data-call-link>اتصل: <span class="phone-ltr">01030058104</span></a>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" class="btn btn--amber">زر عنبري افتراضي</button>
-            <button type="button" class="btn btn--navy">زر كحلي افتراضي</button>
-            <button type="button" class="btn btn--outline">زر بإطار</button>
-            <button type="button" class="btn btn--ghost">زر شفاف</button>
-            <button type="button" class="btn btn--amber btn--sm">زر صغير</button>
-          </div>
-          <div style="background: var(--color-navy-900); padding: var(--space-5); border-radius: var(--radius-md);" class="flex flex-wrap items-center gap-3">
-            <button type="button" class="btn btn--amber">أساسي على داكن</button>
-            <button type="button" class="btn btn--outline-light">ثانوي على داكن</button>
-            <a href="#" class="btn btn--whatsapp" data-wa-message="السلام عليكم شركة العاصمة.">محادثة واتساب</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Badges, Service Cards, Area Chips & FAQ Accordion -->
-    <section id="components" class="section">
-      <div class="container flex-col gap-8">
-        <div class="section-header section-header--start mb-0">
-          <span class="eyebrow">05 • المكونات الجاهزة</span>
-          <h2 class="section-title">الشارات، البطاقات، شرائح المناطق، والأسئلة الشائعة</h2>
-        </div>
-
-        <!-- Badges & Trust Pills -->
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="badge badge--amber">+12 سنة خبرة</span>
-          <span class="badge badge--navy">المقطم • المقر الرئيسي</span>
-          <span class="badge badge--gold">موعدنا المفضل 8 صباحًا</span>
-          <span class="badge badge--whatsapp">WhatsApp Business</span>
-          <span class="trust-pill"><span class="trust-pill__dot"></span>شغالين 7 أيام بدون إجازات</span>
-          <span class="trust-pill"><span class="trust-pill__dot"></span>ونش هيدروليك للأدوار العالية</span>
-        </div>
-
-        <!-- Service Cards Preview -->
-        <div class="grid-3">
-          <article class="card card--interactive service-card">
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10L12 3l9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"></path>
-                <path d="M9 22V12h6v10"></path>
-              </svg>
-            </div>
-            <h3 class="service-card__title">نقل الشقق والفيلات</h3>
-            <p class="service-card__desc">نقل من الباب للباب داخل القاهرة الكبرى والكمبوندات مع حماية كاملة للتشطيبات والمداخل.</p>
-            <a href="#forms" class="service-card__link">اطلب تسعير الخدمة ←</a>
-          </article>
-
-          <article class="card card--interactive service-card">
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 19V5"></path>
-                <polyline points="5 12 12 5 19 12"></polyline>
-                <line x1="4" y1="21" x2="20" y2="21"></line>
-              </svg>
-            </div>
-            <h3 class="service-card__title">ونش رفع الأثاث الهيدروليكي</h3>
-            <p class="service-card__desc">رفع وتنزيل آمن للأدوار المرتفعة والسلالم الضيقة بدون أي احتكاك أو خدوش للموبيليا.</p>
-            <a href="#forms" class="service-card__link">اطلب تسعير الخدمة ←</a>
-          </article>
-
-          <article class="card card--interactive service-card">
-            <div class="service-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <h3 class="service-card__title">التغليف الشامل للأثاث</h3>
-            <p class="service-card__desc">خامات تغليف قوية لحماية الأجهزة، الزجاج، الشاشات، والقطع الحساسة أثناء النقل أو السفر.</p>
-            <a href="#forms" class="service-card__link">اطلب تسعير الخدمة ←</a>
-          </article>
-        </div>
-
-        <!-- Area Chips -->
-        <div class="card">
-          <h3 class="mb-4">شرائح المناطق والمحافظات</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="area-chip area-chip--primary">المقطم (مقرنا)</span>
-            <span class="area-chip">التجمع الخامس</span>
-            <span class="area-chip">التجمع الأول</span>
-            <span class="area-chip">مدينتي</span>
-            <span class="area-chip">الرحاب</span>
-            <span class="area-chip">الشروق</span>
-            <span class="area-chip">العاصمة الإدارية</span>
-            <span class="area-chip">المعادي</span>
-            <span class="area-chip">زهراء المعادي</span>
-            <span class="area-chip">مدينة نصر</span>
-            <span class="area-chip">حلوان</span>
-            <span class="area-chip">6 أكتوبر</span>
-            <span class="area-chip">الشيخ زايد</span>
-            <span class="area-chip">الإسكندرية</span>
-            <span class="area-chip">السويس</span>
-            <span class="area-chip">الإسماعيلية</span>
-            <span class="area-chip">المنصورة</span>
-            <span class="area-chip">دمياط</span>
-            <span class="area-chip">السواحل</span>
-          </div>
-        </div>
-
-        <!-- FAQ Accordion -->
-        <div class="accordion" data-single="true">
-          <div class="accordion-item is-open">
-            <button type="button" class="accordion-trigger" aria-expanded="true">
-              <span>إزاي أعرف سعر نقل العفش بدون أسعار ثابتة على الموقع؟</span>
-              <span class="accordion-trigger__icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              لأن كل نقلة بتختلف حسب المنطقة والدور وكمية العفش، هتقدر تبعتلنا التفاصيل (أو صور/فيديو سريع على واتساب) على رقم <strong class="phone-ltr">01030058104</strong> وهنرد عليك بسعر نهائي واضح بدون أي مفاجآت يوم النقل.
-            </div>
-          </div>
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل شغالين يوم الجمعة والإجازات؟</span>
-              <span class="accordion-trigger__icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              أيوه، شغالين طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للبداية هو الساعة 8 صباحًا خصوصًا للكمبوندات والمحافظات.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Form Controls & Sticky Mobile Bar Preview -->
-    <section id="forms" class="section section--soft">
-      <div class="container">
-        <div class="section-header section-header--start">
-          <span class="eyebrow">06 • عناصر النماذج والموبايل</span>
-          <h2 class="section-title">عناصر نموذج «اعرف سعرك في 60 ثانية» والشريط السفلي</h2>
+          <h2 class="section-title">الأنماط الأربعة المعتمدة</h2>
         </div>
 
         <div class="grid-2">
           <div class="card flex-col gap-4">
-            <div class="field">
-              <label class="field__label" for="ds-from">من منطقة</label>
-              <select id="ds-from" class="select">
-                <option>المقطم</option>
-                <option>التجمع الخامس</option>
-                <option>مدينتي</option>
-                <option>الشيخ زايد</option>
-              </select>
+            <h4>على الأسطح الفاتحة (Ivory / White)</h4>
+            <div class="flex flex-wrap gap-3">
+              <a href="#floating-quote" class="btn btn--dark">احصل على التسعير الآن ←</a>
+              <button type="button" class="btn btn--outline">استعرض الخدمات</button>
+              <a href="#" class="btn btn--whatsapp" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار.">واتساب فوري</a>
             </div>
-            <div class="field">
-              <label class="field__label" for="ds-notes">تفاصيل إضافية (اختياري)</label>
-              <input id="ds-notes" type="text" class="input" placeholder="مثال: يوجد دولاب كبير أو تكييف محتاج فك" />
+          </div>
+
+          <div class="card--vip flex-col gap-4">
+            <h4>على الأسطح الداكنة (#14161A / #1E2128)</h4>
+            <div class="flex flex-wrap gap-3">
+              <a href="tel:+201030058104" class="btn btn--gold" data-call-link>اتصل: <span class="phone-ltr">01030058104</span></a>
+              <button type="button" class="btn btn--outline-dark">تعرّف على خدماتنا</button>
+              <a href="#" class="btn btn--whatsapp" data-wa-message="السلام عليكم شركة العاصمة.">واتساب</a>
             </div>
-            <div class="field">
-              <span class="field__label">الخدمات المطلوبة</span>
-              <div class="flex flex-wrap gap-2">
-                <label class="check-pill"><input type="checkbox" checked /> فك وتركيب</label>
-                <label class="check-pill"><input type="checkbox" checked /> تغليف شامل</label>
-                <label class="check-pill"><input type="checkbox" /> ونش رفع</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Components & Split Spotlight (7/5) -->
+    <section id="components" class="section section--subtle">
+      <div class="container flex-col gap-8">
+        <div class="section-header section-header--start mb-0">
+          <span class="eyebrow">05 • البطاقات والمكونات</span>
+          <h2 class="section-title">Split Spotlight + بطاقة VIP + شريط الموبايل</h2>
+        </div>
+
+        <!-- 7/5 Split Spotlight -->
+        <div class="grid-split">
+          <div class="card flex-col gap-4">
+            <h3>بطاقات الخدمات والمناطق</h3>
+            <div class="grid-2">
+              <article class="service-card" style="padding: var(--space-4); background: var(--bg-ivory); border: 1px solid var(--border-light); border-radius: var(--radius-lg);">
+                <div class="service-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10L12 3l9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"></path>
+                    <path d="M9 22V12h6v10"></path>
+                  </svg>
+                </div>
+                <h4 class="service-card__title">نقل الشقق والفيلات</h4>
+                <p class="service-card__desc">حماية كاملة للتشطيبات والمداخل داخل الكمبوندات.</p>
+                <a href="#floating-quote" class="service-card__link">اطلب تسعير ←</a>
+              </article>
+
+              <article class="service-card" style="padding: var(--space-4); background: var(--bg-ivory); border: 1px solid var(--border-light); border-radius: var(--radius-lg);">
+                <div class="service-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5"></path>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                    <line x1="4" y1="21" x2="20" y2="21"></line>
+                  </svg>
+                </div>
+                <h4 class="service-card__title">ونش رفع هيدروليك</h4>
+                <p class="service-card__desc">رفع وتنزيل آمن للأدوار المرتفعة بدون خدوش.</p>
+                <a href="#floating-quote" class="service-card__link">اطلب تسعير ←</a>
+              </article>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="area-chip area-chip--primary">المقطم (مقرنا)</span>
+              <span class="area-chip">التجمع الخامس</span>
+              <span class="area-chip">مدينتي</span>
+              <span class="area-chip">الرحاب</span>
+              <span class="area-chip">الشيخ زايد</span>
+              <span class="area-chip">الإسكندرية</span>
+            </div>
+          </div>
+
+          <aside class="card--vip flex-col justify-between">
+            <div>
+              <span class="eyebrow eyebrow--dark mb-4">باقة VIP • سلّمنا المفتاح</span>
+              <h3>انقل بدون أي مجهود</h3>
+              <p class="text-sm">خدمة شاملة من الباب للباب للفيلات والشقق الجديدة والكمبوندات.</p>
+              <ul class="vip-list">
+                <li><span class="vip-list__star">✦</span><span>فك وتركيب الغرف والمطابخ بواسطة نجارين متخصصين</span></li>
+                <li><span class="vip-list__star">✦</span><span>تغليف كامل للأجهزة والزجاج والقطع الحساسة</span></li>
+                <li><span class="vip-list__star">✦</span><span>ونش هيدروليك للأدوار العالية والمداخل الضيقة</span></li>
+                <li><span class="vip-list__star">✦</span><span>التزام بموعد 8 صباحًا بدون إجازات</span></li>
+              </ul>
+            </div>
+            <a href="#" class="btn btn--gold btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تفاصيل باقة النقل الشامل.">احجز عبر واتساب الآن</a>
+          </aside>
+        </div>
+
+        <!-- FAQ + Sticky Mobile Bar Preview -->
+        <div class="grid-2">
+          <div class="accordion" data-single="true">
+            <div class="accordion-item is-open">
+              <button type="button" class="accordion-trigger" aria-expanded="true">
+                <span>هل بتشتغلوا يوم الجمعة والإجازات؟</span>
+                <span class="accordion-trigger__icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                أيوه، متاحين يوميًا بدون إجازات وبأي وقت يناسبك — وأفضل موعد للبداية هو الساعة 8 صباحًا.
               </div>
             </div>
-            <div class="segment-group" role="group" aria-label="حجم النقل">
-              <button type="button" class="segment-group__btn is-active" aria-pressed="true">شقة</button>
-              <button type="button" class="segment-group__btn" aria-pressed="false">فيلا</button>
-              <button type="button" class="segment-group__btn" aria-pressed="false">مكتب</button>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <span>إزاي بيتم التسعير؟</span>
+                <span class="accordion-trigger__icon">+</span>
+              </button>
+              <div class="accordion-panel">
+                بنحدد السعر النهائي عبر واتساب (<span class="phone-ltr">01030058104</span>) بناءً على المنطقة، الدور، حجم العفش، والخدمات المطلوبة بدون أي مصاريف مخفية.
+              </div>
             </div>
           </div>
 
           <div class="card flex-col justify-between gap-4">
             <div>
-              <h3 class="mb-2">معاينة الشريط السفلي الثابت على الموبايل</h3>
-              <p class="text-sm text-secondary">
-                بيظهر ثابت أسفل شاشة الموبايل (&lt; 768px) في كل صفحات الموقع عشان العميل يقدر يتصل أو يفتح واتساب أو يطلب تسعير بضغطة واحدة.
-              </p>
+              <h4 class="mb-2">معاينة الشريط السفلي الثابت على الموبايل (50 / 50)</h4>
+              <p class="text-sm mb-0">خلفية فحمية داكنة <code>#14161A</code> بحد ذهبي علوي: زر اتصال ذهبي بنص داكن + زر واتساب أخضر بنص أبيض.</p>
             </div>
             <div class="mobile-sticky-bar mobile-sticky-bar--preview">
-              <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال</a>
-              <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة، محتاج استفسار.">واتساب</a>
-              <a href="#forms" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--quote">اطلب تسعير</a>
+              <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال مباشر</a>
+              <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة.">واتساب فوري</a>
             </div>
           </div>
         </div>
@@ -517,27 +518,27 @@
     </section>
   </main>
 
-  <!-- Site Footer -->
+  <!-- Dark Executive Footer (#14161A) -->
   <footer class="site-footer">
     <div class="container">
       <div class="flex flex-wrap items-center justify-between gap-6">
         <img src="assets/brand/logo-horizontal-dark.svg" alt="شركة العاصمة لنقل وتغليف الأثاث" style="max-width: 280px; width: 100%;" />
         <div class="text-sm">
-          المقطم، القاهرة • متاح 24/7 بدون إجازات • <a href="tel:+201030058104" class="phone-ltr font-bold" style="color: var(--color-white);" data-call-link>01030058104</a>
+          المقطم، القاهرة • متاح 24/7 بدون إجازات •
+          <a href="tel:+201030058104" class="phone-ltr font-bold" style="color: var(--gold-light);" data-call-link>01030058104</a>
         </div>
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 شركة العاصمة لنقل الأثاث — جميع الحقوق محفوظة</span>
-        <span>المرحلة 2: تأسيس المشروع والديزاين سيستم</span>
+        <span>الديزاين سيستم: الهجين الفخم (Hybrid Executive)</span>
       </div>
     </div>
   </footer>
 
-  <!-- Fixed Mobile Sticky Conversion Bar (Active on < 768px) -->
+  <!-- Fixed Sticky Mobile Bar (50/50, < 768px) -->
   <div class="mobile-sticky-bar" aria-label="أزرار التواصل السريع">
-    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link data-track-label="mobile_bar_call">اتصال الآن</a>
+    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link data-track-label="mobile_bar_call">اتصال مباشر</a>
     <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث." data-track-label="mobile_bar_wa">واتساب فوري</a>
-    <a href="#forms" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--quote">اطلب تسعير</a>
   </div>
 
   <script src="assets/js/config.js"></script>

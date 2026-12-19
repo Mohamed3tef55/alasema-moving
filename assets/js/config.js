@@ -1,5 +1,6 @@
 /* ==========================================================================
    شركة العاصمة لنقل الأثاث — Single Source of Truth Config
+   Hybrid Executive (الهجين الفخم)
    ========================================================================== */
 
 (function (global) {
@@ -19,13 +20,16 @@
     workingHours: 'متاح 24/7 — بدون إجازات — أفضل موعد للبدء 8 صباحًا',
     preferredStartTime: '8:00 صباحًا',
     logoConcept: 'C — أبراج العاصمة وقوس الانتقال',
+    theme: 'Hybrid Executive — الهجين الفخم',
 
     colors: {
-      navy: '#0F2544',
-      amber: '#E87A1E',
-      gold: '#C9932E',
-      whatsapp: '#25D366',
-      surface: '#F7F9FC'
+      obsidian: '#14161A',
+      elevated: '#1E2128',
+      ivory: '#F9F9F7',
+      gold: '#C89B3C',
+      goldLight: '#E5C675',
+      goldDeep: '#A17A26',
+      whatsapp: '#25D366'
     },
 
     districts: [

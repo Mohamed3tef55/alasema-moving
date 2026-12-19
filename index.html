@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Modular RTL Design System CSS -->
+  <!-- Modular RTL Design System CSS (Hybrid Executive) -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -21,11 +21,11 @@
 <body class="has-mobile-bar">
   <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
 
-  <!-- Header -->
+  <!-- Dark Executive Header (#14161A) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-lockup">
-        <img src="assets/brand/logo-mark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="44" height="44" />
+        <img src="assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
           <span class="brand-lockup__tagline">لنقل وتغليف الأثاث • منذ 2014</span>
@@ -38,14 +38,14 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#" class="btn btn--whatsapp btn--sm" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج استفسار عن نقل عفش." data-track-label="header_wa">
-          واتساب فوري
-        </a>
-        <a href="tel:+201030058104" class="btn btn--navy btn--sm" data-call-link data-track-label="header_call">
+        <a href="tel:+201030058104" class="header-phone" data-call-link data-track-label="header_call">
           <span class="phone-ltr">01030058104</span>
         </a>
+        <a href="#" class="btn btn--gold btn--sm" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج عرض سعر فوري." data-track-label="header_quote">
+          عرض سعر فوري
+        </a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -61,39 +61,40 @@
     <aside class="mobile-drawer__panel" aria-label="القائمة الجانبية">
       <div class="mobile-drawer__head">
         <div class="brand-lockup">
-          <img src="assets/brand/logo-mark.svg" alt="" width="36" height="36" />
+          <img src="assets/brand/logo-mark-dark.svg" alt="" width="36" height="36" />
           <span class="brand-lockup__name">شركة العاصمة</span>
         </div>
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
         <a href="index.html">الرئيسية</a>
-        <a href="design-system.html">الديزاين سيستم والهوية</a>
+        <a href="design-system.html">الديزاين سيستم — الهجين الفخم</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
+        <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link><span class="phone-ltr">01030058104</span></a>
         <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
-        <a href="tel:+201030058104" class="btn btn--navy btn--block" data-call-link><span class="phone-ltr">01030058104</span></a>
       </div>
     </aside>
   </div>
 
-  <!-- Phase 2 Foundation Placeholder -->
+  <!-- Phase 2 Foundation Placeholder (Hybrid Executive) -->
   <main id="main-content">
-    <section class="section section--navy">
+    <section class="section section--dark">
       <div class="container">
         <div class="flex-col gap-6" style="max-width: 720px;">
-          <span class="eyebrow">المرحلة 2 مكتملة • الأساس جاهز</span>
-          <h1 style="font-size: var(--text-display);">شركة العاصمة لنقل الأثاث</h1>
+          <span class="eyebrow eyebrow--dark">المرحلة 2 • الهجين الفخم (Hybrid Executive)</span>
+          <h1 style="font-size: var(--text-display);">
+            شركة العاصمة <span class="text-gold-light">لنقل الأثاث</span>
+          </h1>
           <p class="section-subtitle">
-            تم تأسيس مجلد المشروع بالكامل، واعتماد شعار <strong>(المقترح ج — أبراج العاصمة وقوس الانتقال)</strong>، وتجهيز الديزاين سيستم الكامل بخطي <strong>IBM Plex Sans Arabic</strong> و<strong>Tajawal</strong>.
-            سيتم استبدال هذا القسم بسكشن الإنترو والهيرو الاحترافي في <strong>المرحلة 4</strong> بعد تجهيز الصور والفيديوهات في المرحلة 3.
+            تم تطبيق ألوان <strong>الهجين الفخم</strong> (الفحمي الداكن <code>#14161A</code>، العاجي الدافئ <code>#F9F9F7</code>، والذهبي المطفي <code>#C89B3C</code>) على اللوجو المعتمد (المقترح ج) والديزاين سيستم بالكامل مع خطي <strong>IBM Plex Sans Arabic</strong> و<strong>Tajawal</strong>.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href="design-system.html" class="btn btn--amber btn--lg">استعرض الديزاين سيستم كاملًا</a>
+            <a href="design-system.html" class="btn btn--gold btn--lg">استعرض الديزاين سيستم كاملًا</a>
             <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="السلام عليكم شركة العاصمة لنقل الأثاث، محتاج تسعير لنقل عفش." data-track-label="foundation_wa">
               واتساب فوري
             </a>
-            <a href="tel:+201030058104" class="btn btn--outline-light btn--lg" data-call-link data-track-label="foundation_call">
+            <a href="tel:+201030058104" class="btn btn--outline-dark btn--lg" data-call-link data-track-label="foundation_call">
               اتصل: <span class="phone-ltr">01030058104</span>
             </a>
           </div>
@@ -105,14 +106,39 @@
         </div>
       </div>
     </section>
+
+    <section class="section section--ivory section--compact">
+      <div class="container">
+        <div class="grid-4">
+          <div class="metric-card">
+            <div class="metric-card__value">+12 سنة</div>
+            <div class="metric-card__label">خبرة منذ 2014</div>
+          </div>
+          <div class="metric-card metric-card--dark">
+            <div class="metric-card__value">13 منطقة</div>
+            <div class="metric-card__label">داخل القاهرة الكبرى</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__value">6 محافظات</div>
+            <div class="metric-card__label">نقل وتغليف للسفر</div>
+          </div>
+          <div class="metric-card metric-card--dark">
+            <div class="metric-card__value">24/7</div>
+            <div class="metric-card__label">متاح يوميًا بدون إجازات</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- Dark Executive Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="flex flex-wrap items-center justify-between gap-6">
         <img src="assets/brand/logo-horizontal-dark.svg" alt="شركة العاصمة لنقل وتغليف الأثاث" style="max-width: 280px; width: 100%;" />
         <div class="text-sm">
-          المقطم، القاهرة • متاح 24/7 بدون إجازات • <a href="tel:+201030058104" class="phone-ltr font-bold" style="color: var(--color-white);" data-call-link>01030058104</a>
+          المقطم، القاهرة • متاح 24/7 بدون إجازات •
+          <a href="tel:+201030058104" class="phone-ltr font-bold" style="color: var(--gold-light);" data-call-link>01030058104</a>
         </div>
       </div>
       <div class="site-footer__bottom">
@@ -122,11 +148,10 @@
     </div>
   </footer>
 
-  <!-- Fixed Mobile Sticky Conversion Bar -->
+  <!-- Fixed Sticky Mobile Bar (50/50 Dark Executive, < 768px) -->
   <div class="mobile-sticky-bar" aria-label="أزرار التواصل السريع">
-    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال الآن</a>
+    <a href="tel:+201030058104" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال مباشر</a>
     <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
-    <a href="design-system.html" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--quote">الديزاين سيستم</a>
   </div>
 
   <script src="assets/js/config.js"></script>

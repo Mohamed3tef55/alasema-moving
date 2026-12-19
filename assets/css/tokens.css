@@ -1,80 +1,68 @@
 /* ==========================================================================
    شركة العاصمة لنقل الأثاث — Design System Tokens
-   Phase 2: Foundation & Visual Identity (Approved Concept C)
+   الهجين الفخم (Hybrid Executive) — 60 / 30 / 10 Color Architecture
    ========================================================================== */
 
 :root {
-  /* --- Brand Primary: Royal Capital Navy --- */
-  --color-navy-950: #09172B;
-  --color-navy-900: #0F2544;
-  --color-navy-800: #17345E;
-  --color-navy-700: #23497D;
-  --color-navy-600: #315D96;
-  --color-navy-100: #E7EEF7;
-  --color-navy-50:  #F2F6FB;
+  /* --- Light Surfaces (60%) --- */
+  --bg-ivory:       #F9F9F7;
+  --bg-surface:     #FFFFFF;
+  --bg-subtle:      #F2F0EB;
+  --border-light:   #E5E2DC;
+  --border-input:   #D6D3CD;
 
-  /* --- Brand Accent: Warm Amber Orange --- */
-  --color-amber-700: #B4560A;
-  --color-amber-600: #D06812;
-  --color-amber-500: #E87A1E;
-  --color-amber-400: #F49542;
-  --color-amber-200: #FAD7B8;
-  --color-amber-100: #FEF0E3;
+  /* --- Dark Executive Surfaces (30%) --- */
+  --dark-obsidian:      #14161A;
+  --dark-elevated:      #1E2128;
+  --border-dark-gold:   rgba(200, 155, 60, 0.25);
+  --border-dark-subtle: rgba(255, 255, 255, 0.10);
 
-  /* --- Secondary Warm Accent: Brass Gold --- */
-  --color-gold-500: #C9932E;
-  --color-gold-100: #FBF3E2;
+  /* --- Brushed Gold Accents (10%) --- */
+  --gold-primary:   #C89B3C;
+  --gold-hover:     #D9AC4A;
+  --gold-light:     #E5C675;
+  --gold-deep:      #A17A26;
+  --gold-tint:      #FEF9E7;
+  --gold-tint-text: #854D0E;
 
-  /* --- Conversion Channel: WhatsApp Official --- */
-  --color-whatsapp-600: #1DA851;
-  --color-whatsapp-500: #25D366;
-  --color-whatsapp-100: #E7FBEF;
+  /* --- Typography Colors --- */
+  --text-primary:       #18181B;
+  --text-secondary:     #52525B;
+  --text-muted:         #71717A;
+  --text-on-dark:       #F9F9F7;
+  --text-on-dark-muted: #D4D4D8;
+  --text-on-dark-dim:   #A1A1AA;
 
-  /* --- Neutrals & Surfaces --- */
-  --color-white:      #FFFFFF;
-  --color-surface:    #F7F9FC;
-  --color-surface-alt:#EEF2F7;
-  --color-border:     #DCE4EF;
-  --color-border-strong: #C3D0E2;
+  /* --- Semantic & Channel Colors --- */
+  --success:        #16A34A;
+  --success-bg:     #DCFCE7;
+  --warning:        #F59E0B;
+  --error:          #DC2626;
+  --whatsapp:       #25D366;
+  --whatsapp-hover: #1EBE5D;
 
-  /* --- Text Semantic Tokens --- */
-  --color-text:         #0F2544;
-  --color-text-secondary:#425570;
-  --color-text-muted:   #647791;
-  --color-text-inverse: #FFFFFF;
-  --color-text-inverse-muted: #CBD5E1;
-
-  /* --- Status Semantic Tokens --- */
-  --color-success: #15803D;
-  --color-success-bg: #DCFCE7;
-  --color-warning: #B45309;
-  --color-warning-bg: #FEF3C7;
-  --color-danger:  #B91C1C;
-  --color-danger-bg: #FEE2E2;
-  --color-info:    #1D4ED8;
-  --color-info-bg: #DBEAFE;
-
-  /* --- Typography --- */
-  --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
-  --font-body:    'Tajawal', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  /* --- Typography (Approved: IBM Plex Sans Arabic + Tajawal) --- */
+  --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono:    ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* Fluid Type Scale */
-  --text-display: clamp(2.1rem, 4.4vw, 3.35rem);
-  --text-h1:      clamp(1.85rem, 3.6vw, 2.75rem);
-  --text-h2:      clamp(1.5rem, 2.8vw, 2.15rem);
-  --text-h3:      clamp(1.2rem, 1.9vw, 1.45rem);
-  --text-h4:      1.08rem;
-  --text-lead:    clamp(1.02rem, 1.5vw, 1.18rem);
-  --text-body:    1rem;
-  --text-sm:      0.875rem;
-  --text-xs:      0.78rem;
+  /* Fluid Type Scale (from Hybrid Executive Blueprint) */
+  --text-display:   clamp(1.75rem, 3.8vw, 2.75rem);
+  --text-h1:        clamp(1.75rem, 3.6vw, 2.6rem);
+  --text-h2:        clamp(1.375rem, 2.6vw, 2rem);
+  --text-h3:        clamp(1.0625rem, 1.5vw, 1.25rem);
+  --text-metric:    clamp(1.25rem, 2vw, 1.5rem);
+  --text-lead:      clamp(0.9375rem, 1.2vw, 1.0625rem);
+  --text-body:      0.9375rem;   /* 15px */
+  --text-sm:        0.875rem;    /* 14px */
+  --text-btn:       0.875rem;    /* 14px */
+  --text-xs:        0.75rem;     /* 12px minimum */
 
   /* Line Heights */
-  --leading-tight:  1.25;
-  --leading-snug:   1.4;
-  --leading-normal: 1.65;
-  --leading-loose:  1.8;
+  --leading-tight:   1.25;
+  --leading-snug:    1.35;
+  --leading-normal:  1.7;
+  --leading-relaxed: 1.75;
 
   /* Font Weights */
   --weight-regular:   400;
@@ -83,7 +71,7 @@
   --weight-bold:      700;
   --weight-extrabold: 800;
 
-  /* --- Spacing Scale (4px base) --- */
+  /* --- Spacing Scale (8px Base Scale) --- */
   --space-1:  0.25rem;  /* 4px */
   --space-2:  0.5rem;   /* 8px */
   --space-3:  0.75rem;  /* 12px */
@@ -91,43 +79,39 @@
   --space-5:  1.25rem;  /* 20px */
   --space-6:  1.5rem;   /* 24px */
   --space-8:  2rem;     /* 32px */
-  --space-10: 2.5rem;   /* 40px */
   --space-12: 3rem;     /* 48px */
   --space-16: 4rem;     /* 64px */
-  --space-20: 5rem;     /* 80px */
-  --space-24: 6rem;     /* 96px */
 
   /* --- Layout --- */
-  --container-max: 1200px;
-  --container-narrow: 860px;
-  --header-height: 76px;
-  --mobile-bar-height: 68px;
+  --container-max:     1200px;
+  --container-narrow:  860px;
+  --header-height:     74px;
+  --mobile-bar-height: 76px;
 
   /* --- Border Radii --- */
-  --radius-sm:   8px;
-  --radius-md:   12px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
-  --radius-full: 9999px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-pill: 9999px;
 
-  /* --- Shadows --- */
-  --shadow-xs:    0 1px 2px rgba(15, 37, 68, 0.05);
-  --shadow-sm:    0 2px 8px rgba(15, 37, 68, 0.06);
-  --shadow-md:    0 8px 24px rgba(15, 37, 68, 0.08);
-  --shadow-lg:    0 16px 40px rgba(15, 37, 68, 0.12);
-  --shadow-navy:  0 10px 26px rgba(15, 37, 68, 0.24);
-  --shadow-amber: 0 10px 24px rgba(232, 122, 30, 0.28);
-  --shadow-wa:    0 10px 24px rgba(37, 211, 102, 0.28);
+  /* --- Elevation & Shadows --- */
+  --shadow-sm:        0 2px 8px rgba(20, 22, 26, 0.05);
+  --shadow-card:      0 10px 28px -8px rgba(20, 22, 26, 0.08);
+  --shadow-floating:  0 20px 44px -12px rgba(20, 22, 26, 0.16);
+  --shadow-gold-glow: 0 8px 24px -6px rgba(200, 155, 60, 0.30);
 
-  /* --- Transitions --- */
-  --transition-fast: 150ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  --transition-base: 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  --transition-slow: 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* --- Motion --- */
+  --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease-executive);
+  --transition-base: 260ms var(--ease-executive);
+  --transition-slow: 350ms var(--ease-executive);
 
   /* --- Z-Index Layers --- */
-  --z-base:    1;
-  --z-header:  100;
-  --z-sticky:  200;
-  --z-drawer:  300;
-  --z-modal:   400;
+  --z-base:   1;
+  --z-bridge: 10;
+  --z-sticky: 50;
+  --z-header: 100;
+  --z-drawer: 300;
+  --z-modal:  400;
 }
