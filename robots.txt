@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /design-system.html
+Disallow: /media-showcase.html
+Disallow: /scripts/
+
+Sitemap: https://alasemamoving.com/sitemap.xml
