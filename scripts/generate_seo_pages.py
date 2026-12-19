@@ -1372,7 +1372,7 @@ def generate_blog_pages() -> list[str]:
 def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     entries = []
     # Homepage first
-    all_pages = [("", "1.0", "weekly")] + [(u, "0.85" if u.startswith("services/") else "0.8", "monthly") for u in rel_urls]
+    all_pages = [("", "1.0", "weekly"), ("gallery.html", "0.85", "monthly")] + [(u, "0.85" if u.startswith("services/") else "0.8", "monthly") for u in rel_urls]
     for path, prio, freq in all_pages:
         loc = f"{SITE_URL}/" if path == "" else f"{SITE_URL}/{path}"
         entries.append(
@@ -1395,8 +1395,6 @@ def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     robots = (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /design-system.html\n"
-        "Disallow: /media-showcase.html\n"
         "Disallow: /scripts/\n\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )

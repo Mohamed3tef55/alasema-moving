@@ -17,15 +17,16 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NOINDEX_PAGES = {"design-system.html", "media-showcase.html", "404.html"}
+NOINDEX_PAGES = {"404.html"}
 OLD_PHONES = ["01019145882", "01008431672"]
 OLD_HEXES = ["#0F2544", "#E87A1E"]
+FORBIDDEN_INTERNAL = ["design-system.html", "media-showcase.html", "assets/images/raw/"]
 
 
 def main() -> None:
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
     print(f"=== 1. INVENTORY ({len(html_files)} HTML files) ===")
-    assert len(html_files) == 34, f"Expected 34 HTML files, found {len(html_files)}"
+    assert len(html_files) == 33, f"Expected 33 HTML files, found {len(html_files)}"
 
     missing_links: list[tuple[str, str]] = []
     checked_links = 0
@@ -77,11 +78,13 @@ def main() -> None:
             if "alt=" not in img_tag:
                 a11y_issues.append((rel, f"<img> missing alt: {img_tag[:60]}"))
 
-        # Phone safety (skip media-showcase.html which documents excluded photos)
-        if rel != "media-showcase.html":
-            for op in OLD_PHONES:
-                if op in txt:
-                    phone_issues.append((rel, f"contains old phone number {op}"))
+        # Phone safety & zero internal dev references
+        for op in OLD_PHONES:
+            if op in txt:
+                phone_issues.append((rel, f"contains old phone number {op}"))
+        for fi in FORBIDDEN_INTERNAL:
+            if fi in txt:
+                seo_issues.append((rel, f"references internal file {fi}"))
 
         # SEO
         if rel in NOINDEX_PAGES:
@@ -108,9 +111,9 @@ def main() -> None:
     tree = ET.parse(ROOT / "sitemap.xml")
     urls = tree.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
     print(f"sitemap.xml URLs: {len(urls)}")
-    assert len(urls) == 31
+    assert len(urls) == 32
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    assert "Sitemap:" in robots and "design-system.html" in robots
+    assert "Sitemap:" in robots and "Disallow: /scripts/" in robots
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["dir"] == "rtl" and manifest["theme_color"] == "#14161A"
     print("robots.txt & manifest.webmanifest: OK")
