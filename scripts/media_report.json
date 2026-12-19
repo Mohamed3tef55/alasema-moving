@@ -1,0 +1,166 @@
+{
+  "real": [
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.47 PM (4).jpeg",
+      "dst": "fleet-winch-highrise-hero.webp",
+      "label": "الأسطول والونش الهيدروليكي — أبراج القاهرة",
+      "orig_dims": "960x1280",
+      "new_dims": "960x1280",
+      "orig_kb": 192.8,
+      "new_kb": 166.8,
+      "saved_pct": 13.5,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.48 PM (1).jpeg",
+      "dst": "winch-compound-wrapped-truck.webp",
+      "label": "تغليف كرتون وعربية مغلقة وونش — كمبوند سكني",
+      "orig_dims": "1040x780",
+      "new_dims": "1040x694",
+      "orig_kb": 103.2,
+      "new_kb": 84.1,
+      "saved_pct": 18.5,
+      "watermark_cropped": true
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.48 PM (2).jpeg",
+      "dst": "winch-office-glass-building.webp",
+      "label": "رفع لمبنى إداري وتجاري بواجهة زجاجية",
+      "orig_dims": "780x1040",
+      "new_dims": "780x1040",
+      "orig_kb": 102.2,
+      "new_kb": 74.7,
+      "saved_pct": 26.9,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.45 PM (2).jpeg",
+      "dst": "winch-commercial-wrapped-chairs.webp",
+      "label": "أثاث مغلف بالكامل وونش رفع وقت الشروق/الغروب",
+      "orig_dims": "1040x780",
+      "new_dims": "1000x750",
+      "orig_kb": 84.6,
+      "new_kb": 56.3,
+      "saved_pct": 33.4,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.47 PM (3).jpeg",
+      "dst": "winch-highrise-tower-red.webp",
+      "label": "ونش أدوار مرتفعة (الدور التاسع) مع عربية مغلقة",
+      "orig_dims": "1080x1438",
+      "new_dims": "1000x1331",
+      "orig_kb": 233.2,
+      "new_kb": 231.4,
+      "saved_pct": 0.8,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.47 PM (1).jpeg",
+      "dst": "winch-tall-tower-lift.webp",
+      "label": "رفع آمن للأدوار العالية — أبراج سكنية",
+      "orig_dims": "949x1280",
+      "new_dims": "949x1280",
+      "orig_kb": 167.8,
+      "new_kb": 147.6,
+      "saved_pct": 12.0,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.45 PM.jpeg",
+      "dst": "fleet-convoy-winch-truck.webp",
+      "label": "تشكيلة الأسطول: ونش هيدروليكي وعربية صندوق مغلقة",
+      "orig_dims": "960x1280",
+      "new_dims": "960x1280",
+      "orig_kb": 171.3,
+      "new_kb": 161.8,
+      "saved_pct": 5.5,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.44 PM.jpeg",
+      "dst": "winch-compound-villa.webp",
+      "label": "نقل بالونش داخل كمبوند سكني راقٍ",
+      "orig_dims": "1040x780",
+      "new_dims": "1000x750",
+      "orig_kb": 130.4,
+      "new_kb": 111.3,
+      "saved_pct": 14.7,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.46 PM (1).jpeg",
+      "dst": "winch-commercial-medical.webp",
+      "label": "رفع أجهزة ومعدات لمبنى طبي وتجاري",
+      "orig_dims": "1200x1600",
+      "new_dims": "1000x1333",
+      "orig_kb": 276.5,
+      "new_kb": 179.5,
+      "saved_pct": 35.1,
+      "watermark_cropped": false
+    },
+    {
+      "src": "WhatsApp Image 2026-12-19 at 12.17.48 PM (3).jpeg",
+      "dst": "winch-highrise-blue.webp",
+      "label": "ونش أزرق للأدوار العليا (الدور التاسع)",
+      "orig_dims": "780x1040",
+      "new_dims": "780x926",
+      "orig_kb": 100.1,
+      "new_kb": 69.9,
+      "saved_pct": 30.1,
+      "watermark_cropped": true
+    }
+  ],
+  "editorial": [
+    {
+      "dst": "hero-compound-lift.webp",
+      "label": "هيرو الصفحة الرئيسية — كمبوند القاهرة الجديدة 8 صباحًا",
+      "orig_dims": "1344x756",
+      "new_dims": "1344x756",
+      "orig_kb": 885.7,
+      "new_kb": 223.4,
+      "saved_pct": 74.8
+    },
+    {
+      "dst": "service-packing.webp",
+      "label": "خدمة التغليف الشامل — بابلز وكرتون واسترتش",
+      "orig_dims": "1152x864",
+      "new_dims": "1000x750",
+      "orig_kb": 636.3,
+      "new_kb": 83.7,
+      "saved_pct": 86.9
+    },
+    {
+      "dst": "service-carpentry.webp",
+      "label": "خدمة الفك والتركيب — نجارين متخصصين",
+      "orig_dims": "1152x864",
+      "new_dims": "1000x750",
+      "orig_kb": 575.8,
+      "new_kb": 61.0,
+      "saved_pct": 89.4
+    },
+    {
+      "dst": "service-office-moving.webp",
+      "label": "خدمة نقل المكاتب والشركات — مبنى إداري",
+      "orig_dims": "1152x864",
+      "new_dims": "1000x750",
+      "orig_kb": 621.2,
+      "new_kb": 75.6,
+      "saved_pct": 87.8
+    }
+  ],
+  "reel": {
+    "file": "assets/videos/alasema-reel.webp",
+    "dims": "580x386",
+    "frames": 52,
+    "size_mb": 1.47,
+    "size_kb": 1505.7
+  },
+  "totals": {
+    "real_count": 10,
+    "editorial_count": 4,
+    "orig_total_kb": 1562.1,
+    "opt_total_kb": 1283.4,
+    "saved_pct": 17.8
+  }
+}

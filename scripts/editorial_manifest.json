@@ -1,0 +1,26 @@
+[
+  {
+    "src": "C:\\Users\\mohamedatefali\\.gemini\\antigravity\\brain\\fde6ce25-99ba-4f65-8ee6-df5003ff798d\\new_cairo_furniture_lift_hero_1797680900877.jpg",
+    "dst": "hero-compound-lift.webp",
+    "max_w": 1400,
+    "label": "هيرو الصفحة الرئيسية — كمبوند القاهرة الجديدة 8 صباحًا"
+  },
+  {
+    "src": "C:\\Users\\mohamedatefali\\.gemini\\antigravity\\brain\\fde6ce25-99ba-4f65-8ee6-df5003ff798d\\egyptian_movers_packing_furniture_1797680898709.jpg",
+    "dst": "service-packing.webp",
+    "max_w": 1000,
+    "label": "خدمة التغليف الشامل — بابلز وكرتون واسترتش"
+  },
+  {
+    "src": "C:\\Users\\mohamedatefali\\.gemini\\antigravity\\brain\\fde6ce25-99ba-4f65-8ee6-df5003ff798d\\cairo_carpenter_wardrobe_1797680899323.jpg",
+    "dst": "service-carpentry.webp",
+    "max_w": 1000,
+    "label": "خدمة الفك والتركيب — نجارين متخصصين"
+  },
+  {
+    "src": "C:\\Users\\mohamedatefali\\.gemini\\antigravity\\brain\\fde6ce25-99ba-4f65-8ee6-df5003ff798d\\cairo_office_relocation_editorial_1797680899907.jpg",
+    "dst": "service-office-moving.webp",
+    "max_w": 1000,
+    "label": "خدمة نقل المكاتب والشركات — مبنى إداري"
+  }
+]
