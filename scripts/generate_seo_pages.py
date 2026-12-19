@@ -594,6 +594,12 @@ WA_ICON_SVG = (
 )
 
 
+PHONE_ICON_SVG = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.34 1.7.65 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.22a2 2 0 0 1 2.11-.45c.8.31 1.64.53 2.5.65A2 2 0 0 1 22 16.92z"></path></svg>'
+)
+
+
 def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_rel: str, schemas: list[dict]) -> str:
     schema_tags = "\n  ".join(
         f'<script type="application/ld+json">\n{json.dumps(s, ensure_ascii=False, indent=2)}\n  </script>'
@@ -657,7 +663,7 @@ def render_header(active: str = "") -> str:
 
       <div class="header-actions">
         <a href="tel:{PHONE_INTL}" class="header-phone" data-call-link><span class="phone-ltr">{PHONE_LOCAL}</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">عرض سعر فوري</a>
+        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب تسعيرك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -689,7 +695,7 @@ def render_header(active: str = "") -> str:
       </nav>
       <div class="flex-col gap-2 mt-4">
         <a href="tel:{PHONE_INTL}" class="btn btn--gold btn--block" data-call-link>اتصال: <span class="phone-ltr">{PHONE_LOCAL}</span></a>
-        <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">واتساب فوري</a>
+        <a href="#" class="btn btn--whatsapp btn--block" data-wa-message="السلام عليكم شركة العاصمة، محتاج تسعير لنقل أثاث.">راسلنا واتساب</a>
       </div>
     </aside>
   </div>"""
@@ -706,7 +712,7 @@ def render_footer(wa_msg: str) -> str:
         <p class="final-cta__lead">مقرنا المقطم • نخدم 13 منطقة بالقاهرة الكبرى و6 خطوط محافظات • متاحون يوميًا بدون إجازات والبدء المفضل 8 صباحًا.</p>
         <div class="final-cta__actions">
           <a href="tel:{PHONE_INTL}" class="btn btn--gold btn--lg" data-call-link>اتصل الآن: <span class="phone-ltr">{PHONE_LOCAL}</span></a>
-          <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{safe_msg}">{WA_ICON_SVG}<span>واتساب فوري</span></a>
+          <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{safe_msg}">{WA_ICON_SVG}<span>راسلنا على واتساب</span></a>
         </div>
       </div>
     </div>
@@ -758,8 +764,8 @@ def render_footer(wa_msg: str) -> str:
   </footer>
 
   <div class="mobile-sticky-bar" aria-label="أزرار التواصل السريع">
-    <a href="tel:{PHONE_INTL}" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>اتصال مباشر</a>
-    <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="{safe_msg}">واتساب فوري</a>
+    <a href="tel:{PHONE_INTL}" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--call" data-call-link>{PHONE_ICON_SVG}<span>اتصل الآن</span></a>
+    <a href="#" class="mobile-sticky-bar__btn mobile-sticky-bar__btn--wa" data-wa-message="{safe_msg}">{WA_ICON_SVG}<span>واتساب</span></a>
   </div>
 
   <script src="../assets/js/config.js"></script>
@@ -889,7 +895,7 @@ def generate_service_pages() -> list[str]:
             <p class="sub-hero__lead">{html.escape(svc["lead"])}</p>
             <div class="sub-hero__ctas">
               <a href="tel:{PHONE_INTL}" class="btn btn--gold btn--lg" data-call-link>اتصل: <span class="phone-ltr">{PHONE_LOCAL}</span></a>
-              <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{html.escape(wa_msg)}">{WA_ICON_SVG}<span>واتساب فوري</span></a>
+              <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{html.escape(wa_msg)}">{WA_ICON_SVG}<span>راسلنا واتساب</span></a>
             </div>
           </div>
           <div class="sub-hero__media">
@@ -1058,7 +1064,7 @@ def generate_area_pages() -> list[str]:
             <p class="sub-hero__lead">{html.escape(area["lead"])}</p>
             <div class="sub-hero__ctas">
               <a href="tel:{PHONE_INTL}" class="btn btn--gold btn--lg" data-call-link>اتصل: <span class="phone-ltr">{PHONE_LOCAL}</span></a>
-              <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{html.escape(wa_msg)}">{WA_ICON_SVG}<span>واتساب فوري</span></a>
+              <a href="#" class="btn btn--whatsapp btn--lg" data-wa-message="{html.escape(wa_msg)}">{WA_ICON_SVG}<span>راسلنا واتساب</span></a>
             </div>
           </div>
           <div class="sub-hero__media">
@@ -1279,7 +1285,7 @@ def generate_blog_pages() -> list[str]:
               <h3>استشارة وتسعير مجاني عبر واتساب</h3>
               <p class="text-sm">ابعتلنا المنطقة والدور أو صور الشارع والبلكونة وهنرشحلك الحل الأنسب والسعر النهائي فورًا.</p>
               <div class="flex-col gap-2 mt-4">
-                <a href="#" class="btn btn--gold btn--block" data-wa-message="{html.escape(wa_msg)}">واتساب فوري</a>
+                <a href="#" class="btn btn--gold btn--block" data-wa-message="{html.escape(wa_msg)}">راسلنا واتساب</a>
                 <a href="tel:{PHONE_INTL}" class="btn btn--outline-dark btn--block" data-call-link><span class="phone-ltr">{PHONE_LOCAL}</span></a>
               </div>
             </div>
