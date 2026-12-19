@@ -1,0 +1,19 @@
+{
+  "name": "شركة العاصمة لنقل الأثاث",
+  "short_name": "العاصمة",
+  "description": "نقل وتغليف وفك وتركيب الأثاث وونش الرفع الهيدروليكي بالقاهرة الكبرى والمحافظات — خبرة أكثر من 12 سنة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#14161A",
+  "background_color": "#F9F9F7",
+  "icons": [
+    {
+      "src": "assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
