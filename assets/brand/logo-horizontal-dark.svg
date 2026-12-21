@@ -14,7 +14,7 @@
   <rect x="275" y="22" width="2" height="56" rx="1" fill="#C89B3C" fill-opacity="0.35"/>
   <!-- Brand Typography -->
   <text x="262" y="51" text-anchor="start" font-family="'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', Tahoma, sans-serif" font-size="34" font-weight="800" fill="#F9F9F7" direction="rtl">شركة العاصمة</text>
-  <text x="262" y="76" text-anchor="start" font-family="'Tajawal', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif" font-size="16" font-weight="600" fill="#E5C675" direction="rtl">لنقل وتغليف الأثاث • منذ 2014</text>
+  <text x="262" y="76" text-anchor="start" font-family="'Tajawal', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif" font-size="16" font-weight="600" fill="#E5C675" direction="rtl">لنقل الأثاث • منذ 2014</text>
   <!-- Subtle Accent Dot -->
   <circle cx="24" cy="71" r="4" fill="#C89B3C"/>
 </svg>

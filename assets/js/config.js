@@ -9,7 +9,7 @@
   const ALASEMA_CONFIG = {
     brandName: 'شركة العاصمة لنقل الأثاث',
     brandShortName: 'شركة العاصمة',
-    tagline: 'لنقل وتغليف الأثاث • منذ 2014',
+    tagline: 'لنقل الأثاث • منذ 2014',
     foundingYear: 2014,
     yearsExperience: 12,
     phoneLocal: '01030058104',
@@ -58,14 +58,9 @@
     ],
 
     services: [
-      { id: 'apartments-villas', name: 'نقل الشقق والفيلات', slug: 'apartments-villas' },
+      { id: 'apartments-villas', name: 'نقل أثاث الشقق والفيلات', slug: 'apartments-villas' },
       { id: 'winch', name: 'ونش رفع الأثاث الهيدروليكي', slug: 'furniture-winch' },
-      { id: 'carpentry', name: 'فك وتركيب الأثاث (نجارين)', slug: 'dismantling-assembly' },
-      { id: 'packing', name: 'التغليف الشامل للأثاث', slug: 'packing' },
-      { id: 'appliances-ac', name: 'فك وتركيب الأجهزة والتكييفات', slug: 'appliances-ac' },
-      { id: 'offices', name: 'نقل المكاتب والشركات', slug: 'offices-companies' },
-      { id: 'storage', name: 'تخزين الأثاث الآمن', slug: 'furniture-storage' },
-      { id: 'heavy-items', name: 'نقل القطع الثقيلة والحساسة', slug: 'heavy-fragile-items' }
+      { id: 'offices', name: 'نقل أثاث المكاتب والشركات', slug: 'offices-companies' }
     ],
 
     /**

@@ -21,12 +21,13 @@ NOINDEX_PAGES = {"404.html"}
 OLD_PHONES = ["01019145882", "01008431672"]
 OLD_HEXES = ["#0F2544", "#E87A1E"]
 FORBIDDEN_INTERNAL = ["design-system.html", "media-showcase.html", "assets/images/raw/"]
+BANNED_SERVICE_TERMS = ["تكييف", "تخزين", "نجارين", "نجارون", "فك وتركيب", "تغليف", "بابلز", "استرتش", "بيانو", "خزن"]
 
 
 def main() -> None:
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
     print(f"=== 1. INVENTORY ({len(html_files)} HTML files) ===")
-    assert len(html_files) == 33, f"Expected 33 HTML files, found {len(html_files)}"
+    assert len(html_files) == 28, f"Expected 28 HTML files, found {len(html_files)}"
 
     missing_links: list[tuple[str, str]] = []
     checked_links = 0
@@ -85,6 +86,9 @@ def main() -> None:
         for fi in FORBIDDEN_INTERNAL:
             if fi in txt:
                 seo_issues.append((rel, f"references internal file {fi}"))
+        for bt in BANNED_SERVICE_TERMS:
+            if bt in txt:
+                seo_issues.append((rel, f"contains removed service term: {bt}"))
 
         # SEO
         if rel in NOINDEX_PAGES:
@@ -111,7 +115,7 @@ def main() -> None:
     tree = ET.parse(ROOT / "sitemap.xml")
     urls = tree.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
     print(f"sitemap.xml URLs: {len(urls)}")
-    assert len(urls) == 32
+    assert len(urls) == 27
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     assert "Sitemap:" in robots and "Disallow: /scripts/" in robots
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
