@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* --- Light Surfaces (60%) --- */
   --bg-ivory:       #F9F9F7;
   --bg-surface:     #FFFFFF;
@@ -114,4 +115,33 @@
   --z-header: 100;
   --z-drawer: 300;
   --z-modal:  400;
+}
+
+/* ==========================================================================
+   Executive Dark Mode Overrides (data-theme="dark")
+   ========================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- Dark Body Surfaces --- */
+  --bg-ivory:       #0F1115;
+  --bg-surface:     #171A20;
+  --bg-subtle:      #1E222A;
+  --border-light:   rgba(255, 255, 255, 0.10);
+  --border-input:   rgba(200, 155, 60, 0.28);
+
+  /* --- Gold Accents (High Contrast on Dark) --- */
+  --gold-deep:      #E5C675;
+  --gold-tint:      rgba(200, 155, 60, 0.16);
+  --gold-tint-text: #E5C675;
+
+  /* --- Typography Colors --- */
+  --text-primary:   #F5F5F4;
+  --text-secondary: #B8BCC6;
+  --text-muted:     #8E95A3;
+
+  /* --- Deeper Shadows --- */
+  --shadow-sm:       0 2px 10px rgba(0, 0, 0, 0.34);
+  --shadow-card:     0 12px 32px -8px rgba(0, 0, 0, 0.50);
+  --shadow-floating: 0 22px 48px -12px rgba(0, 0, 0, 0.68);
 }

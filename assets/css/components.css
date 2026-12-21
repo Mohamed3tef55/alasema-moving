@@ -531,7 +531,7 @@
 
 .select:hover {
   border-color: var(--gold-primary);
-  background-color: #FCFBF9;
+  background-color: var(--bg-subtle);
 }
 
 /* Custom Hybrid Executive Dropdown (.cselect) */
@@ -576,7 +576,7 @@
 
 .cselect__trigger:hover {
   border-color: var(--gold-primary);
-  background-color: #FCFBF9;
+  background-color: var(--bg-subtle);
 }
 
 .cselect.is-open .cselect__trigger,
@@ -1195,4 +1195,119 @@
   gap: var(--space-3);
   font-size: var(--text-xs);
   color: var(--text-on-dark-dim);
+}
+
+/* --------------------------------------------------------------------------
+   10. Theme Switcher Button (Dark / Light Executive Mode)
+   -------------------------------------------------------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: var(--dark-elevated);
+  border: 1px solid var(--border-dark-gold);
+  border-radius: var(--radius-md);
+  color: var(--gold-light);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: rgba(200, 155, 60, 0.16);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.14);
+  transform: translateY(-1px);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Smooth theme transition on key surfaces */
+body,
+.section,
+.card,
+.floating-quote-card,
+.metric-card,
+.service-visual-card,
+.why-card,
+.process-step,
+.pricing-transparency,
+.area-group-card,
+.checklist-card {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+/* Targeted Executive Dark Mode Refinements */
+html[data-theme="dark"] .btn--dark {
+  background-color: var(--gold-primary);
+  color: var(--dark-obsidian);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+html[data-theme="dark"] .btn--dark:hover {
+  background-color: var(--gold-hover);
+  color: var(--dark-obsidian);
+}
+
+html[data-theme="dark"] .btn--outline:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  background-color: var(--bg-subtle);
+}
+
+html[data-theme="dark"] .floating-quote-card {
+  border-color: var(--border-dark-gold);
+}
+
+html[data-theme="dark"] .metric-card--dark,
+html[data-theme="dark"] .area-group-card--dark {
+  border-top-color: rgba(229, 198, 117, 0.55);
+}
+
+html[data-theme="dark"] .area-chip--primary {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: var(--dark-obsidian);
+}
+
+html[data-theme="dark"] .area-chip--primary:hover {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: var(--dark-obsidian);
+}
+
+html[data-theme="dark"] .segment-group__btn.is-active,
+html[data-theme="dark"] .segment-group__btn:hover {
+  background-color: var(--gold-primary);
+  color: var(--dark-obsidian);
+}
+
+html[data-theme="dark"] .card--vip {
+  background: linear-gradient(160deg, #0B0D11 0%, #151820 100%);
+  border-color: rgba(200, 155, 60, 0.42);
+}
+
+html[data-theme="dark"] .process-step__num {
+  background-color: var(--gold-tint);
+  border-color: var(--border-dark-gold);
+  color: var(--gold-light);
+}
+
+html[data-theme="dark"] .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E5C675' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }

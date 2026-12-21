@@ -165,7 +165,72 @@
     });
   }
 
+  /**
+   * Persistent Dark / Light theme toggle injected cleanly into header actions.
+   */
+  function initThemeToggle() {
+    const STORAGE_KEY = 'alasema-theme';
+    const SUN_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4"></circle>' +
+      '<line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line>' +
+      '<line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>' +
+      '<line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line>' +
+      '<line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>';
+    const MOON_SVG =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+    function getCurrentTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme, btn) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (btn) {
+        const isDark = theme === 'dark';
+        btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        btn.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
+        btn.setAttribute('title', isDark ? 'الوضع الفاتح' : 'الوضع الداكن');
+        btn.setAttribute('aria-pressed', String(isDark));
+      }
+    }
+
+    const actions = document.querySelector('.header-actions');
+    const initialTheme = getCurrentTheme();
+    let toggleBtn = null;
+
+    if (actions) {
+      toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'theme-toggle';
+
+      const menuToggle = actions.querySelector('.menu-toggle');
+      if (menuToggle) {
+        actions.insertBefore(toggleBtn, menuToggle);
+      } else {
+        actions.appendChild(toggleBtn);
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next, toggleBtn);
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch (e) {}
+        trackEvent('theme_toggle', { theme: next });
+      });
+    }
+
+    applyTheme(initialTheme, toggleBtn);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initThemeToggle();
     hydrateContactLinks();
     initStickyHeader();
     initMobileDrawer();
