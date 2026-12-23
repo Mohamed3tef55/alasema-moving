@@ -27,7 +27,7 @@ BANNED_SERVICE_TERMS = ["تكييف", "تخزين", "نجارين", "نجارو�
 def main() -> None:
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
     print(f"=== 1. INVENTORY ({len(html_files)} HTML files) ===")
-    assert len(html_files) == 28, f"Expected 28 HTML files, found {len(html_files)}"
+    assert len(html_files) == 31, f"Expected 31 HTML files, found {len(html_files)}"
 
     missing_links: list[tuple[str, str]] = []
     checked_links = 0
@@ -97,9 +97,23 @@ def main() -> None:
         else:
             if 'rel="canonical"' not in txt:
                 seo_issues.append((rel, "indexable page missing canonical link"))
+            og_img_m = re.search(r'<meta property="og:image" content="([^"]*)"', txt)
+            if not og_img_m or not og_img_m.group(1).startswith("https://"):
+                seo_issues.append((rel, "og:image missing or not absolute https://"))
+            if 'name="twitter:card"' not in txt:
+                seo_issues.append((rel, "missing twitter:card meta"))
+            if 'hreflang="ar-eg"' not in txt:
+                seo_issues.append((rel, 'missing hreflang="ar-eg"'))
+            if "alasemamoving.com" in txt:
+                seo_issues.append((rel, "still references old placeholder alasemamoving.com"))
 
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
-            json.loads(block)
+            parsed = json.loads(block)
+            if "image" in parsed:
+                imgs = parsed["image"] if isinstance(parsed["image"], list) else [parsed["image"]]
+                for im_url in imgs:
+                    if isinstance(im_url, str) and not im_url.startswith("https://"):
+                        seo_issues.append((rel, f"JSON-LD image not absolute https://: {im_url}"))
             json_ld_count += 1
 
     print(f"Links checked (incl. #anchors): {checked_links} | Broken: {len(missing_links)}")
@@ -111,16 +125,28 @@ def main() -> None:
     print(f"SEO/noindex issues: {len(seo_issues)} | Valid JSON-LD blocks: {json_ld_count}")
     assert not seo_issues, f"SEO issues: {seo_issues}"
 
-    print("\n=== 2. XML, ROBOTS & MANIFEST ===")
+    print("\n=== 2. XML, ROBOTS, LLMS, VERCEL & MANIFEST ===")
     tree = ET.parse(ROOT / "sitemap.xml")
     urls = tree.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
     print(f"sitemap.xml URLs: {len(urls)}")
-    assert len(urls) == 27
+    assert len(urls) == 30, f"Expected 30 sitemap URLs, found {len(urls)}"
+    sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    assert "alasemamoving.com" not in sitemap_txt, "sitemap.xml still references alasemamoving.com"
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     assert "Sitemap:" in robots and "Disallow: /scripts/" in robots
+    assert "alasemamoving.com" not in robots, "robots.txt still references alasemamoving.com"
+    assert (ROOT / "assets" / "images" / "og-cover.jpg").exists(), "assets/images/og-cover.jpg missing"
+    vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    assert "redirects" in vercel_cfg and "headers" in vercel_cfg, "vercel.json invalid structure"
+    llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert "01030058104" in llms_txt, "llms.txt missing official phone 01030058104"
+    for op in OLD_PHONES:
+        assert op not in llms_txt, f"llms.txt contains old phone {op}"
+    for bt in BANNED_SERVICE_TERMS:
+        assert bt not in llms_txt, f"llms.txt contains banned service term: {bt}"
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["dir"] == "rtl" and manifest["theme_color"] == "#14161A"
-    print("robots.txt & manifest.webmanifest: OK")
+    print("robots.txt, llms.txt, vercel.json, og-cover.jpg & manifest.webmanifest: OK")
 
     print("\n=== 3. PERFORMANCE BUDGET (index.html) ===")
     css_files = ["tokens.css", "base.css", "components.css", "utilities.css", "hero.css", "sections.css"]

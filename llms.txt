@@ -1,0 +1,51 @@
+# شركة العاصمة لنقل الأثاث (Al-Assema Furniture Moving)
+
+> شركة متخصصة في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات في مصر منذ عام 2014 (خبرة +12 سنة).
+
+## Key Facts (حقائق أساسية)
+- **Company Name / الاسم:** شركة العاصمة لنقل الأثاث (Al-Assema Furniture Moving)
+- **Founded / التأسيس:** 2014 (+12 years experience in Egypt)
+- **Headquarters / المقر الرئيسي:** المقطم، القاهرة، مصر (Mokattam, Cairo, Egypt)
+- **Phone & WhatsApp / الهاتف والواتساب:** 01030058104 (+201030058104)
+- **Working Hours / مواعيد العمل:** متاح 24/7 طوال أيام الأسبوع بدون إجازات (24/7, no holidays)
+- **Preferred Start Time / أفضل موعد للبدء:** الساعة 8 صباحًا (8:00 AM)
+- **Pricing / التسعير:** لا توجد أسعار ثابتة معلنة على الموقع؛ يُحدد السعر النهائي عبر واتساب حسب المنطقة والمسافة وحجم الأثاث ورقم الدور والأسانسير والحاجة للونش. المعاينة مطلوبة فقط في الحالات الكبيرة (مثل الفيلات الكبيرة أو مقرات الشركات).
+- **Strict Scope / نطاق العمل:** نقل أثاث فقط — سيارات صندوق مغلقة ومبطنة + ونش رفع هيدروليكي + نقل أثاث المكاتب والشركات.
+- **Website / الموقع:** https://alasema-moving.vercel.app/
+
+## Core Services (الخدمات الأساسية — 3 خدمات متخصصة فقط)
+- [نقل أثاث الشقق والفيلات](https://alasema-moving.vercel.app/services/apartments-villas.html): خدمة نقل أثاث الشقق والفيلات من الباب للباب بخبرة +12 سنة. سيارات صندوق مغلقة ومبطنة، ونش رفع هيدروليك، والتزام بموعد 8 صباحًا يوميًا بدون إجازات. اتصل: 01030058104.
+- [ونش رفع الأثاث الهيدروليكي](https://alasema-moving.vercel.app/services/furniture-winch.html): أحدث أوناش رفع الأثاث الهيدروليكية للأدوار المرتفعة والسلالم الضيقة في المقطم والتجمع الخامس ومدينتي والمعادي ومدينة نصر وأكتوبر. متاح 24/7 بدون إجازات: 01030058104.
+- [نقل أثاث المكاتب والشركات](https://alasema-moving.vercel.app/services/offices-companies.html): نقل منظم لأثاث المكاتب والشركات والمقرات الإدارية في القاهرة الجديدة والعاصمة الإدارية والمعادي ومدينة نصر بدون تعطيل العمل. اتصل: 01030058104.
+
+## Greater Cairo Coverage (مناطق القاهرة الكبرى — 13 منطقة)
+- [المقطم](https://alasema-moving.vercel.app/areas/mokattam.html)
+- [المعادي](https://alasema-moving.vercel.app/areas/maadi.html)
+- [زهراء المعادي](https://alasema-moving.vercel.app/areas/zahraa-maadi.html)
+- [مدينة نصر](https://alasema-moving.vercel.app/areas/nasr-city.html)
+- [حلوان](https://alasema-moving.vercel.app/areas/helwan.html)
+- [التجمع الخامس](https://alasema-moving.vercel.app/areas/tagamoa-5.html)
+- [التجمع الأول](https://alasema-moving.vercel.app/areas/tagamoa-1.html)
+- [مدينتي](https://alasema-moving.vercel.app/areas/madinaty.html)
+- [الرحاب](https://alasema-moving.vercel.app/areas/rehab.html)
+- [الشروق](https://alasema-moving.vercel.app/areas/shorouk.html)
+- [العاصمة الإدارية](https://alasema-moving.vercel.app/areas/new-capital.html)
+- [6 أكتوبر](https://alasema-moving.vercel.app/areas/october.html)
+- [الشيخ زايد](https://alasema-moving.vercel.app/areas/sheikh-zayed.html)
+
+## Governorates Routes (خطوط المحافظات — 6 خطوط)
+- [الإسكندرية](https://alasema-moving.vercel.app/areas/alexandria.html)
+- [السويس](https://alasema-moving.vercel.app/areas/suez.html)
+- [الإسماعيلية](https://alasema-moving.vercel.app/areas/ismailia.html)
+- [المنصورة](https://alasema-moving.vercel.app/areas/mansoura.html)
+- [دمياط](https://alasema-moving.vercel.app/areas/damietta.html)
+- [السواحل](https://alasema-moving.vercel.app/areas/coasts.html)
+
+## Gallery & Moving Guides (المعرض وأدلة النقل)
+- [معرض أعمالنا](https://alasema-moving.vercel.app/gallery.html)
+- [دليل نقل الأثاث في القاهرة والمحافظات](https://alasema-moving.vercel.app/blog/index.html)
+- [دليل استخراج تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب والشيخ زايد](https://alasema-moving.vercel.app/blog/compound-moving-permits.html)
+- [متى تحتاج ونش رفع أثاث؟ وكيف تتأكد أن شارعك وبلكونتك مناسبين للونش؟](https://alasema-moving.vercel.app/blog/winch-guide-egypt.html)
+- [دليل نقل الأثاث بين المحافظات في مصر](https://alasema-moving.vercel.app/blog/intercity-moving-egypt.html)
+- [كيف تجهز شقتك قبل يوم نقل الأثاث خطوة بخطوة](https://alasema-moving.vercel.app/blog/prepare-apartment-moving-day.html)
+- [دليل نقل أثاث المكاتب والشركات في القاهرة والعاصمة الإدارية بدون تعطيل العمل](https://alasema-moving.vercel.app/blog/office-relocation-guide-cairo.html)

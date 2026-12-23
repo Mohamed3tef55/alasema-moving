@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 
-Sitemap: https://alasemamoving.com/sitemap.xml
+Sitemap: https://alasema-moving.vercel.app/sitemap.xml

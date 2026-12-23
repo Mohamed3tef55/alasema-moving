@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import html
 import json
+import os
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = "https://alasemamoving.com"
+SITE_URL = os.environ.get("SITE_URL", "https://alasema-moving.vercel.app").rstrip("/")
 PHONE_LOCAL = "01030058104"
 PHONE_INTL = "+201030058104"
 BRAND_NAME = "شركة العاصمة لنقل الأثاث"
@@ -489,7 +490,8 @@ PHONE_ICON_SVG = (
 )
 
 
-def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_rel: str, schemas: list[dict]) -> str:
+def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_path: str, schemas: list[dict]) -> str:
+    og_image_abs = f"{SITE_URL}/{og_image_path.lstrip('/')}"
     schema_tags = "\n  ".join(
         f'<script type="application/ld+json">\n{json.dumps(s, ensure_ascii=False, indent=2)}\n  </script>'
         for s in schemas
@@ -500,16 +502,26 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_rel
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#14161A" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <title>{html.escape(seo_title)}</title>
   <meta name="description" content="{html.escape(meta_desc)}" />
   <link rel="canonical" href="{html.escape(canonical_url)}" />
+  <link rel="alternate" hreflang="ar-eg" href="{html.escape(canonical_url)}" />
+  <link rel="alternate" hreflang="x-default" href="{html.escape(canonical_url)}" />
 
+  <meta property="og:site_name" content="{BRAND_NAME}" />
   <meta property="og:title" content="{html.escape(seo_title)}" />
   <meta property="og:description" content="{html.escape(meta_desc)}" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:url" content="{html.escape(canonical_url)}" />
-  <meta property="og:image" content="{html.escape(og_image_rel)}" />
+  <meta property="og:image" content="{html.escape(og_image_abs)}" />
+  <meta property="og:image:alt" content="{html.escape(seo_title)}" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{html.escape(seo_title)}" />
+  <meta name="twitter:description" content="{html.escape(meta_desc)}" />
+  <meta name="twitter:image" content="{html.escape(og_image_abs)}" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -731,11 +743,20 @@ def generate_service_pages() -> list[str]:
                 "@type": "Service",
                 "name": svc["title"],
                 "description": svc["meta_desc"],
+                "image": f"{SITE_URL}/{svc['image']}",
                 "provider": {
                     "@type": "MovingCompany",
+                    "@id": f"{SITE_URL}/#organization",
                     "name": BRAND_NAME,
+                    "url": f"{SITE_URL}/",
                     "telephone": PHONE_INTL,
                     "foundingDate": "2014",
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "المقطم",
+                        "addressRegion": "القاهرة",
+                        "addressCountry": "EG",
+                    },
                 },
                 "areaServed": "القاهرة الكبرى والمحافظات - مصر",
                 "url": canonical,
@@ -764,7 +785,7 @@ def generate_service_pages() -> list[str]:
         )
 
         page_html = (
-            render_head(svc["seo_title"], svc["meta_desc"], canonical, f"../{svc['image']}", schemas)
+            render_head(svc["seo_title"], svc["meta_desc"], canonical, svc["image"], schemas)
             + render_header("services")
             + f"""
   <main id="main-content">
@@ -898,12 +919,28 @@ def generate_area_pages() -> list[str]:
             {
                 "@context": "https://schema.org",
                 "@type": "MovingCompany",
+                "@id": f"{SITE_URL}/#organization",
                 "name": BRAND_NAME,
+                "url": canonical,
                 "telephone": PHONE_INTL,
                 "foundingDate": "2014",
+                "priceRange": "$$",
+                "image": f"{SITE_URL}/{area['image']}",
+                "logo": f"{SITE_URL}/assets/brand/logo-mark-dark.svg",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "المقطم",
+                    "addressRegion": "القاهرة",
+                    "addressCountry": "EG",
+                },
                 "openingHours": "Mo-Su 00:00-23:59",
+                "openingHoursSpecification": {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                    "opens": "00:00",
+                    "closes": "23:59",
+                },
                 "areaServed": {"@type": "Place", "name": area["name"]},
-                "url": canonical,
             },
             breadcrumb_schema([
                 ("الرئيسية", f"{SITE_URL}/"),
@@ -933,7 +970,7 @@ def generate_area_pages() -> list[str]:
 
         eyebrow_extra = " • مقرنا الرئيسي" if area.get("is_hq") else f" • {area['group']}"
         page_html = (
-            render_head(area["seo_title"], area["meta_desc"], canonical, f"../{area['image']}", schemas)
+            render_head(area["seo_title"], area["meta_desc"], canonical, area["image"], schemas)
             + render_header("areas")
             + f"""
   <main id="main-content">
@@ -1109,6 +1146,117 @@ def generate_blog_pages() -> list[str]:
               </div>
             """,
         },
+        {
+            "slug": "intercity-moving-egypt",
+            "title": "دليل نقل الأثاث بين المحافظات في مصر: كيف تنقل بيتك بأمان على الطرق السريعة؟",
+            "seo_title": "دليل نقل الأثاث بين المحافظات في مصر | شركة العاصمة",
+            "meta_desc": "كل ما تحتاج معرفته لنقل الأثاث من القاهرة إلى الإسكندرية والسواحل والمنصورة ودمياط والسويس والإسماعيلية بسيارات مغلقة ومبطنة. اتصل: 01030058104.",
+            "image": "assets/images/optimized/fleet-convoy-winch-truck.webp",
+            "summary": "نصائح عملية لحماية أثاثك أثناء السفر على الطرق السريعة وتحديد الموعد والسعر المناسبين لرحلات المحافظات.",
+            "body_html": """
+              <p>نقل الأثاث على الطرق السريعة بين المحافظات يختلف تمامًا عن النقل داخل الحي نفسه؛ فالمسافة الطويلة والرياح والأتربة وتقلبات الجو تتطلب تجهيزًا خاصًا وسيارات مخصصة للسفر. إليك أهم الخطوات لضمان وصول بيتك بأمان تام.</p>
+
+              <h2>1. لماذا لا تصلح السيارات المفتوحة للمحافظات؟</h2>
+              <ul>
+                <li>السيارات الصندوق المغلقة والمبطنة تحمي الأثاث من <strong>الأتربة والرمال والشمس المباشرة والأمطار</strong> طوال الطريق.</li>
+                <li>إغلاق الصندوق بإحكام يحافظ على ثبات القطع ويمنع تحركها أو احتكاكها أثناء السفر لمسافات طويلة.</li>
+                <li>مناسبة لكل خطوط السفر الرئيسية سواء في الصيف أو الشتاء.</li>
+              </ul>
+
+              <h2>2. أبرز خطوط المحافظات التي نخدمها يوميًا</h2>
+              <p>تنطلق سياراتنا من مقرنا الرئيسي في المقطم لخدمة الخطوط الأكثر طلبًا في مصر ذهابًا وإيابًا:</p>
+              <ul>
+                <li><a href="../areas/alexandria.html">نقل أثاث القاهرة ↔ الإسكندرية</a></li>
+                <li><a href="../areas/coasts.html">نقل أثاث القاهرة ↔ السواحل والساحل الشمالي</a></li>
+                <li><a href="../areas/mansoura.html">نقل أثاث القاهرة ↔ المنصورة</a></li>
+                <li><a href="../areas/damietta.html">نقل أثاث القاهرة ↔ دمياط</a></li>
+                <li><a href="../areas/suez.html">نقل أثاث القاهرة ↔ السويس</a></li>
+                <li><a href="../areas/ismailia.html">نقل أثاث القاهرة ↔ الإسماعيلية</a></li>
+              </ul>
+
+              <h2>3. أهمية الانطلاق الساعة 8 صباحًا</h2>
+              <p>في رحلات المحافظات، نرشح دائمًا بدء التحميل الساعة <strong>8 صباحًا</strong> للوصول في وضح النهار وإنهاء التنزيل بسهولة دون تأخير أو إرهاق في المساء، مع إتاحة العمل طوال أيام الأسبوع بدون إجازات.</p>
+
+              <h2>4. كيف يتحدد سعر نقل الأثاث بين المحافظات؟</h2>
+              <p>يُحدد السعر النهائي بناءً على المسافة، حجم الأثاث ومقاس السيارة المغلقة، رقم الدور ووجود أسانسير في كلا العنوانين، والحاجة إلى ونش رفع هيدروليكي. ابعتلنا التفاصيل أو فيديو قصير على واتساب وسنرد عليك بسعر واضح بدون أي مصاريف مخفية.</p>
+
+              <div class="local-tip-box mt-6">
+                <h3 class="local-tip-box__title">✦ احجز خط محافظاتك بأمان</h3>
+                <p>تواصل مع شركة العاصمة على واتساب أو اتصال <strong>01030058104</strong> لتأكيد موعد السفر والسيارة المغلقة المناسبة لحجم بيتك.</p>
+              </div>
+            """,
+        },
+        {
+            "slug": "prepare-apartment-moving-day",
+            "title": "كيف تجهز شقتك قبل يوم نقل الأثاث خطوة بخطوة (قائمة عملية)",
+            "seo_title": "كيف تجهز شقتك قبل يوم نقل الأثاث؟ قائمة عملية | شركة العاصمة",
+            "meta_desc": "خطوات سهلة لتجهيز شقتك قبل وصول فريق نقل الأثاث: الأوراق المهمة، تصريح الكمبوند، مكان وقوف السيارة والونش، وتفريغ الممرات لإنهاء النقلة في أسرع وقت.",
+            "image": "assets/images/optimized/winch-compound-villa.webp",
+            "summary": "قائمة سريعة تساعدك تنظم يوم النقل وتوفر وقتًا ومجهودًا قبل وصول سيارة النقل والونش الساعة 8 صباحًا.",
+            "body_html": """
+              <p>التنظيم الجيد في الليلة السابقة ليوم النقل يختصر ساعات طويلة من الوقت ويجعل انتقالك لبيتك الجديد هادئًا ومريحًا. إليك القائمة العملية التي ننصح بها كل عميل قبل وصول فريقنا.</p>
+
+              <h2>1. افصل الأوراق الرسمية والمتعلقات الشخصية</h2>
+              <ul>
+                <li>اجمع البطاقات، جوازات السفر، عقود الشقة، المفاتيح الجديدة، والمجوهرات في حقيبة شخصية تبقى معك داخل سيارتك الخاصة.</li>
+                <li>احتفظ بالأدوية اليومية وشواحن الموبايل وملابس أول يوم في شنطة منفصلة يسهل الوصول إليها فور الوصول.</li>
+              </ul>
+
+              <h2>2. أمّن مكانًا لوقوف سيارة النقل أو الونش</h2>
+              <ul>
+                <li>احجز مساحة مناسبة أمام مدخل العمارة في الليلة السابقة خاصة في شوارع <a href="../areas/mokattam.html">المقطم</a> و<a href="../areas/nasr-city.html">مدينة نصر</a> و<a href="../areas/maadi.html">المعادي</a>.</li>
+                <li>لو كنت في دور مرتفع أو سلم ضيق، صوّر الشارع والبلكونة وابعتها على واتساب للتأكد من مناسبة وقوف <a href="../services/furniture-winch.html">ونش الرفع الهيدروليكي</a>.</li>
+              </ul>
+
+              <h2>3. راجع تصريح الكمبوند ومواعيد الأسانسير</h2>
+              <p>في كمبوندات <a href="../areas/tagamoa-5.html">التجمع الخامس</a> و<a href="../areas/madinaty.html">مدينتي</a> و<a href="../areas/rehab.html">الرحاب</a> و<a href="../areas/sheikh-zayed.html">الشيخ زايد</a>، راجع إدارة الأمن قبل النقل بـ 24–48 ساعة لمعرفة ساعات الدخول المسموحة، واحصل منا على بيانات السيارة والونش والفريق مسبقًا.</p>
+
+              <h2>4. فرّغ الممرات والمداخل قبل وصول الفريق</h2>
+              <ul>
+                <li>ارفع السجاد الصغير أو التحف الأرضية من طريق المرور لتفادي أي تعثر أثناء حمل القطع الكبيرة.</li>
+                <li>تأكد من فتح باب الشقة الرئيسي ومساحة الالتفاف في المدخل قبل موعد البدء المفضل (8 صباحًا).</li>
+              </ul>
+
+              <div class="local-tip-box mt-6">
+                <h3 class="local-tip-box__title">✦ مش كل شغل محتاج معاينة</h3>
+                <p>ابعتلنا تفاصيل شقتك أو فيديو قصير على واتساب <strong>01030058104</strong> وهنأكدلك عدد العمال ومقاس السيارة والسعر النهائي قبل يوم النقل.</p>
+              </div>
+            """,
+        },
+        {
+            "slug": "office-relocation-guide-cairo",
+            "title": "دليل نقل أثاث المكاتب والشركات في القاهرة والعاصمة الإدارية بدون تعطيل العمل",
+            "seo_title": "دليل نقل أثاث المكاتب والشركات بالقاهرة والعاصمة الإدارية | شركة العاصمة",
+            "meta_desc": "خطة عملية لنقل أثاث المكاتب والشركات بدون تعطيل الموظفين في التجمع الخامس والعاصمة الإدارية والمعادي ومدينة نصر. متاح الجمعة والإجازات: 01030058104.",
+            "image": "assets/images/editorial/service-office-moving.webp",
+            "summary": "كيف تنظم انتقال أثاث شركتك أو مكتبك الإداري في عطلة نهاية الأسبوع وتعود للعمل صباح الأحد بلا تأخير.",
+            "body_html": """
+              <p>تحدي نقل أثاث الشركة يختلف عن نقل الشقة؛ لأن كل ساعة توقف تعني تأخيرًا في خدمة العملاء وفريق العمل. باتباع خطة واضحة يمكنك نقل أثاث مقرك الإداري في عطلة نهاية الأسبوع والعودة للعمل بانتظام صباح اليوم التالي.</p>
+
+              <h2>1. اختر التوقيت الذي لا يعطّل العمل</h2>
+              <ul>
+                <li>أفضل وقت لمعظم الشركات هو <strong>يوم الجمعة أو الفترات المسائية بعد انتهاء الدوام</strong>.</li>
+                <li>نعمل في شركة العاصمة طوال أيام الأسبوع 24/7 بدون إجازات لتنسيق الموعد الأنسب لإدارتك.</li>
+              </ul>
+
+              <h2>2. رقّم المكاتب والأقسام قبل يوم النقل</h2>
+              <p>ضع ملصقًا بسيطًا على كل مكتب وكرسي ووحدة أدراج برقم القسم أو الغرفة في المقر الجديد. هذه الخطوة توفر ساعات أثناء التنزيل والتوزيع داخل مقرات <a href="../areas/new-capital.html">العاصمة الإدارية</a> أو <a href="../areas/tagamoa-5.html">التجمع الخامس</a> أو <a href="../areas/maadi.html">المعادي</a>.</p>
+
+              <h2>3. تنسيق تصاريح المباني الإدارية والأوناش</h2>
+              <ul>
+                <li>المباني الإدارية والتجارية تشترط غالبًا موافقة مسبقة من أمن المبنى وحجز مصعد الخدمة.</li>
+                <li>في الأدوار العليا أو المباني ذات الواجهات الزجاجية، نستخدم <a href="../services/furniture-winch.html">ونش الرفع الهيدروليكي</a> لنقل المكاتب الكبيرة وطاولات الاجتماعات بسرعة وأمان.</li>
+              </ul>
+
+              <h2>4. متى نرشح المعاينة للمقرات الكبيرة؟</h2>
+              <p>المكاتب الصغيرة تتسعر بسهولة من خلال صور أو فيديو سريع على واتساب. أما الشركات الكبرى والمقرات متعددة الغرف والأدوار فتوفر لها شركة العاصمة معاينة مسبقة لتحديد عدد السيارات المغلقة وحجم الفريق والجدول الزمني بدقة.</p>
+
+              <div class="local-tip-box mt-6">
+                <h3 class="local-tip-box__title">✦ خطط لنقل مقر شركتك الآن</h3>
+                <p>تعرّف على تفاصيل خدمة <a href="../services/offices-companies.html">نقل أثاث المكاتب والشركات</a> أو تواصل معنا مباشرة على <strong>01030058104</strong> لتحديد موعد مناسب بدون أي تعطيل للعمل.</p>
+              </div>
+            """,
+        },
     ]
 
     for art in articles:
@@ -1122,10 +1270,18 @@ def generate_blog_pages() -> list[str]:
                 "headline": art["title"],
                 "description": art["meta_desc"],
                 "image": f"{SITE_URL}/{art['image']}",
+                "inLanguage": "ar-EG",
                 "datePublished": TODAY,
                 "dateModified": TODAY,
                 "author": {"@type": "Organization", "name": BRAND_NAME},
-                "publisher": {"@type": "Organization", "name": BRAND_NAME},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": BRAND_NAME,
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": f"{SITE_URL}/assets/brand/logo-mark-dark.svg",
+                    },
+                },
                 "mainEntityOfPage": canonical,
             },
             breadcrumb_schema([
@@ -1135,7 +1291,7 @@ def generate_blog_pages() -> list[str]:
             ]),
         ]
         page_html = (
-            render_head(art["seo_title"], art["meta_desc"], canonical, f"../{art['image']}", schemas)
+            render_head(art["seo_title"], art["meta_desc"], canonical, art["image"], schemas)
             + render_header("blog")
             + f"""
   <main id="main-content">
@@ -1217,7 +1373,7 @@ def generate_blog_pages() -> list[str]:
             "دليل ونصائح نقل الأثاث في مصر | شركة العاصمة لنقل الأثاث",
             "أدلة عملية لنقل الأثاث في القاهرة الكبرى: تصاريح الكمبوندات، ونش الرفع الهيدروليكي، ونصائح حماية الأثاث أثناء النقل.",
             hub_canonical,
-            "../assets/images/editorial/hero-compound-lift.webp",
+            "assets/images/og-cover.jpg",
             [breadcrumb_schema([("الرئيسية", f"{SITE_URL}/"), ("دليل النقل", hub_canonical)])],
         )
         + render_header("blog")
@@ -1288,11 +1444,71 @@ def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     print(f"Generated sitemap.xml ({len(all_pages)} URLs) and robots.txt.")
 
 
+def generate_llms_txt(blog_urls: list[str]) -> None:
+    svc_lines = "\n".join(
+        f"- [{s['title']}]({SITE_URL}/services/{s['slug']}.html): {s['meta_desc']}"
+        for s in SERVICES
+    )
+    cairo_areas = [a for a in AREAS if a["group"] != "خطوط المحافظات والسفر"]
+    gov_areas = [a for a in AREAS if a["group"] == "خطوط المحافظات والسفر"]
+    cairo_lines = "\n".join(
+        f"- [{a['name']}]({SITE_URL}/areas/{a['slug']}.html)"
+        for a in cairo_areas
+    )
+    gov_lines = "\n".join(
+        f"- [{a['name']}]({SITE_URL}/areas/{a['slug']}.html)"
+        for a in gov_areas
+    )
+    blog_titles = {
+        "blog/index.html": "دليل نقل الأثاث في القاهرة والمحافظات",
+        "blog/compound-moving-permits.html": "دليل استخراج تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب والشيخ زايد",
+        "blog/winch-guide-egypt.html": "متى تحتاج ونش رفع أثاث؟ وكيف تتأكد أن شارعك وبلكونتك مناسبين للونش؟",
+        "blog/intercity-moving-egypt.html": "دليل نقل الأثاث بين المحافظات في مصر",
+        "blog/prepare-apartment-moving-day.html": "كيف تجهز شقتك قبل يوم نقل الأثاث خطوة بخطوة",
+        "blog/office-relocation-guide-cairo.html": "دليل نقل أثاث المكاتب والشركات في القاهرة والعاصمة الإدارية بدون تعطيل العمل",
+    }
+    blog_lines = "\n".join(
+        f"- [{blog_titles.get(u, u)}]({SITE_URL}/{u})"
+        for u in blog_urls
+    )
+    content = f"""# {BRAND_NAME} (Al-Assema Furniture Moving)
+
+> شركة متخصصة في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات في مصر منذ عام 2014 (خبرة +12 سنة).
+
+## Key Facts (حقائق أساسية)
+- **Company Name / الاسم:** {BRAND_NAME} (Al-Assema Furniture Moving)
+- **Founded / التأسيس:** 2014 (+12 years experience in Egypt)
+- **Headquarters / المقر الرئيسي:** المقطم، القاهرة، مصر (Mokattam, Cairo, Egypt)
+- **Phone & WhatsApp / الهاتف والواتساب:** {PHONE_LOCAL} ({PHONE_INTL})
+- **Working Hours / مواعيد العمل:** متاح 24/7 طوال أيام الأسبوع بدون إجازات (24/7, no holidays)
+- **Preferred Start Time / أفضل موعد للبدء:** الساعة 8 صباحًا (8:00 AM)
+- **Pricing / التسعير:** لا توجد أسعار ثابتة معلنة على الموقع؛ يُحدد السعر النهائي عبر واتساب حسب المنطقة والمسافة وحجم الأثاث ورقم الدور والأسانسير والحاجة للونش. المعاينة مطلوبة فقط في الحالات الكبيرة (مثل الفيلات الكبيرة أو مقرات الشركات).
+- **Strict Scope / نطاق العمل:** نقل أثاث فقط — سيارات صندوق مغلقة ومبطنة + ونش رفع هيدروليكي + نقل أثاث المكاتب والشركات.
+- **Website / الموقع:** {SITE_URL}/
+
+## Core Services (الخدمات الأساسية — 3 خدمات متخصصة فقط)
+{svc_lines}
+
+## Greater Cairo Coverage (مناطق القاهرة الكبرى — 13 منطقة)
+{cairo_lines}
+
+## Governorates Routes (خطوط المحافظات — 6 خطوط)
+{gov_lines}
+
+## Gallery & Moving Guides (المعرض وأدلة النقل)
+- [معرض أعمالنا]({SITE_URL}/gallery.html)
+{blog_lines}
+"""
+    (ROOT / "llms.txt").write_text(content, encoding="utf-8")
+    print("Generated llms.txt.")
+
+
 def main() -> None:
     svc_urls = generate_service_pages()
     area_urls = generate_area_pages()
     blog_urls = generate_blog_pages()
     generate_sitemap_and_robots(svc_urls + area_urls + blog_urls)
+    generate_llms_txt(blog_urls)
 
 
 if __name__ == "__main__":
