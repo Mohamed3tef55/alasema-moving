@@ -1,59 +1,61 @@
 /* ==========================================================================
    شركة العاصمة لنقل الأثاث — Design System Tokens
-   الهجين الفخم (Hybrid Executive) — 60 / 30 / 10 Color Architecture
+   خشب الجوز والرخام الدافئ والنحاس العتيق (Royal Walnut & Warm Travertine)
+   60 / 30 / 10 Luxury Showroom Color Architecture
    ========================================================================== */
 
 :root {
   color-scheme: light;
-  /* --- Light Surfaces (60%) --- */
-  --bg-ivory:       #F9F9F7;
-  --bg-surface:     #FFFFFF;
-  --bg-subtle:      #F2F0EB;
-  --border-light:   #E5E2DC;
-  --border-input:   #D6D3CD;
+  /* --- Light Travertine Surfaces (60%) --- */
+  --bg-ivory:       #F5EFE6;
+  --bg-surface:     #FDFBF7;
+  --bg-subtle:      #EAE0D2;
+  --border-light:   #DDD2C3;
+  --border-input:   #CFC2B1;
 
-  /* --- Dark Executive Surfaces (30%) --- */
-  --dark-obsidian:      #14161A;
-  --dark-elevated:      #1E2128;
-  --border-dark-gold:   rgba(200, 155, 60, 0.25);
-  --border-dark-subtle: rgba(255, 255, 255, 0.10);
+  /* --- Deep Espresso Walnut Surfaces (30%) --- */
+  --dark-obsidian:      #1E1612;
+  --dark-elevated:      #2B201A;
+  --border-dark-gold:   rgba(184, 134, 59, 0.34);
+  --border-dark-subtle: rgba(247, 241, 231, 0.12);
 
-  /* --- Brushed Gold Accents (10%) --- */
-  --gold-primary:   #C89B3C;
-  --gold-hover:     #D9AC4A;
-  --gold-light:     #E5C675;
-  --gold-deep:      #A17A26;
-  --gold-tint:      #FEF9E7;
-  --gold-tint-text: #854D0E;
+  /* --- Brushed Antique Brass Accents (10%) --- */
+  --gold-primary:   #C89646;
+  --gold-hover:     #D8A85A;
+  --gold-light:     #DFBC7E;
+  --gold-deep:      #8C6122;
+  --gold-tint:      #F6ECDC;
+  --gold-tint-text: #6E4A16;
 
   /* --- Typography Colors --- */
-  --text-primary:       #18181B;
-  --text-secondary:     #52525B;
-  --text-muted:         #71717A;
-  --text-on-dark:       #F9F9F7;
-  --text-on-dark-muted: #D4D4D8;
-  --text-on-dark-dim:   #A1A1AA;
+  --text-primary:       #1F1713;
+  --text-secondary:     #5C4D42;
+  --text-muted:         #766659;
+  --text-on-dark:       #F7F1E7;
+  --text-on-dark-muted: #D5C8B8;
+  --text-on-dark-dim:   #A89989;
 
   /* --- Semantic & Channel Colors --- */
   --success:        #16A34A;
   --success-bg:     #DCFCE7;
-  --warning:        #F59E0B;
+  --warning:        #D97706;
   --error:          #DC2626;
-  --whatsapp:       #25D366;
-  --whatsapp-hover: #1EBE5D;
+  --whatsapp:       #1F9D55;
+  --whatsapp-hover: #198648;
 
-  /* --- Typography (Approved: IBM Plex Sans Arabic + Tajawal) --- */
+  /* --- Typography (IBM Plex Sans Arabic + Tajawal + Amiri Serif Accent) --- */
   --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif:   'Amiri', Georgia, serif;
   --font-body:    'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono:    ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  /* Fluid Type Scale (from Hybrid Executive Blueprint) */
-  --text-display:   clamp(1.75rem, 3.8vw, 2.75rem);
-  --text-h1:        clamp(1.75rem, 3.6vw, 2.6rem);
-  --text-h2:        clamp(1.375rem, 2.6vw, 2rem);
+  /* Fluid Type Scale */
+  --text-display:   clamp(1.85rem, 4vw, 2.95rem);
+  --text-h1:        clamp(1.75rem, 3.6vw, 2.65rem);
+  --text-h2:        clamp(1.375rem, 2.6vw, 2.05rem);
   --text-h3:        clamp(1.0625rem, 1.5vw, 1.25rem);
-  --text-metric:    clamp(1.25rem, 2vw, 1.5rem);
-  --text-lead:      clamp(0.9375rem, 1.2vw, 1.0625rem);
+  --text-metric:    clamp(1.45rem, 2.3vw, 1.95rem);
+  --text-lead:      clamp(0.95rem, 1.25vw, 1.08rem);
   --text-body:      0.9375rem;   /* 15px */
   --text-sm:        0.875rem;    /* 14px */
   --text-btn:       0.875rem;    /* 14px */
@@ -96,11 +98,11 @@
   --radius-xl:   16px;
   --radius-pill: 9999px;
 
-  /* --- Elevation & Shadows --- */
-  --shadow-sm:        0 2px 8px rgba(20, 22, 26, 0.05);
-  --shadow-card:      0 10px 28px -8px rgba(20, 22, 26, 0.08);
-  --shadow-floating:  0 20px 44px -12px rgba(20, 22, 26, 0.16);
-  --shadow-gold-glow: 0 8px 24px -6px rgba(200, 155, 60, 0.30);
+  /* --- Warm Walnut Elevation & Shadows --- */
+  --shadow-sm:        0 2px 10px rgba(30, 22, 18, 0.06);
+  --shadow-card:      0 14px 36px -14px rgba(30, 22, 18, 0.14);
+  --shadow-floating:  0 28px 60px -18px rgba(30, 22, 18, 0.28);
+  --shadow-gold-glow: 0 8px 24px -6px rgba(184, 134, 59, 0.34);
 
   /* --- Motion --- */
   --ease-executive: cubic-bezier(0.22, 1, 0.36, 1);
@@ -118,30 +120,30 @@
 }
 
 /* ==========================================================================
-   Executive Dark Mode Overrides (data-theme="dark")
+   Espresso Walnut Dark Mode Overrides (data-theme="dark")
    ========================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* --- Dark Body Surfaces --- */
-  --bg-ivory:       #0F1115;
-  --bg-surface:     #171A20;
-  --bg-subtle:      #1E222A;
-  --border-light:   rgba(255, 255, 255, 0.10);
-  --border-input:   rgba(200, 155, 60, 0.28);
+  /* --- Deep Walnut Surfaces --- */
+  --bg-ivory:       #140F0C;
+  --bg-surface:     #1E1612;
+  --bg-subtle:      #2B201A;
+  --border-light:   rgba(223, 188, 126, 0.15);
+  --border-input:   rgba(223, 188, 126, 0.30);
 
-  /* --- Gold Accents (High Contrast on Dark) --- */
-  --gold-deep:      #E5C675;
-  --gold-tint:      rgba(200, 155, 60, 0.16);
-  --gold-tint-text: #E5C675;
+  /* --- Antique Brass Accents (High Contrast on Dark) --- */
+  --gold-deep:      #DFBC7E;
+  --gold-tint:      rgba(184, 134, 59, 0.16);
+  --gold-tint-text: #DFBC7E;
 
   /* --- Typography Colors --- */
-  --text-primary:   #F5F5F4;
-  --text-secondary: #B8BCC6;
-  --text-muted:     #8E95A3;
+  --text-primary:   #F7F1E7;
+  --text-secondary: #D5C8B8;
+  --text-muted:     #A89989;
 
-  /* --- Deeper Shadows --- */
-  --shadow-sm:       0 2px 10px rgba(0, 0, 0, 0.34);
-  --shadow-card:     0 12px 32px -8px rgba(0, 0, 0, 0.50);
-  --shadow-floating: 0 22px 48px -12px rgba(0, 0, 0, 0.68);
+  /* --- Deeper Warm Shadows --- */
+  --shadow-sm:       0 2px 10px rgba(0, 0, 0, 0.38);
+  --shadow-card:     0 14px 36px -10px rgba(0, 0, 0, 0.56);
+  --shadow-floating: 0 24px 52px -14px rgba(0, 0, 0, 0.72);
 }

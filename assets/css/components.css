@@ -59,7 +59,7 @@
   width: 100%;
 }
 
-/* Primary Gold — ALWAYS dark obsidian text (#14161A), NEVER white */
+/* Primary Gold — ALWAYS dark obsidian text (#1E1612), NEVER white */
 .btn--gold {
   background-color: var(--gold-primary);
   color: var(--dark-obsidian);
@@ -142,8 +142,8 @@
 
 .eyebrow--dark,
 .section--dark .eyebrow {
-  background-color: rgba(200, 155, 60, 0.16);
-  border: 1px solid rgba(200, 155, 60, 0.35);
+  background-color: rgba(184, 134, 59, 0.16);
+  border: 1px solid rgba(184, 134, 59, 0.35);
   color: var(--gold-light);
 }
 
@@ -162,13 +162,13 @@
 .badge--gold-light {
   background-color: var(--gold-tint);
   color: var(--gold-tint-text);
-  border: 1px solid rgba(200, 155, 60, 0.3);
+  border: 1px solid rgba(184, 134, 59, 0.3);
 }
 
 .badge--dark {
-  background-color: rgba(200, 155, 60, 0.18);
+  background-color: rgba(184, 134, 59, 0.18);
   color: var(--gold-light);
-  border: 1px solid rgba(200, 155, 60, 0.32);
+  border: 1px solid rgba(184, 134, 59, 0.32);
 }
 
 .badge--subtle {
@@ -194,7 +194,7 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background-color: var(--gold-tint);
-  border: 1px solid rgba(200, 155, 60, 0.3);
+  border: 1px solid rgba(184, 134, 59, 0.3);
   color: var(--gold-tint-text);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
@@ -292,10 +292,10 @@
 }
 
 .metric-card__value {
-  font-family: var(--font-heading);
-  font-size: var(--text-metric);
-  font-weight: var(--weight-extrabold);
-  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.15;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
@@ -307,17 +307,66 @@
   color: var(--text-secondary);
 }
 
-/* Floating Quick-Quote Bridge Card */
+/* Floating Quick-Quote Bridge Card — Deep Espresso Walnut Console */
 .floating-quote-card {
   position: relative;
   z-index: var(--z-bridge);
   overflow: visible;
   margin-top: -3rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-light);
+  background-color: var(--dark-obsidian);
+  border: 1px solid var(--border-dark-gold);
   border-radius: var(--radius-xl);
   padding: var(--space-5);
+  color: var(--text-on-dark);
   box-shadow: var(--shadow-floating);
+}
+
+.floating-quote-card .field__label {
+  color: var(--text-on-dark-muted);
+}
+
+.floating-quote-card .cselect__trigger,
+.floating-quote-card .select {
+  background-color: var(--dark-elevated);
+  border-color: rgba(223, 188, 126, 0.30);
+  color: var(--text-on-dark);
+}
+
+.floating-quote-card .cselect__trigger:hover,
+.floating-quote-card .select:hover {
+  border-color: var(--gold-light);
+  background-color: #352820;
+}
+
+.floating-quote-card .cselect__chevron {
+  background-color: rgba(223, 188, 126, 0.14);
+  color: var(--gold-light);
+}
+
+.floating-quote-card .cselect__menu {
+  background-color: var(--dark-elevated);
+  border-color: var(--border-dark-gold);
+}
+
+.floating-quote-card .cselect__option {
+  color: var(--text-on-dark);
+}
+
+.floating-quote-card .cselect__option:hover,
+.floating-quote-card .cselect__option.is-active {
+  background-color: rgba(223, 188, 126, 0.14);
+  color: var(--gold-light);
+}
+
+.floating-quote-card .btn--dark {
+  background-color: var(--gold-light);
+  color: #18110D;
+  border-color: transparent;
+}
+
+.floating-quote-card .btn--dark:hover {
+  background-color: #E9CB92;
+  color: #18110D;
 }
 
 .floating-quote-grid {
@@ -512,7 +561,7 @@
 .textarea:focus {
   outline: none;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
+  box-shadow: 0 0 0 3px rgba(184, 134, 59, 0.18);
 }
 
 /* Native <select> RTL Fallback — Clean Chevron with Proper Left Breathing Room */
@@ -583,7 +632,7 @@
 .cselect__trigger:focus-visible {
   outline: none;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
+  box-shadow: 0 0 0 3px rgba(184, 134, 59, 0.18);
   background-color: var(--bg-surface);
 }
 
@@ -793,7 +842,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Site Header (Dark Executive Obsidian #14161A)
+   6. Site Header (Dark Executive Obsidian #1E1612)
    -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
@@ -807,7 +856,7 @@
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(20, 22, 26, 0.96);
+  background-color: rgba(30, 22, 18, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
@@ -1048,10 +1097,10 @@
   bottom: 0;
   inset-inline: 0;
   z-index: var(--z-sticky);
-  background-color: rgba(20, 22, 26, 0.96);
+  background-color: rgba(30, 22, 18, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(200, 155, 60, 0.30);
+  border-top: 1px solid rgba(184, 134, 59, 0.30);
   padding: 10px 14px max(10px, env(safe-area-inset-bottom));
   grid-template-columns: 1fr 1fr;
   gap: 10px;
@@ -1060,7 +1109,7 @@
 .mobile-sticky-bar--preview {
   display: grid;
   position: static;
-  border: 1px solid rgba(200, 155, 60, 0.30);
+  border: 1px solid rgba(184, 134, 59, 0.30);
   border-radius: var(--radius-lg);
 }
 
@@ -1170,7 +1219,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   9. Site Footer (Dark Executive Obsidian #14161A)
+   9. Site Footer (Dark Executive Obsidian #1E1612)
    -------------------------------------------------------------------------- */
 .site-footer {
   background-color: var(--dark-obsidian);
@@ -1219,9 +1268,9 @@
 }
 
 .theme-toggle:hover {
-  background-color: rgba(200, 155, 60, 0.16);
+  background-color: rgba(184, 134, 59, 0.16);
   border-color: var(--gold-light);
-  box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.14);
+  box-shadow: 0 0 0 2px rgba(184, 134, 59, 0.14);
   transform: translateY(-1px);
 }
 
@@ -1299,7 +1348,7 @@ html[data-theme="dark"] .segment-group__btn:hover {
 
 html[data-theme="dark"] .card--vip {
   background: linear-gradient(160deg, #0B0D11 0%, #151820 100%);
-  border-color: rgba(200, 155, 60, 0.42);
+  border-color: rgba(184, 134, 59, 0.42);
 }
 
 html[data-theme="dark"] .process-step__num {

@@ -145,7 +145,7 @@ def main() -> None:
     for bt in BANNED_SERVICE_TERMS:
         assert bt not in llms_txt, f"llms.txt contains banned service term: {bt}"
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-    assert manifest["dir"] == "rtl" and manifest["theme_color"] == "#14161A"
+    assert manifest["dir"] == "rtl" and manifest["theme_color"] == "#1E1612"
     print("robots.txt, llms.txt, vercel.json, og-cover.jpg & manifest.webmanifest: OK")
 
     print("\n=== 3. PERFORMANCE BUDGET (index.html) ===")

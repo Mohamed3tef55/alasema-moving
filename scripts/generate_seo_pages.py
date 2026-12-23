@@ -501,7 +501,7 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#14161A" />
+  <meta name="theme-color" content="#1E1612" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <title>{html.escape(seo_title)}</title>
   <meta name="description" content="{html.escape(meta_desc)}" />
@@ -526,7 +526,7 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <script>(function(){{try{{var t=localStorage.getItem('alasema-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="../assets/css/tokens.css" />

@@ -6,8 +6,8 @@
 
 .sub-hero {
   background:
-    radial-gradient(circle at 20% 25%, rgba(200, 155, 60, 0.11) 0%, rgba(200, 155, 60, 0) 48%),
-    linear-gradient(165deg, var(--dark-obsidian) 0%, #181B22 60%, var(--dark-elevated) 100%);
+    radial-gradient(circle at 20% 25%, rgba(184, 134, 59, 0.11) 0%, rgba(184, 134, 59, 0) 48%),
+    linear-gradient(165deg, var(--dark-obsidian) 0%, #241A15 60%, var(--dark-elevated) 100%);
   color: var(--text-on-dark);
   padding-top: var(--space-8);
   padding-bottom: var(--space-12);
@@ -81,7 +81,7 @@
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  border: 1px solid rgba(200, 155, 60, 0.36);
+  border: 1px solid rgba(184, 134, 59, 0.36);
   background-color: var(--dark-elevated);
   box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.55);
 }
@@ -155,7 +155,7 @@
 
 .local-tip-box {
   background-color: var(--gold-tint);
-  border: 1px solid rgba(200, 155, 60, 0.34);
+  border: 1px solid rgba(184, 134, 59, 0.34);
   border-right: 4px solid var(--gold-primary);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
