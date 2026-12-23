@@ -149,8 +149,8 @@ def main() -> None:
     print("robots.txt, llms.txt, vercel.json, og-cover.jpg & manifest.webmanifest: OK")
 
     print("\n=== 3. PERFORMANCE BUDGET (index.html) ===")
-    css_files = ["tokens.css", "base.css", "components.css", "utilities.css", "hero.css", "sections.css"]
-    js_files = ["config.js", "main.js", "hero-quote.js", "custom-select.js", "gallery.js"]
+    css_files = ["tokens.css", "base.css", "components.css", "utilities.css", "hero.css", "sections.css", "motion.css"]
+    js_files = ["config.js", "main.js", "hero-quote.js", "custom-select.js", "gallery.js", "motion.js"]
     css_kb = sum((ROOT / "assets" / "css" / f).stat().st_size for f in css_files) / 1024.0
     js_kb = sum((ROOT / "assets" / "js" / f).stat().st_size for f in js_files) / 1024.0
     html_kb = (ROOT / "index.html").stat().st_size / 1024.0

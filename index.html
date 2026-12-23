@@ -40,14 +40,16 @@
 
   <!-- Anti-flash Theme Loader -->
   <script>(function(){try{var t=localStorage.getItem('alasema-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>document.documentElement.classList.add('js-motion');</script>
 
-  <!-- Modular RTL Design System CSS (Hybrid Executive) -->
+  <!-- Modular RTL Design System CSS (Royal Walnut & Warm Travertine) -->
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/utilities.css" />
   <link rel="stylesheet" href="assets/css/hero.css" />
   <link rel="stylesheet" href="assets/css/sections.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
 
   <!-- Schema.org Structured Data (SEO & GEO) -->
   <script type="application/ld+json">
@@ -251,6 +253,7 @@
       <nav class="mobile-drawer__nav">
         <a href="#quick-quote">اطلب تسعيرك</a>
         <a href="#services">الخدمات</a>
+        <a href="#floor-advisor">اختار دورك وتجهيزك</a>
         <a href="#why-us">لماذا شركة العاصمة</a>
         <a href="#gallery">أعمالنا والصور الحقيقية</a>
         <a href="#areas">المناطق والمحافظات</a>
@@ -281,8 +284,8 @@
             </span>
 
             <h1 class="hero__title">
-              نقل أثاث بمستوى فندقي…
-              <span class="hero__title-accent">من الباب للباب بدون خدش واحد</span>
+              <span class="mask-line"><span>نقل أثاث بمستوى فندقي…</span></span>
+              <span class="mask-line"><span class="hero__title-accent">من الباب للباب بدون خدش واحد</span></span>
             </h1>
 
             <p class="hero__lead">
@@ -362,7 +365,7 @@
 
     <!-- 3. Floating Quick-Quote Bridge (-3rem over Dark/Ivory Seam) -->
     <section id="quick-quote" class="container quote-bridge-wrap" aria-label="اطلب تسعيرك لنقل الأثاث">
-      <div class="floating-quote-card">
+      <div class="floating-quote-card sheen-card">
         <div class="quote-bridge-head">
           <h2 class="quote-bridge-title">اعرف سعرك النهائي في 60 ثانية عبر واتساب</h2>
           <span class="quote-bridge-meta">بدون أسعار مضللة • رد مباشر من الإدارة</span>
@@ -408,15 +411,15 @@
       <div class="container">
         <div class="grid-4">
           <div class="metric-card">
-            <div class="metric-card__value">+12 سنة</div>
+            <div class="metric-card__value" data-count-target="12" data-count-prefix="+" data-count-suffix=" سنة">+12 سنة</div>
             <div class="metric-card__label">خبرة مستمرة منذ عام 2014</div>
           </div>
           <div class="metric-card metric-card--dark">
-            <div class="metric-card__value">13 منطقة</div>
+            <div class="metric-card__value" data-count-target="13" data-count-suffix=" منطقة">13 منطقة</div>
             <div class="metric-card__label">القاهرة الكبرى والكمبوندات</div>
           </div>
           <div class="metric-card">
-            <div class="metric-card__value">6 محافظات</div>
+            <div class="metric-card__value" data-count-target="6" data-count-suffix=" محافظات">6 محافظات</div>
             <div class="metric-card__label">خطوط سفر مجهزة بسيارات مغلقة</div>
           </div>
           <div class="metric-card metric-card--dark">
@@ -440,7 +443,7 @@
 
         <div class="grid-3">
           <article class="service-visual-card">
-            <div class="service-visual-card__media">
+            <div class="service-visual-card__media curtain-media">
               <span class="service-visual-card__tag">الأكثر طلبًا</span>
               <img
                 src="assets/images/optimized/winch-compound-villa.webp"
@@ -467,7 +470,7 @@
           </article>
 
           <article class="service-visual-card">
-            <div class="service-visual-card__media">
+            <div class="service-visual-card__media curtain-media">
               <span class="service-visual-card__tag">للأدوار العليا</span>
               <img
                 src="assets/images/optimized/winch-highrise-tower-red.webp"
@@ -494,7 +497,7 @@
           </article>
 
           <article class="service-visual-card">
-            <div class="service-visual-card__media">
+            <div class="service-visual-card__media curtain-media">
               <span class="service-visual-card__tag">شركات ومقرات</span>
               <img
                 src="assets/images/editorial/service-office-moving.webp"
@@ -523,6 +526,48 @@
       </div>
     </section>
 
+    <!-- 5B. Interactive Floor & Winch Advisor (Sliding Brass Indicator) -->
+    <section id="floor-advisor" class="section advisor-band" aria-labelledby="advisor-heading">
+      <div class="container">
+        <div class="section-header section-header--start">
+          <h2 id="advisor-heading" class="section-title">اختار دورك واعرف التجهيز الأنسب لنقلتك</h2>
+          <p class="section-subtitle">
+            تحديد سريع قبل الاتصال عشان تعرف إمتى تحتاج سيارة صندوق مغلقة فقط وإمتى يكون الونش الهيدروليكي هو الخيار الأأمن.
+          </p>
+        </div>
+
+        <div class="advisor-tabs" role="tablist" aria-label="اختيار الدور أو نوع الوحدة">
+          <span class="advisor-tabs__slider" aria-hidden="true"></span>
+          <button type="button" class="advisor-tab" role="tab" aria-selected="true" data-floor="low">الأرضي إلى الثالث</button>
+          <button type="button" class="advisor-tab" role="tab" aria-selected="false" data-floor="mid">الرابع إلى السابع</button>
+          <button type="button" class="advisor-tab" role="tab" aria-selected="false" data-floor="high">الثامن فأعلى</button>
+          <button type="button" class="advisor-tab" role="tab" aria-selected="false" data-floor="office">مكتب أو شركة</button>
+        </div>
+
+        <div id="advisor-stage" class="advisor-stage sheen-card" role="tabpanel">
+          <div>
+            <h3 id="advisor-title" class="advisor-stage__title">سيارة صندوق مغلقة + فريق نقل منظم</h3>
+            <p id="advisor-desc" class="advisor-stage__desc">
+              في الأدوار المنخفضة غالبًا مش هتحتاج ونش إلا لو السلم أو المدخل ضيق أو في قطع أثاث كبيرة. ابعتلنا فيديو قصير على واتساب لتأكيد السعر النهائي فورًا.
+            </p>
+            <div id="advisor-facts" class="advisor-facts">
+              <span class="advisor-fact">بدون معاينة في الأغلب</span>
+              <span class="advisor-fact">سيارة صندوق مغلقة</span>
+              <span class="advisor-fact">بداية مفضلة 8 صباحًا</span>
+            </div>
+            <a id="advisor-cta" href="#" class="btn btn--gold btn--lg" data-wa-message="السلام عليكم شركة العاصمة، نقلي في دور أرضي إلى ثالث ومحتاج تسعير لنقل أثاث." data-track-label="advisor_wa">
+              <span>اسأل على واتساب عن حالتك</span>
+              <span aria-hidden="true">←</span>
+            </a>
+          </div>
+
+          <div class="advisor-stage__media">
+            <img id="advisor-img" src="assets/images/optimized/fleet-convoy-winch-truck.webp" alt="سيارة نقل أثاث مغلقة وونش هيدروليكي جاهزان للنقل" width="960" height="720" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Why Al-Assema + Dark VIP Spotlight (7/5 Split) -->
     <section id="why-us" class="section section--surface" aria-labelledby="why-heading">
       <div class="container">
@@ -537,7 +582,17 @@
               </p>
             </div>
 
-            <div class="grid-2">
+            <div class="compound-concierge-strip sheen-card">
+          <div>
+            <h3 class="compound-concierge-strip__title">تنسيق يومي لتصاريح بوابات الكمبوندات</h3>
+            <p class="compound-concierge-strip__desc">
+              بنرسل بيانات السيارة المغلقة والونش والفريق مسبقًا لإدارة أمن التجمع الخامس ومدينتي والرحاب والشروق والشيخ زايد والعاصمة الإدارية عشان تدخل النقلة بسهولة بدون أي تعطيل.
+            </p>
+          </div>
+          <a href="#" class="btn btn--gold" data-wa-message="السلام عليكم شركة العاصمة، محتاج أنسّق نقل أثاث وتصريح دخول لكمبوند." data-track-label="concierge_strip_wa">نسّق تصريح كمبوندك</a>
+        </div>
+
+        <div class="grid-2">
               <article class="why-card">
                 <div class="why-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -588,7 +643,7 @@
           </div>
 
           <!-- 5 Columns: Dark VIP Spotlight Card -->
-          <aside class="card--vip vip-card-full" aria-label="باقة النقل الشامل VIP">
+          <aside class="card--vip vip-card-full sheen-card" aria-label="باقة النقل الشامل VIP">
             <div>
               <span class="eyebrow eyebrow--dark mb-4">باقة VIP • سلّمنا المفتاح</span>
               <h3>انقل بيتك بالكامل بدون ما تشيل هم</h3>
@@ -627,30 +682,52 @@
           <p class="section-subtitle">أربع خطوات بسيطة تخليك تنقل من غير توتر ولا إضاعة وقت في مكالمات طويلة.</p>
         </div>
 
-        <div class="process-grid">
-          <article class="process-step">
-            <span class="process-step__num">01</span>
-            <h3 class="process-step__title">تواصل واستفسار فوري</h3>
-            <p class="process-step__desc">ابعتلنا المنطقة والدور ونوع الوحدة من نموذج التسعير أو مباشرة على واتساب <span class="phone-ltr">01030058104</span>.</p>
-          </article>
+        <div id="lift-timeline" class="lift-timeline">
+          <div class="lift-shaft" aria-hidden="true">
+            <div class="lift-track">
+              <div id="lift-fill" class="lift-fill"></div>
+            </div>
+            <div id="lift-platform" class="lift-platform">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"></path>
+                <path d="m5 12 7-7 7 7"></path>
+              </svg>
+            </div>
+          </div>
 
-          <article class="process-step">
-            <span class="process-step__num">02</span>
-            <h3 class="process-step__title">تسعير نهائي بدون تعطيلك</h3>
-            <p class="process-step__desc">أغلب النقلات بتتسعر بالصور أو فيديو سريع للعفش — والمعاينة متاحة فقط عند الحاجة للفيلات أو الشركات الكبيرة.</p>
-          </article>
+          <div class="lift-steps">
+            <article class="lift-step is-active">
+              <div class="lift-step__head">
+                <h3 class="lift-step__title">وصول السيارة والونش وتأكيد تصريح البوابة</h3>
+                <span class="lift-step__badge">08:00 ص</span>
+              </div>
+              <p class="lift-step__desc">بنوصل في الميعاد المفضل بالسيارة المغلقة والونش الهيدروليكي، ونكون مجهزين البيانات لتصريح الكمبوند بدون أي تعطيل.</p>
+            </article>
 
-          <article class="process-step">
-            <span class="process-step__num">03</span>
-            <h3 class="process-step__title">وصول الفريق في الموعد</h3>
-            <p class="process-step__desc">بنوصل في الميعاد المتفق عليه (المفضل 8 صباحًا) بالسيارة المغلقة والونش الهيدروليكي وفريق النقل.</p>
-          </article>
+            <article class="lift-step">
+              <div class="lift-step__head">
+                <h3 class="lift-step__title">تسعير نهائي واضح بالصور أو الفيديو قبل التحرك</h3>
+                <span class="lift-step__badge">الخطوة 2</span>
+              </div>
+              <p class="lift-step__desc">أغلب الشقق بتتسعر بسرعة من صور أو فيديو قصير على واتساب <span class="phone-ltr">01030058104</span> — والمعاينة متاحة فقط عند الحاجة للفيلات أو الشركات الكبيرة.</p>
+            </article>
 
-          <article class="process-step">
-            <span class="process-step__num">04</span>
-            <h3 class="process-step__title">نقل وتوصيل وتسليم</h3>
-            <p class="process-step__desc">بننزل ونرفع الأثاث بأمان ونرتّبه في المكان الجديد وما بنمشيش غير بعد مراجعتك الكاملة.</p>
-          </article>
+            <article class="lift-step">
+              <div class="lift-step__head">
+                <h3 class="lift-step__title">تنزيل هادئ أو رفع بالونش داخل صندوق مغلق</h3>
+                <span class="lift-step__badge">الخطوة 3</span>
+              </div>
+              <p class="lift-step__desc">الونش الهيدروليكي للأدوار المرتفعة يحمي السلالم والمداخل، والصندوق المغلق المبطن يحمي الأثاث من الأتربة والشمس والأمطار.</p>
+            </article>
+
+            <article class="lift-step">
+              <div class="lift-step__head">
+                <h3 class="lift-step__title">رفع وترتيب وتسليم في بيتك الجديد</h3>
+                <span class="lift-step__badge">التسليم النهائي</span>
+              </div>
+              <p class="lift-step__desc">إدخال كل قطعة لمكانها بهدوء في وضح النهار، وما بنمشيش غير بعد مراجعتك الكاملة لكل قطعة.</p>
+            </article>
+          </div>
         </div>
 
         <!-- Transparent Pricing Factors (No Fake Fixed Prices) -->
@@ -702,7 +779,7 @@
         <div class="gallery-grid">
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="winch"
             data-full-src="assets/images/optimized/fleet-winch-highrise-hero.webp"
             data-caption="الأسطول والونش الهيدروليكي أمام أبراج القاهرة السكنية"
@@ -713,7 +790,7 @@
 
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="compound"
             data-full-src="assets/images/optimized/winch-compound-wrapped-truck.webp"
             data-caption="سيارة صندوق مغلقة وونش هيدروليكي أثناء نقل أثاث داخل كمبوند سكني"
@@ -724,7 +801,7 @@
 
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="commercial"
             data-full-src="assets/images/optimized/winch-office-glass-building.webp"
             data-caption="رفع وتجهيز أثاث لمبنى إداري وتجاري بواجهة زجاجية"
@@ -735,7 +812,7 @@
 
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="commercial"
             data-full-src="assets/images/optimized/winch-commercial-wrapped-chairs.webp"
             data-caption="تجهيز ونقل أثاث مكاتب ومبانٍ تجارية بالونش الهيدروليكي"
@@ -746,7 +823,7 @@
 
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="compound"
             data-full-src="assets/images/optimized/fleet-convoy-winch-truck.webp"
             data-caption="تشكيلة الأسطول: ونش هيدروليكي مع عربية صندوق مغلقة"
@@ -757,7 +834,7 @@
 
           <button
             type="button"
-            class="gallery-item"
+            class="gallery-item curtain-media"
             data-category="winch"
             data-full-src="assets/images/optimized/winch-tall-tower-lift.webp"
             data-caption="رفع آمن للأدوار الشاهقة باستخدام ونش هيدروليكي طويل المدى"
@@ -767,8 +844,34 @@
           </button>
         </div>
 
+        <!-- Pausable Editorial Real-Work Filmstrip -->
+        <div class="filmstrip-wrap" aria-label="شريط أعمال شركة العاصمة">
+          <div class="filmstrip-header">
+            <h3 class="filmstrip-header__title">شريط سريع من أعمالنا الميدانية (يتوقف عند الوقوف عليه)</h3>
+            <button type="button" id="filmstrip-toggle" class="filmstrip-toggle" aria-pressed="false">
+              <span data-label>إيقاف الشريط</span>
+            </button>
+          </div>
+          <div id="filmstrip-viewport" class="filmstrip-viewport">
+            <div class="filmstrip-track">
+              <figure class="filmstrip-card"><img src="assets/images/optimized/fleet-winch-highrise-hero.webp" alt="ونش هيدروليكي وسيارة صندوق مغلقة" width="290" height="196" loading="lazy" /><figcaption>ونش هيدروليك وسيارة صندوق مغلقة</figcaption></figure>
+              <figure class="filmstrip-card"><img src="assets/images/optimized/winch-compound-villa.webp" alt="نقل أثاث داخل كمبوند سكني" width="290" height="196" loading="lazy" /><figcaption>نقل أثاث داخل كمبوند سكني</figcaption></figure>
+              <figure class="filmstrip-card"><img src="assets/images/optimized/winch-highrise-tower-red.webp" alt="رفع آمن للأدوار المرتفعة" width="290" height="196" loading="lazy" /><figcaption>رفع آمن للأدوار المرتفعة</figcaption></figure>
+              <figure class="filmstrip-card"><img src="assets/images/optimized/winch-office-glass-building.webp" alt="نقل أثاث مبنى إداري زجاجي" width="290" height="196" loading="lazy" /><figcaption>نقل أثاث مبنى إداري زجاجي</figcaption></figure>
+              <figure class="filmstrip-card"><img src="assets/images/optimized/fleet-convoy-winch-truck.webp" alt="جاهزية خطوط القاهرة والمحافظات" width="290" height="196" loading="lazy" /><figcaption>جاهزية خطوط القاهرة والمحافظات</figcaption></figure>
+              <figure class="filmstrip-card"><img src="assets/images/optimized/winch-tall-tower-lift.webp" alt="وصول آمن للأبراج العالية" width="290" height="196" loading="lazy" /><figcaption>وصول آمن للأبراج العالية</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/fleet-winch-highrise-hero.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>ونش هيدروليك وسيارة صندوق مغلقة</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/winch-compound-villa.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>نقل أثاث داخل كمبوند سكني</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/winch-highrise-tower-red.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>رفع آمن للأدوار المرتفعة</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/winch-office-glass-building.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>نقل أثاث مبنى إداري زجاجي</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/fleet-convoy-winch-truck.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>جاهزية خطوط القاهرة والمحافظات</figcaption></figure>
+              <figure class="filmstrip-card" aria-hidden="true"><img src="assets/images/optimized/winch-tall-tower-lift.webp" alt="" width="290" height="196" loading="lazy" /><figcaption>وصول آمن للأبراج العالية</figcaption></figure>
+            </div>
+          </div>
+        </div>
+
         <!-- Embedded Animated Motion Reel Banner -->
-        <div class="reel-banner">
+        <div class="reel-banner sheen-card">
           <div class="flex-col gap-4">
             <span class="eyebrow eyebrow--dark" style="align-self: flex-start;">✦ من تنفيذ فريقنا</span>
             <h3 style="font-size: var(--text-h2); margin: 0;">أوناشنا وسياراتنا جاهزة لخدمتك كل يوم</h3>
@@ -800,6 +903,16 @@
           <span class="eyebrow">✦ تغطية شاملة من مقرنا بالمقطم</span>
           <h2 id="areas-heading" class="section-title">نخدم 13 منطقة بالقاهرة الكبرى و6 خطوط محافظات</h2>
           <p class="section-subtitle">اضغط على اسم منطقتك أو محافظتك لتصفح تفاصيل الخدمة والمناطق المغطاة وحجز موعدك مباشرة.</p>
+        </div>
+
+        <div class="compound-concierge-strip sheen-card">
+          <div>
+            <h3 class="compound-concierge-strip__title">تنسيق يومي لتصاريح بوابات الكمبوندات</h3>
+            <p class="compound-concierge-strip__desc">
+              بنرسل بيانات السيارة المغلقة والونش والفريق مسبقًا لإدارة أمن التجمع الخامس ومدينتي والرحاب والشروق والشيخ زايد والعاصمة الإدارية عشان تدخل النقلة بسهولة بدون أي تعطيل.
+            </p>
+          </div>
+          <a href="#" class="btn btn--gold" data-wa-message="السلام عليكم شركة العاصمة، محتاج أنسّق نقل أثاث وتصريح دخول لكمبوند." data-track-label="concierge_strip_wa">نسّق تصريح كمبوندك</a>
         </div>
 
         <div class="grid-2">
@@ -1056,5 +1169,6 @@
   <script src="assets/js/hero-quote.js"></script>
   <script src="assets/js/custom-select.js"></script>
   <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/motion.js"></script>
 </body>
 </html>
