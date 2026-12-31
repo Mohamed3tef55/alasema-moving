@@ -3,4 +3,4 @@ Allow: /
 Disallow: /scripts/
 Disallow: /content/
 
-Sitemap: https://alasema-moving.vercel.app/sitemap.xml
+Sitemap: https://www.alasemagroup.com/sitemap.xml

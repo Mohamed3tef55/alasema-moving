@@ -104,8 +104,8 @@ def main() -> None:
                 seo_issues.append((rel, "missing twitter:card meta"))
             if 'hreflang="ar-eg"' not in txt:
                 seo_issues.append((rel, 'missing hreflang="ar-eg"'))
-            if "alasemamoving.com" in txt:
-                seo_issues.append((rel, "still references old placeholder alasemamoving.com"))
+            if "alasemamoving.com" in txt or "alasema-moving.vercel.app" in txt:
+                seo_issues.append((rel, "still references old placeholder or vercel.app domain"))
 
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S):
             parsed = json.loads(block)
@@ -131,10 +131,10 @@ def main() -> None:
     print(f"sitemap.xml URLs: {len(urls)}")
     assert len(urls) == 37, f"Expected 37 sitemap URLs, found {len(urls)}"
     sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    assert "alasemamoving.com" not in sitemap_txt, "sitemap.xml still references alasemamoving.com"
+    assert "alasemamoving.com" not in sitemap_txt and "alasema-moving.vercel.app" not in sitemap_txt, "sitemap.xml still references old domain"
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     assert "Sitemap:" in robots and "Disallow: /scripts/" in robots and "Disallow: /content/" in robots
-    assert "alasemamoving.com" not in robots, "robots.txt still references alasemamoving.com"
+    assert "alasemamoving.com" not in robots and "alasema-moving.vercel.app" not in robots, "robots.txt still references old domain"
     assert (ROOT / "assets" / "images" / "og-cover.jpg").exists(), "assets/images/og-cover.jpg missing"
     assert (ROOT / "assets" / "js" / "blog.js").exists(), "assets/js/blog.js missing"
     blog_jsons = sorted((ROOT / "content" / "blog").glob("*.json"))

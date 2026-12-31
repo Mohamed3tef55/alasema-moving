@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = os.environ.get("SITE_URL", "https://alasema-moving.vercel.app").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://www.alasemagroup.com").rstrip("/")
 PHONE_LOCAL = "01030058104"
 PHONE_INTL = "+201030058104"
 BRAND_NAME = "شركة العاصمة لنقل الأثاث"
