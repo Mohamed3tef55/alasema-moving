@@ -533,8 +533,8 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
-  <link rel="stylesheet" href="../assets/css/sections.css" />
-  <link rel="stylesheet" href="../assets/css/subpage.css" />
+  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231" />
+  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231" />
 
   {schema_tags}
 </head>"""
@@ -1420,7 +1420,7 @@ def generate_blog_pages() -> list[dict]:
   </main>"""
         + render_footer("السلام عليكم شركة العاصمة، محتاج استفسار عن نقل أثاث.").replace(
             '<script src="../assets/js/main.js"></script>',
-            '<script src="../assets/js/main.js"></script>\n  <script src="../assets/js/blog.js"></script>',
+            '<script src="../assets/js/main.js"></script>\n  <script src="../assets/js/blog.js?v=20261231"></script>',
         )
     )
     (out_dir / "index.html").write_text(hub_html, encoding="utf-8")
