@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 
 Sitemap: https://alasema-moving.vercel.app/sitemap.xml

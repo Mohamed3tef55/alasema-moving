@@ -1076,199 +1076,42 @@ def generate_area_pages() -> list[str]:
     return urls
 
 
-def generate_blog_pages() -> list[str]:
+def generate_blog_pages() -> list[dict]:
+    content_dir = ROOT / "content" / "blog"
     out_dir = ROOT / "blog"
     out_dir.mkdir(exist_ok=True)
-    urls = []
 
-    articles = [
-        {
-            "slug": "compound-moving-permits",
-            "title": "دليل استخراج تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب والشيخ زايد",
-            "seo_title": "دليل تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب | شركة العاصمة",
-            "meta_desc": "خطوات عملية لاستخراج تصاريح دخول سيارات النقل والأوناش في كمبوندات مدينتي والرحاب والتجمع الخامس والشيخ زايد بدون تعطيل يوم النقل.",
-            "image": "assets/images/editorial/hero-compound-lift.webp",
-            "summary": "كل ما تحتاجه لتجنب تأخير سيارة النقل عند بوابات الكمبوندات والمدن الجديدة وإنهاء يومك بهدوء.",
-            "body_html": """
-              <p>أكبر مفاجأة تعطل يوم النقل داخل المدن الجديدة في مصر (مثل <strong>مدينتي، الرحاب، التجمع الخامس، الشروق، والشيخ زايد</strong>) هي توقف سيارة النقل أو الونش عند البوابة بسبب عدم تجهيز تصريح الدخول مسبقًا. هذا الدليل العملي يختصر عليك التجربة في 3 خطوات واضحة.</p>
+    cat_labels = {
+        "compounds": "الكمبوندات والتصاريح",
+        "winch": "الونش والأدوار العليا",
+        "governorates": "المحافظات والسفر",
+        "planning": "تجهيز وتنظيم النقل",
+    }
 
-              <h2>1. قبل موعد النقل بـ 24 إلى 48 ساعة</h2>
-              <ul>
-                <li>تواصل مع إدارة أمن الكمبوند أو جهاز المدينة لمعرفة <strong>مواعيد التحميل المسموحة</strong> (في أغلب الكمبوندات تبدأ من 8 أو 9 صباحًا وتنتهي قبل المغرب).</li>
-                <li>تأكد هل هناك قيود على دخول سيارات النقل يوم الجمعة أو الإجازات الرسمية في مجمعك السكني أم مسموح.</li>
-                <li>اطلب من شركة النقل إرسال <strong>رقم لوحة السيارة، رقم لوحة الونش (إن وجد)، وأسماء أو بيانات العمال</strong>.</li>
-              </ul>
+    articles = []
+    for jf in sorted(content_dir.glob("*.json")):
+        articles.append(json.loads(jf.read_text(encoding="utf-8")))
+    articles.sort(key=lambda a: (int(a.get("order", 999)), a["slug"]))
 
-              <h2>2. تجهيز المداخل والأسانسير</h2>
-              <p>بعض إدارات الكمبوندات تمنع تحميل الأثاث داخل مصاعد الركاب أو تطلب حجزًا مسبقًا لمصعد الخدمة. في هذه الحالة يكون <strong>ونش الرفع الهيدروليكي</strong> هو الحل الأسرع والأكثر أمانًا لحماية تشطيبات المدخل والشقة.</p>
+    entries: list[dict] = []
 
-              <h2>3. لماذا ننصح بالبدء الساعة 8 صباحًا؟</h2>
-              <ul>
-                <li>الشوارع الداخلية هادئة وتسهل ركن السيارة المغلقة والونش الهيدروليكي.</li>
-                <li>الوقت يكون كافيًا لتحميل ونقل وتنزيل الأثاث قبل انتهاء الساعات المسموحة من الأمن.</li>
-                <li>إضاءة النهار أفضل لمتابعة سلامة كل قطعة أثاث وتشطيبات الحوائط.</li>
-              </ul>
-
-              <div class="local-tip-box mt-6">
-                <h3 class="local-tip-box__title">✦ كيف تساعدك شركة العاصمة؟</h3>
-                <p>نخدم التجمع الخامس ومدينتي والرحاب والشروق والشيخ زايد بشكل يومي — بمجرد تأكيد الموعد على واتساب <strong>01030058104</strong> بنجهزلك بيانات العربية والونش والفريق فورًا لإنهاء التصريح بسهولة.</p>
-              </div>
-            """,
-        },
-        {
-            "slug": "winch-guide-egypt",
-            "title": "متى تحتاج ونش رفع أثاث؟ وكيف تتأكد أن شارعك وبلكونتك مناسبين للونش؟",
-            "seo_title": "متى تحتاج ونش رفع أثاث في مصر؟ دليل شامل | شركة العاصمة",
-            "meta_desc": "تعرف متى يكون ونش رفع الأثاث الهيدروليكي ضروريًا وكيف تتأكد من صلاحية الشارع والبلكونة لوقوف الونش قبل يوم النقل. اتصل: 01030058104.",
-            "image": "assets/images/optimized/winch-highrise-tower-red.webp",
-            "summary": "خطوات بسيطة للتأكد من مناسبة شارعك وبلكونتك لوقوف الونش الهيدروليكي وحماية أثاثك من الخدوش.",
-            "body_html": """
-              <p>أصبح <strong>ونش رفع الأثاث الهيدروليكي</strong> الخيار الأول لأغلب العائلات في مصر عند الانتقال إلى الأدوار المرتفعة أو الأبراج السكنية. لكن قبل حجز الونش، كيف تعرف هل تحتاجه فعلًا وهل شارعك مناسب له؟</p>
-
-              <h2>أولًا: 4 حالات لا غنى فيها عن ونش الرفع</h2>
-              <ul>
-                <li><strong>الأدوار المرتفعة (الرابع فأعلى):</strong> يختصر الوقت ويحمي قطع الأثاث من الاحتكاك المتكرر بالسلالم.</li>
-                <li><strong>السلالم الضيقة أو الدائرية:</strong> خاصة في أبراج المعادي والمقطم ومدينة نصر وحلوان.</li>
-                <li><strong>الأثاث الضخم:</strong> مثل الأنتريهات والكنب الكبير والطاولات والدواليب الكبيرة والمكاتب الإدارية.</li>
-                <li><strong>حماية تشطيبات العمارة الجديدة:</strong> في كمبوندات التجمع ومدينتي والرحاب حيث يُشترط عدم خدش حوائط المداخل أو الأسانسيرات.</li>
-              </ul>
-
-              <h2>ثانيًا: كيف تتأكد أن شارعك وبلكونتك مناسبين؟</h2>
-              <ol>
-                <li><strong>مساحة الوقوف أمام العمارة:</strong> وجود فراغ يسمح بوقوف سيارة الونش وتثبيت أذرعها الجانبية بأمان.</li>
-                <li><strong>المسار الرأسي:</strong> عدم وجود أسلاك كهرباء ضغط عالٍ أو أغصان أشجار كثيفة تمنع وصول السلم للبلكونة أو الشباك.</li>
-                <li><strong>عرض البلكونة أو الشباك:</strong> أن يسمح بدخول أكبر قطعة أثاث (مثل قاعدة السرير أو الكنبة الكبيرة).</li>
-              </ol>
-
-              <div class="local-tip-box mt-6">
-                <h3 class="local-tip-box__title">✦ تأكد مجانًا قبل يوم النقل</h3>
-                <p>صوّر الشارع من أمام العمارة وصورة سريعة للبلكونة وابعتها على واتساب <strong>01030058104</strong> — فريقنا هيقولك فورًا إذا كان الونش مناسبًا أو محتاج زاوية وقوف معينة.</p>
-              </div>
-            """,
-        },
-        {
-            "slug": "intercity-moving-egypt",
-            "title": "دليل نقل الأثاث بين المحافظات في مصر: كيف تنقل بيتك بأمان على الطرق السريعة؟",
-            "seo_title": "دليل نقل الأثاث بين المحافظات في مصر | شركة العاصمة",
-            "meta_desc": "كل ما تحتاج معرفته لنقل الأثاث من القاهرة إلى الإسكندرية والسواحل والمنصورة ودمياط والسويس والإسماعيلية بسيارات مغلقة ومبطنة. اتصل: 01030058104.",
-            "image": "assets/images/optimized/fleet-convoy-winch-truck.webp",
-            "summary": "نصائح عملية لحماية أثاثك أثناء السفر على الطرق السريعة وتحديد الموعد والسعر المناسبين لرحلات المحافظات.",
-            "body_html": """
-              <p>نقل الأثاث على الطرق السريعة بين المحافظات يختلف تمامًا عن النقل داخل الحي نفسه؛ فالمسافة الطويلة والرياح والأتربة وتقلبات الجو تتطلب تجهيزًا خاصًا وسيارات مخصصة للسفر. إليك أهم الخطوات لضمان وصول بيتك بأمان تام.</p>
-
-              <h2>1. لماذا لا تصلح السيارات المفتوحة للمحافظات؟</h2>
-              <ul>
-                <li>السيارات الصندوق المغلقة والمبطنة تحمي الأثاث من <strong>الأتربة والرمال والشمس المباشرة والأمطار</strong> طوال الطريق.</li>
-                <li>إغلاق الصندوق بإحكام يحافظ على ثبات القطع ويمنع تحركها أو احتكاكها أثناء السفر لمسافات طويلة.</li>
-                <li>مناسبة لكل خطوط السفر الرئيسية سواء في الصيف أو الشتاء.</li>
-              </ul>
-
-              <h2>2. أبرز خطوط المحافظات التي نخدمها يوميًا</h2>
-              <p>تنطلق سياراتنا من مقرنا الرئيسي في المقطم لخدمة الخطوط الأكثر طلبًا في مصر ذهابًا وإيابًا:</p>
-              <ul>
-                <li><a href="../areas/alexandria.html">نقل أثاث القاهرة ↔ الإسكندرية</a></li>
-                <li><a href="../areas/coasts.html">نقل أثاث القاهرة ↔ السواحل والساحل الشمالي</a></li>
-                <li><a href="../areas/mansoura.html">نقل أثاث القاهرة ↔ المنصورة</a></li>
-                <li><a href="../areas/damietta.html">نقل أثاث القاهرة ↔ دمياط</a></li>
-                <li><a href="../areas/suez.html">نقل أثاث القاهرة ↔ السويس</a></li>
-                <li><a href="../areas/ismailia.html">نقل أثاث القاهرة ↔ الإسماعيلية</a></li>
-              </ul>
-
-              <h2>3. أهمية الانطلاق الساعة 8 صباحًا</h2>
-              <p>في رحلات المحافظات، نرشح دائمًا بدء التحميل الساعة <strong>8 صباحًا</strong> للوصول في وضح النهار وإنهاء التنزيل بسهولة دون تأخير أو إرهاق في المساء، مع إتاحة العمل طوال أيام الأسبوع بدون إجازات.</p>
-
-              <h2>4. كيف يتحدد سعر نقل الأثاث بين المحافظات؟</h2>
-              <p>يُحدد السعر النهائي بناءً على المسافة، حجم الأثاث ومقاس السيارة المغلقة، رقم الدور ووجود أسانسير في كلا العنوانين، والحاجة إلى ونش رفع هيدروليكي. ابعتلنا التفاصيل أو فيديو قصير على واتساب وسنرد عليك بسعر واضح بدون أي مصاريف مخفية.</p>
-
-              <div class="local-tip-box mt-6">
-                <h3 class="local-tip-box__title">✦ احجز خط محافظاتك بأمان</h3>
-                <p>تواصل مع شركة العاصمة على واتساب أو اتصال <strong>01030058104</strong> لتأكيد موعد السفر والسيارة المغلقة المناسبة لحجم بيتك.</p>
-              </div>
-            """,
-        },
-        {
-            "slug": "prepare-apartment-moving-day",
-            "title": "كيف تجهز شقتك قبل يوم نقل الأثاث خطوة بخطوة (قائمة عملية)",
-            "seo_title": "كيف تجهز شقتك قبل يوم نقل الأثاث؟ قائمة عملية | شركة العاصمة",
-            "meta_desc": "خطوات سهلة لتجهيز شقتك قبل وصول فريق نقل الأثاث: الأوراق المهمة، تصريح الكمبوند، مكان وقوف السيارة والونش، وتفريغ الممرات لإنهاء النقلة في أسرع وقت.",
-            "image": "assets/images/optimized/winch-compound-villa.webp",
-            "summary": "قائمة سريعة تساعدك تنظم يوم النقل وتوفر وقتًا ومجهودًا قبل وصول سيارة النقل والونش الساعة 8 صباحًا.",
-            "body_html": """
-              <p>التنظيم الجيد في الليلة السابقة ليوم النقل يختصر ساعات طويلة من الوقت ويجعل انتقالك لبيتك الجديد هادئًا ومريحًا. إليك القائمة العملية التي ننصح بها كل عميل قبل وصول فريقنا.</p>
-
-              <h2>1. افصل الأوراق الرسمية والمتعلقات الشخصية</h2>
-              <ul>
-                <li>اجمع البطاقات، جوازات السفر، عقود الشقة، المفاتيح الجديدة، والمجوهرات في حقيبة شخصية تبقى معك داخل سيارتك الخاصة.</li>
-                <li>احتفظ بالأدوية اليومية وشواحن الموبايل وملابس أول يوم في شنطة منفصلة يسهل الوصول إليها فور الوصول.</li>
-              </ul>
-
-              <h2>2. أمّن مكانًا لوقوف سيارة النقل أو الونش</h2>
-              <ul>
-                <li>احجز مساحة مناسبة أمام مدخل العمارة في الليلة السابقة خاصة في شوارع <a href="../areas/mokattam.html">المقطم</a> و<a href="../areas/nasr-city.html">مدينة نصر</a> و<a href="../areas/maadi.html">المعادي</a>.</li>
-                <li>لو كنت في دور مرتفع أو سلم ضيق، صوّر الشارع والبلكونة وابعتها على واتساب للتأكد من مناسبة وقوف <a href="../services/furniture-winch.html">ونش الرفع الهيدروليكي</a>.</li>
-              </ul>
-
-              <h2>3. راجع تصريح الكمبوند ومواعيد الأسانسير</h2>
-              <p>في كمبوندات <a href="../areas/tagamoa-5.html">التجمع الخامس</a> و<a href="../areas/madinaty.html">مدينتي</a> و<a href="../areas/rehab.html">الرحاب</a> و<a href="../areas/sheikh-zayed.html">الشيخ زايد</a>، راجع إدارة الأمن قبل النقل بـ 24–48 ساعة لمعرفة ساعات الدخول المسموحة، واحصل منا على بيانات السيارة والونش والفريق مسبقًا.</p>
-
-              <h2>4. فرّغ الممرات والمداخل قبل وصول الفريق</h2>
-              <ul>
-                <li>ارفع السجاد الصغير أو التحف الأرضية من طريق المرور لتفادي أي تعثر أثناء حمل القطع الكبيرة.</li>
-                <li>تأكد من فتح باب الشقة الرئيسي ومساحة الالتفاف في المدخل قبل موعد البدء المفضل (8 صباحًا).</li>
-              </ul>
-
-              <div class="local-tip-box mt-6">
-                <h3 class="local-tip-box__title">✦ مش كل شغل محتاج معاينة</h3>
-                <p>ابعتلنا تفاصيل شقتك أو فيديو قصير على واتساب <strong>01030058104</strong> وهنأكدلك عدد العمال ومقاس السيارة والسعر النهائي قبل يوم النقل.</p>
-              </div>
-            """,
-        },
-        {
-            "slug": "office-relocation-guide-cairo",
-            "title": "دليل نقل أثاث المكاتب والشركات في القاهرة والعاصمة الإدارية بدون تعطيل العمل",
-            "seo_title": "دليل نقل أثاث المكاتب والشركات بالقاهرة والعاصمة الإدارية | شركة العاصمة",
-            "meta_desc": "خطة عملية لنقل أثاث المكاتب والشركات بدون تعطيل الموظفين في التجمع الخامس والعاصمة الإدارية والمعادي ومدينة نصر. متاح الجمعة والإجازات: 01030058104.",
-            "image": "assets/images/editorial/service-office-moving.webp",
-            "summary": "كيف تنظم انتقال أثاث شركتك أو مكتبك الإداري في عطلة نهاية الأسبوع وتعود للعمل صباح الأحد بلا تأخير.",
-            "body_html": """
-              <p>تحدي نقل أثاث الشركة يختلف عن نقل الشقة؛ لأن كل ساعة توقف تعني تأخيرًا في خدمة العملاء وفريق العمل. باتباع خطة واضحة يمكنك نقل أثاث مقرك الإداري في عطلة نهاية الأسبوع والعودة للعمل بانتظام صباح اليوم التالي.</p>
-
-              <h2>1. اختر التوقيت الذي لا يعطّل العمل</h2>
-              <ul>
-                <li>أفضل وقت لمعظم الشركات هو <strong>يوم الجمعة أو الفترات المسائية بعد انتهاء الدوام</strong>.</li>
-                <li>نعمل في شركة العاصمة طوال أيام الأسبوع 24/7 بدون إجازات لتنسيق الموعد الأنسب لإدارتك.</li>
-              </ul>
-
-              <h2>2. رقّم المكاتب والأقسام قبل يوم النقل</h2>
-              <p>ضع ملصقًا بسيطًا على كل مكتب وكرسي ووحدة أدراج برقم القسم أو الغرفة في المقر الجديد. هذه الخطوة توفر ساعات أثناء التنزيل والتوزيع داخل مقرات <a href="../areas/new-capital.html">العاصمة الإدارية</a> أو <a href="../areas/tagamoa-5.html">التجمع الخامس</a> أو <a href="../areas/maadi.html">المعادي</a>.</p>
-
-              <h2>3. تنسيق تصاريح المباني الإدارية والأوناش</h2>
-              <ul>
-                <li>المباني الإدارية والتجارية تشترط غالبًا موافقة مسبقة من أمن المبنى وحجز مصعد الخدمة.</li>
-                <li>في الأدوار العليا أو المباني ذات الواجهات الزجاجية، نستخدم <a href="../services/furniture-winch.html">ونش الرفع الهيدروليكي</a> لنقل المكاتب الكبيرة وطاولات الاجتماعات بسرعة وأمان.</li>
-              </ul>
-
-              <h2>4. متى نرشح المعاينة للمقرات الكبيرة؟</h2>
-              <p>المكاتب الصغيرة تتسعر بسهولة من خلال صور أو فيديو سريع على واتساب. أما الشركات الكبرى والمقرات متعددة الغرف والأدوار فتوفر لها شركة العاصمة معاينة مسبقة لتحديد عدد السيارات المغلقة وحجم الفريق والجدول الزمني بدقة.</p>
-
-              <div class="local-tip-box mt-6">
-                <h3 class="local-tip-box__title">✦ خطط لنقل مقر شركتك الآن</h3>
-                <p>تعرّف على تفاصيل خدمة <a href="../services/offices-companies.html">نقل أثاث المكاتب والشركات</a> أو تواصل معنا مباشرة على <strong>01030058104</strong> لتحديد موعد مناسب بدون أي تعطيل للعمل.</p>
-              </div>
-            """,
-        },
-    ]
-
-    for art in articles:
+    for idx, art in enumerate(articles):
         rel_url = f"blog/{art['slug']}.html"
         canonical = f"{SITE_URL}/{rel_url}"
+        cat_key = art["category"]
+        cat_name = cat_labels[cat_key]
+        read_min = int(art.get("reading_minutes", 4))
         wa_msg = f"السلام عليكم شركة العاصمة، قرأت مقال «{art['title']}» ومحتاج استفسار عن نقل أثاث."
+        faqs = [(q, a) for q, a in art.get("faqs", [])]
+
         schemas = [
             {
                 "@context": "https://schema.org",
                 "@type": "Article",
                 "headline": art["title"],
                 "description": art["meta_desc"],
+                "articleSection": cat_name,
+                "timeRequired": f"PT{read_min}M",
                 "image": f"{SITE_URL}/{art['image']}",
                 "inLanguage": "ar-EG",
                 "datePublished": TODAY,
@@ -1290,6 +1133,64 @@ def generate_blog_pages() -> list[str]:
                 (art["title"], canonical),
             ]),
         ]
+        if faqs:
+            schemas.append(faq_schema(faqs))
+
+        takeaways_html = "\n".join(
+            f"<li>{html.escape(t)}</li>" for t in art.get("key_takeaways", [])
+        )
+        toc_items_html = "\n".join(
+            f'<li><a href="#{html.escape(sec["id"])}">{html.escape(sec["heading"])}</a></li>'
+            for sec in art.get("sections", [])
+        )
+        body_sections_html = "\n".join(
+            f'<h2 id="{html.escape(sec["id"])}">{html.escape(sec["heading"])}</h2>\n{sec["html"]}'
+            for sec in art.get("sections", [])
+        )
+
+        faq_block_html = ""
+        if faqs:
+            faq_block_html = f"""
+            <div class="checklist-card">
+              <h2 class="checklist-card__title">أسئلة شائعة حول هذا الموضوع</h2>
+              <div class="accordion" data-single="true">
+                {render_faqs(faqs)}
+              </div>
+            </div>"""
+
+        # Pick 3 related articles (same category first, then adjacent)
+        same_cat = [a for a in articles if a["slug"] != art["slug"] and a["category"] == cat_key]
+        other_cat = [a for a in articles if a["slug"] != art["slug"] and a["category"] != cat_key]
+        related_list = (same_cat + other_cat)[:3]
+        related_cards_html = "\n".join(
+            f"""          <article class="blog-card">
+            <div class="blog-card__media">
+              <img src="../{r['image']}" alt="{html.escape(r['image_alt'])}" loading="lazy" />
+            </div>
+            <div class="blog-card__body">
+              <div class="blog-card__meta">
+                <span class="badge badge--gold-light">{html.escape(cat_labels[r['category']])}</span>
+                <span class="blog-readtime">{int(r.get('reading_minutes', 4))} د قراءة</span>
+              </div>
+              <h3 class="blog-card__title">{html.escape(r['title'])}</h3>
+              <a href="{r['slug']}.html" class="service-action-link" style="margin-top: auto;">اقرأ المقال ←</a>
+            </div>
+          </article>"""
+            for r in related_list
+        )
+
+        quick_area_links = "\n".join(
+            f'<a href="../areas/{s}.html" class="area-chip">{html.escape(AREA_BY_SLUG[s]["name"])}</a>'
+            for s in art.get("related_areas", ["mokattam", "tagamoa-5", "madinaty"])
+            if s in AREA_BY_SLUG
+        )
+        svc_by_slug = {s["slug"]: s for s in SERVICES}
+        quick_svc_links = "\n".join(
+            f'<a href="../services/{s}.html" class="area-chip">{html.escape(svc_by_slug[s]["title"])}</a>'
+            for s in art.get("related_services", ["apartments-villas", "furniture-winch"])
+            if s in svc_by_slug
+        )
+
         page_html = (
             render_head(art["seo_title"], art["meta_desc"], canonical, art["image"], schemas)
             + render_header("blog")
@@ -1302,16 +1203,23 @@ def generate_blog_pages() -> list[str]:
           <span class="breadcrumb__sep">/</span>
           <a href="index.html">دليل النقل</a>
           <span class="breadcrumb__sep">/</span>
-          <span class="breadcrumb__current">مقال</span>
+          <span class="breadcrumb__current">{html.escape(cat_name)}</span>
         </nav>
         <div class="sub-hero__grid">
           <div>
-            <span class="eyebrow eyebrow--dark">✦ دليل عملي من خبرة 12 سنة</span>
+            <span class="eyebrow eyebrow--dark">✦ {html.escape(cat_name)}</span>
             <h1 class="sub-hero__title">{html.escape(art["title"])}</h1>
             <p class="sub-hero__lead">{html.escape(art["summary"])}</p>
+            <div class="article-meta-bar">
+              <span>وقت القراءة: {read_min} دقائق</span>
+              <span>•</span>
+              <span>خبرة +12 سنة من أرض الواقع</span>
+              <span>•</span>
+              <span>تحديث: {TODAY}</span>
+            </div>
           </div>
           <div class="sub-hero__media">
-            <img src="../{art['image']}" alt="{html.escape(art['title'])}" loading="eager" fetchpriority="high" />
+            <img src="../{art['image']}" alt="{html.escape(art['image_alt'])}" loading="eager" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -1320,13 +1228,36 @@ def generate_blog_pages() -> list[str]:
     <section class="section section--ivory">
       <div class="container">
         <div class="content-grid">
-          <article class="checklist-card article-prose">
-            {art["body_html"]}
-          </article>
+          <div class="content-main">
+            <article class="checklist-card article-prose">
+              <div class="takeaways-box">
+                <h2 class="takeaways-box__title">✦ خلاصة المقال في 30 ثانية</h2>
+                <ul>
+                  {takeaways_html}
+                </ul>
+              </div>
+
+              <nav class="toc-box" aria-label="محتويات المقال">
+                <p class="toc-box__title">محتويات المقال</p>
+                <ol>
+                  {toc_items_html}
+                </ol>
+              </nav>
+
+              {body_sections_html}
+
+              <div class="local-tip-box mt-6">
+                <h3 class="local-tip-box__title">✦ جاهز تنقل بأمان مع شركة العاصمة؟</h3>
+                <p>تواصل معنا مباشرة على واتساب أو اتصال <strong class="phone-ltr">{PHONE_LOCAL}</strong> لتسعير واضح وسريع بدون أي مصاريف مخفية — متاحون يوميًا بدون إجازات وبموعد بدء مفضل الساعة 8 صباحًا.</p>
+              </div>
+            </article>
+            {faq_block_html}
+          </div>
+
           <aside class="content-sidebar">
             <div class="card--vip">
               <span class="eyebrow eyebrow--dark mb-4">هل تحتاج مساعدة في نقلتك؟</span>
-              <h3>استشارة وتسعير مجاني عبر واتساب</h3>
+              <h3>استشارة وتسعير سريع عبر واتساب</h3>
               <p class="text-sm">ابعتلنا المنطقة والدور أو صور الشارع والبلكونة وهنرشحلك الحل الأنسب والسعر النهائي فورًا.</p>
               <div class="flex-col gap-2 mt-4">
                 <a href="#" class="btn btn--gold btn--block" data-wa-message="{html.escape(wa_msg)}">راسلنا واتساب</a>
@@ -1334,16 +1265,25 @@ def generate_blog_pages() -> list[str]:
               </div>
             </div>
             <div class="checklist-card">
-              <h3 class="checklist-card__title">روابط سريعة</h3>
+              <h3 class="checklist-card__title">الخدمات المرتبطة</h3>
               <div class="neighborhood-tags">
-                <a href="../services/furniture-winch.html" class="area-chip">ونش رفع الأثاث</a>
-                <a href="../areas/tagamoa-5.html" class="area-chip">التجمع الخامس</a>
-                <a href="../areas/madinaty.html" class="area-chip">مدينتي</a>
-                <a href="../areas/rehab.html" class="area-chip">الرحاب</a>
-                <a href="../areas/mokattam.html" class="area-chip">المقطم</a>
+                {quick_svc_links}
+              </div>
+            </div>
+            <div class="checklist-card">
+              <h3 class="checklist-card__title">مناطق مرتبطة بالمقال</h3>
+              <div class="neighborhood-tags">
+                {quick_area_links}
               </div>
             </div>
           </aside>
+        </div>
+
+        <div class="mt-8">
+          <h2 class="section-title" style="font-size: var(--text-h2);">مقالات قد تهمك أيضًا</h2>
+          <div class="related-articles-grid">
+            {related_cards_html}
+          </div>
         </div>
       </div>
     </section>
@@ -1351,30 +1291,80 @@ def generate_blog_pages() -> list[str]:
             + render_footer(wa_msg)
         )
         (out_dir / f"{art['slug']}.html").write_text(page_html, encoding="utf-8")
-        urls.append(rel_url)
+        entries.append({"url": rel_url, "title": art["title"], "summary": art["summary"]})
 
+    # --- Upgraded Blog Hub (blog/index.html) ---
     hub_canonical = f"{SITE_URL}/blog/index.html"
+    featured_art = next((a for a in articles if a.get("featured")), articles[0])
+    featured_cat_name = cat_labels[featured_art["category"]]
+    featured_html = f"""        <article id="blog-featured" class="blog-featured">
+          <div class="blog-featured__media">
+            <img src="../{featured_art['image']}" alt="{html.escape(featured_art['image_alt'])}" loading="eager" fetchpriority="high" />
+          </div>
+          <div class="blog-featured__body">
+            <div class="blog-card__meta" style="justify-content: flex-start;">
+              <span class="badge badge--gold-light">مقال مميز</span>
+              <span class="badge badge--subtle">{html.escape(featured_cat_name)}</span>
+              <span class="blog-readtime">{int(featured_art.get('reading_minutes', 4))} د قراءة</span>
+            </div>
+            <h2 class="blog-featured__title">{html.escape(featured_art['title'])}</h2>
+            <p class="text-sm mb-2">{html.escape(featured_art['summary'])}</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="{featured_art['slug']}.html" class="btn btn--gold">اقرأ الدليل كاملًا ←</a>
+            </div>
+          </div>
+        </article>"""
+
+    filter_buttons_html = '<button type="button" class="blog-filter-btn is-active" data-cat="all" aria-pressed="true">الكل (' + str(len(articles)) + ')</button>\n' + "\n".join(
+        f'<button type="button" class="blog-filter-btn" data-cat="{k}" aria-pressed="false">{html.escape(v)} ({sum(1 for a in articles if a["category"] == k)})</button>'
+        for k, v in cat_labels.items()
+    )
+
     hub_cards = "\n".join(
-        f"""          <article class="blog-card">
+        f"""          <article class="blog-card" data-category="{html.escape(a['category'])}" data-search="{html.escape(a['title'] + ' ' + a['summary'] + ' ' + cat_labels[a['category']])}">
             <div class="blog-card__media">
-              <img src="../{a['image']}" alt="{html.escape(a['title'])}" loading="lazy" />
+              <img src="../{a['image']}" alt="{html.escape(a['image_alt'])}" loading="lazy" />
             </div>
             <div class="blog-card__body">
-              <span class="badge badge--gold-light" style="align-self: flex-start;">دليل عملي</span>
-              <h2 style="font-size: var(--text-h3); margin: 0;">{html.escape(a['title'])}</h2>
+              <div class="blog-card__meta">
+                <span class="badge badge--gold-light">{html.escape(cat_labels[a['category']])}</span>
+                <span class="blog-readtime">{int(a.get('reading_minutes', 4))} د قراءة</span>
+              </div>
+              <h3 class="blog-card__title">{html.escape(a['title'])}</h3>
               <p class="text-sm mb-2">{html.escape(a['summary'])}</p>
               <a href="{a['slug']}.html" class="service-action-link" style="margin-top: auto;">اقرأ الدليل كاملًا ←</a>
             </div>
           </article>"""
         for a in articles
     )
+
+    blog_schema = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "مدونة دليل نقل الأثاث — شركة العاصمة",
+        "description": "أدلة عملية لنقل الأثاث في القاهرة الكبرى والمحافظات: تصاريح الكمبوندات، ونش الرفع الهيدروليكي، ونقل المكاتب، وعوامل التسعير.",
+        "url": hub_canonical,
+        "inLanguage": "ar-EG",
+        "publisher": {"@type": "Organization", "name": BRAND_NAME},
+        "blogPost": [
+            {
+                "@type": "BlogPosting",
+                "headline": a["title"],
+                "url": f"{SITE_URL}/blog/{a['slug']}.html",
+                "articleSection": cat_labels[a["category"]],
+                "datePublished": TODAY,
+            }
+            for a in articles
+        ],
+    }
+
     hub_html = (
         render_head(
-            "دليل ونصائح نقل الأثاث في مصر | شركة العاصمة لنقل الأثاث",
-            "أدلة عملية لنقل الأثاث في القاهرة الكبرى: تصاريح الكمبوندات، ونش الرفع الهيدروليكي، ونصائح حماية الأثاث أثناء النقل.",
+            "دليل ونصائح نقل الأثاث في مصر (12 مقال عملي) | شركة العاصمة",
+            "مدونة متكاملة لنقل الأثاث في القاهرة الكبرى والمحافظات: تصاريح الكمبوندات، ونش الرفع الهيدروليكي، ونقل المكاتب والفيلات، وعوامل التسعير الشفافة.",
             hub_canonical,
             "assets/images/og-cover.jpg",
-            [breadcrumb_schema([("الرئيسية", f"{SITE_URL}/"), ("دليل النقل", hub_canonical)])],
+            [blog_schema, breadcrumb_schema([("الرئيسية", f"{SITE_URL}/"), ("دليل النقل", hub_canonical)])],
         )
         + render_header("blog")
         + f"""
@@ -1388,9 +1378,9 @@ def generate_blog_pages() -> list[str]:
         </nav>
         <div class="sub-hero__grid sub-hero__grid--single">
           <div>
-            <span class="eyebrow eyebrow--dark">✦ خبرة 12 سنة في أدلة عملية</span>
+            <span class="eyebrow eyebrow--dark">✦ خبرة 12 سنة في {len(articles)} دليلًا عمليًا</span>
             <h1 class="sub-hero__title">دليل نقل الأثاث في القاهرة والمحافظات</h1>
-            <p class="sub-hero__lead">معلومات حقيقية وعملية تساعدك تجهز نقلتك بدون أخطاء أو تعطيل على بوابات الكمبوندات.</p>
+            <p class="sub-hero__lead">مقالات عملية من أرض الواقع تساعدك تجهز نقلتك بدون أخطاء أو تعطيل على بوابات الكمبوندات أو الأدوار العليا.</p>
           </div>
         </div>
       </div>
@@ -1398,18 +1388,45 @@ def generate_blog_pages() -> list[str]:
 
     <section class="section section--ivory">
       <div class="container">
-        <div class="grid-2">
+{featured_html}
+
+        <div class="blog-toolbar" role="region" aria-label="تصفية وبحث المقالات">
+          <div class="blog-filters" role="group" aria-label="التصنيفات">
+            {filter_buttons_html}
+          </div>
+          <div class="blog-search-wrap">
+            <span class="blog-search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="search" id="blog-search" class="blog-search" placeholder="ابحث مثلًا: ونش، مدينتي، الإسكندرية..." aria-label="ابحث في مقالات دليل النقل" />
+          </div>
+        </div>
+
+        <div class="blog-results-meta">
+          <span id="blog-count">عرض {len(articles)} من {len(articles)} مقال</span>
+        </div>
+
+        <div class="blog-grid">
           {hub_cards}
+        </div>
+
+        <div id="blog-empty" class="blog-empty" hidden>
+          <h2>مفيش مقال مطابق للبحث ده</h2>
+          <p class="text-sm mb-4">جرّب كلمة تانية زي «ونش» أو «مدينتي» أو «المحافظات» أو اعرض كل المقالات.</p>
+          <button type="button" id="blog-reset" class="btn btn--gold">عرض كل المقالات</button>
         </div>
       </div>
     </section>
   </main>"""
-        + render_footer("السلام عليكم شركة العاصمة، محتاج استفسار عن نقل أثاث.")
+        + render_footer("السلام عليكم شركة العاصمة، محتاج استفسار عن نقل أثاث.").replace(
+            '<script src="../assets/js/main.js"></script>',
+            '<script src="../assets/js/main.js"></script>\n  <script src="../assets/js/blog.js"></script>',
+        )
     )
     (out_dir / "index.html").write_text(hub_html, encoding="utf-8")
-    urls.insert(0, "blog/index.html")
-    print(f"Generated {len(urls)} blog pages.")
-    return urls
+    entries.insert(0, {"url": "blog/index.html", "title": "دليل نقل الأثاث في القاهرة والمحافظات", "summary": ""})
+    print(f"Generated {len(entries)} blog pages ({len(articles)} articles + hub).")
+    return entries
 
 
 def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
@@ -1437,14 +1454,15 @@ def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     robots = (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /scripts/\n\n"
+        "Disallow: /scripts/\n"
+        "Disallow: /content/\n\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     print(f"Generated sitemap.xml ({len(all_pages)} URLs) and robots.txt.")
 
 
-def generate_llms_txt(blog_urls: list[str]) -> None:
+def generate_llms_txt(blog_entries: list[dict]) -> None:
     svc_lines = "\n".join(
         f"- [{s['title']}]({SITE_URL}/services/{s['slug']}.html): {s['meta_desc']}"
         for s in SERVICES
@@ -1459,17 +1477,9 @@ def generate_llms_txt(blog_urls: list[str]) -> None:
         f"- [{a['name']}]({SITE_URL}/areas/{a['slug']}.html)"
         for a in gov_areas
     )
-    blog_titles = {
-        "blog/index.html": "دليل نقل الأثاث في القاهرة والمحافظات",
-        "blog/compound-moving-permits.html": "دليل استخراج تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب والشيخ زايد",
-        "blog/winch-guide-egypt.html": "متى تحتاج ونش رفع أثاث؟ وكيف تتأكد أن شارعك وبلكونتك مناسبين للونش؟",
-        "blog/intercity-moving-egypt.html": "دليل نقل الأثاث بين المحافظات في مصر",
-        "blog/prepare-apartment-moving-day.html": "كيف تجهز شقتك قبل يوم نقل الأثاث خطوة بخطوة",
-        "blog/office-relocation-guide-cairo.html": "دليل نقل أثاث المكاتب والشركات في القاهرة والعاصمة الإدارية بدون تعطيل العمل",
-    }
     blog_lines = "\n".join(
-        f"- [{blog_titles.get(u, u)}]({SITE_URL}/{u})"
-        for u in blog_urls
+        f"- [{e['title']}]({SITE_URL}/{e['url']})"
+        for e in blog_entries
     )
     content = f"""# {BRAND_NAME} (Al-Assema Furniture Moving)
 
@@ -1506,9 +1516,10 @@ def generate_llms_txt(blog_urls: list[str]) -> None:
 def main() -> None:
     svc_urls = generate_service_pages()
     area_urls = generate_area_pages()
-    blog_urls = generate_blog_pages()
+    blog_entries = generate_blog_pages()
+    blog_urls = [e["url"] for e in blog_entries]
     generate_sitemap_and_robots(svc_urls + area_urls + blog_urls)
-    generate_llms_txt(blog_urls)
+    generate_llms_txt(blog_entries)
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ BANNED_SERVICE_TERMS = ["تكييف", "تخزين", "نجارين", "نجارو�
 def main() -> None:
     html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
     print(f"=== 1. INVENTORY ({len(html_files)} HTML files) ===")
-    assert len(html_files) == 31, f"Expected 31 HTML files, found {len(html_files)}"
+    assert len(html_files) == 38, f"Expected 38 HTML files, found {len(html_files)}"
 
     missing_links: list[tuple[str, str]] = []
     checked_links = 0
@@ -125,17 +125,28 @@ def main() -> None:
     print(f"SEO/noindex issues: {len(seo_issues)} | Valid JSON-LD blocks: {json_ld_count}")
     assert not seo_issues, f"SEO issues: {seo_issues}"
 
-    print("\n=== 2. XML, ROBOTS, LLMS, VERCEL & MANIFEST ===")
+    print("\n=== 2. XML, ROBOTS, LLMS, VERCEL, CONTENT & MANIFEST ===")
     tree = ET.parse(ROOT / "sitemap.xml")
     urls = tree.getroot().findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
     print(f"sitemap.xml URLs: {len(urls)}")
-    assert len(urls) == 30, f"Expected 30 sitemap URLs, found {len(urls)}"
+    assert len(urls) == 37, f"Expected 37 sitemap URLs, found {len(urls)}"
     sitemap_txt = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     assert "alasemamoving.com" not in sitemap_txt, "sitemap.xml still references alasemamoving.com"
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    assert "Sitemap:" in robots and "Disallow: /scripts/" in robots
+    assert "Sitemap:" in robots and "Disallow: /scripts/" in robots and "Disallow: /content/" in robots
     assert "alasemamoving.com" not in robots, "robots.txt still references alasemamoving.com"
     assert (ROOT / "assets" / "images" / "og-cover.jpg").exists(), "assets/images/og-cover.jpg missing"
+    assert (ROOT / "assets" / "js" / "blog.js").exists(), "assets/js/blog.js missing"
+    blog_jsons = sorted((ROOT / "content" / "blog").glob("*.json"))
+    assert len(blog_jsons) == 12, f"Expected 12 blog JSON files, found {len(blog_jsons)}"
+    for bj in blog_jsons:
+        raw = bj.read_text(encoding="utf-8")
+        data = json.loads(raw)
+        assert (ROOT / data["image"]).exists(), f"Missing blog image {data['image']} in {bj.name}"
+        for op in OLD_PHONES:
+            assert op not in raw, f"Old phone {op} found in {bj.name}"
+        for bt in BANNED_SERVICE_TERMS:
+            assert bt not in raw, f"Banned term {bt} found in {bj.name}"
     vercel_cfg = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     assert "redirects" in vercel_cfg and "headers" in vercel_cfg, "vercel.json invalid structure"
     llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
@@ -146,7 +157,7 @@ def main() -> None:
         assert bt not in llms_txt, f"llms.txt contains banned service term: {bt}"
     manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["dir"] == "rtl" and manifest["theme_color"] == "#1E1612"
-    print("robots.txt, llms.txt, vercel.json, og-cover.jpg & manifest.webmanifest: OK")
+    print(f"robots.txt, content/blog ({len(blog_jsons)} JSONs), blog.js, llms.txt, vercel.json, og-cover.jpg & manifest: OK")
 
     print("\n=== 3. PERFORMANCE BUDGET (index.html) ===")
     css_files = ["tokens.css", "base.css", "components.css", "utilities.css", "hero.css", "sections.css", "motion.css"]
