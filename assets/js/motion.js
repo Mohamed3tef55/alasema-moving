@@ -47,43 +47,53 @@
     });
   }
 
-  /* 2. Tabular Metric Counters */
+  /* 2. Tabular Metric Counters (supports data-count-format="comma") */
   function initMetricCounters() {
     const counters = document.querySelectorAll('[data-count-target]');
     if (!counters.length || prefersReduced() || !('IntersectionObserver' in window)) return;
 
-    const firstParent = counters[0].closest('section') || counters[0].parentElement;
-    if (!firstParent) return;
+    const groups = new Map();
+    counters.forEach(function (el) {
+      const container = el.closest('section') || el.parentElement;
+      if (!container) return;
+      if (!groups.has(container)) groups.set(container, []);
+      groups.get(container).push(el);
+    });
 
-    const observer = new IntersectionObserver(
-      function (entries) {
-        if (!entries[0].isIntersecting) return;
-        observer.disconnect();
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-count-target'), 10);
+      if (isNaN(target)) return;
+      const prefix = el.getAttribute('data-count-prefix') || '';
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      const useComma = el.getAttribute('data-count-format') === 'comma';
+      const start = performance.now();
+      const duration = 900;
 
-        counters.forEach(function (el) {
-          const target = parseInt(el.getAttribute('data-count-target'), 10);
-          if (isNaN(target)) return;
-          const prefix = el.getAttribute('data-count-prefix') || '';
-          const suffix = el.getAttribute('data-count-suffix') || '';
-          const start = performance.now();
-          const duration = 750;
-
-          function step(now) {
-            const progress = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = prefix + Math.round(eased * target) + suffix;
-            if (progress < 1) {
-              requestAnimationFrame(step);
-            }
-          }
-
+      function step(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(eased * target);
+        const formatted = useComma ? val.toLocaleString('en-US') : String(val);
+        el.textContent = prefix + formatted + suffix;
+        if (progress < 1) {
           requestAnimationFrame(step);
-        });
-      },
-      { threshold: 0.25 }
-    );
+        }
+      }
 
-    observer.observe(firstParent);
+      requestAnimationFrame(step);
+    }
+
+    groups.forEach(function (groupEls, container) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          if (!entries[0].isIntersecting) return;
+          observer.disconnect();
+          groupEls.forEach(animateCounter);
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(container);
+    });
   }
 
   /* 3. Pointer-Tracked Antique Brass Sheen (mouse only) */
