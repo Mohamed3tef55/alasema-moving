@@ -43,10 +43,10 @@
   --whatsapp:       #14753E;
   --whatsapp-hover: #105E31;
 
-  /* --- Typography (IBM Plex Sans Arabic + Tajawal + Amiri Serif Accent) --- */
-  --font-heading: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif:   'Amiri', Georgia, serif;
-  --font-body:    'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* --- Typography (IBM Plex Sans Arabic — crisp native hinting, no faux-bold) --- */
+  --font-heading: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif:   'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:    'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono:    ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   /* Fluid Type Scale */
@@ -72,7 +72,7 @@
   --weight-medium:    500;
   --weight-semibold:  600;
   --weight-bold:      700;
-  --weight-extrabold: 800;
+  --weight-extrabold: 700;
 
   /* --- Spacing Scale (8px Base Scale) --- */
   --space-1:  0.25rem;  /* 4px */
