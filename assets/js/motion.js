@@ -39,7 +39,7 @@
           }
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
+      { rootMargin: '150px 0px', threshold: 0.01 }
     );
 
     items.forEach(function (el) {
@@ -53,7 +53,11 @@
     const banners = document.querySelectorAll('.stats-banner');
     if (!counters.length) return;
 
-    if (prefersReduced() || !('IntersectionObserver' in window)) {
+    const isMobileViewport =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 767px)').matches;
+
+    if (prefersReduced() || isMobileViewport || !('IntersectionObserver' in window)) {
       banners.forEach(function (b) {
         b.classList.add('is-inview');
       });
@@ -74,8 +78,8 @@
       const prefix = el.getAttribute('data-count-prefix') || '';
       const suffix = el.getAttribute('data-count-suffix') || '';
       const useComma = el.getAttribute('data-count-format') === 'comma';
-      const duration = 1800;
-      const delay = idx * 120;
+      const duration = 650;
+      const delay = idx * 60;
       const itemWrap = el.closest('.stats-banner__item');
 
       function formatVal(v) {
@@ -113,7 +117,7 @@
             animateCounter(el, idx);
           });
         },
-        { threshold: 0.15 }
+        { rootMargin: '100px 0px', threshold: 0.1 }
       );
       observer.observe(container);
     });

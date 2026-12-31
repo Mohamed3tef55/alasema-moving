@@ -25,6 +25,7 @@
           const cat = item.getAttribute('data-category');
           const match = filter === 'all' || cat === filter;
           item.hidden = !match;
+          if (match) item.classList.add('is-visible');
         });
       });
     });
@@ -37,20 +38,28 @@
     const closeBtn = document.getElementById('lightbox-close');
     if (!modal || !modalImg || !modalCap || !closeBtn) return;
 
-    function openLightbox(src, alt, caption) {
+    let lastTrigger = null;
+
+    function openLightbox(src, alt, caption, triggerEl) {
+      lastTrigger = triggerEl || document.activeElement;
       modalImg.src = src;
       modalImg.alt = alt || caption || '';
       modalCap.textContent = caption || '';
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('drawer-open');
+      closeBtn.focus();
     }
 
     function closeLightbox() {
+      if (!modal.classList.contains('is-open')) return;
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('drawer-open');
-      modalImg.src = '';
+      modalImg.removeAttribute('src');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
     }
 
     document.querySelectorAll('.gallery-item').forEach(function (btn) {
@@ -59,7 +68,8 @@
         openLightbox(
           btn.getAttribute('data-full-src') || (img ? img.src : ''),
           img ? img.alt : '',
-          btn.getAttribute('data-caption') || ''
+          btn.getAttribute('data-caption') || '',
+          btn
         );
       });
     });

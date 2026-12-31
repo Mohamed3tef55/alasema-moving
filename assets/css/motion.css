@@ -53,23 +53,27 @@ html.js-motion .hero__frame .hero__img {
 }
 
 html.js-motion .curtain-media {
-  clip-path: inset(0 0 14% 0);
-  opacity: 0.35;
-  transition: clip-path 680ms var(--ease-out-expo), opacity 580ms var(--ease-out-expo);
-}
-
-html.js-motion .curtain-media.is-visible {
-  clip-path: inset(0 0 0 0);
   opacity: 1;
 }
 
 html.js-motion .curtain-media img {
-  transform: scale(1.05);
-  transition: transform 820ms var(--ease-out-expo);
+  transform: scale(1.03);
+  transition: transform 680ms var(--ease-out-expo);
 }
 
 html.js-motion .curtain-media.is-visible img {
   transform: scale(1);
+}
+
+@media (max-width: 767px) {
+  html.js-motion .hero__frame {
+    clip-path: none;
+    animation: none;
+  }
+  html.js-motion .hero__frame .hero__img {
+    transform: none;
+    animation: none;
+  }
 }
 
 @keyframes curtainAscent {
@@ -394,6 +398,7 @@ html.js-motion .curtain-media.is-visible img {
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 html[data-theme="dark"] .lift-platform {
@@ -451,42 +456,24 @@ html[data-theme="dark"] .lift-platform {
 }
 
 .filmstrip-viewport {
-  overflow: hidden;
-  padding-block: 0.35rem;
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  overflow-x: auto;
+  padding-block: 0.35rem 0.75rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-input) transparent;
 }
 
 .filmstrip-track {
   display: flex;
   gap: 1rem;
   width: max-content;
-  direction: ltr;
-  animation: alasemaFilmScroll 36s linear infinite;
-  will-change: transform;
-}
-
-.filmstrip-viewport:hover .filmstrip-track,
-.filmstrip-viewport:focus-within .filmstrip-track,
-.filmstrip-viewport.is-paused .filmstrip-track,
-.filmstrip-viewport.is-offscreen .filmstrip-track {
-  animation-play-state: paused;
-}
-
-@keyframes alasemaFilmScroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
 .filmstrip-card {
   margin: 0;
   width: 290px;
   flex-shrink: 0;
-  direction: rtl;
+  scroll-snap-align: start;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-ivory);
@@ -551,6 +538,9 @@ html[data-theme="dark"] .lift-platform {
 }
 
 @media (max-width: 767px) {
+  .filmstrip-wrap {
+    display: none;
+  }
   .advisor-tabs {
     grid-template-columns: 1fr 1fr;
     gap: 5px;
@@ -617,18 +607,13 @@ html[data-theme="dark"] .lift-platform {
 .stats-banner {
   position: relative;
   overflow: hidden;
-  background-color: var(--dark-obsidian);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(184, 134, 59, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 82% 85%, rgba(223, 188, 126, 0.10) 0%, transparent 46%),
+    var(--dark-obsidian);
   color: var(--text-on-dark);
-  padding: clamp(2.4rem, 4.5vw, 3.6rem) 0 clamp(3.6rem, 5.5vw, 4.75rem);
+  padding: clamp(2.1rem, 4vw, 3.25rem) 0 clamp(3.1rem, 5vw, 4.4rem);
   margin-top: var(--space-5);
-}
-
-.stats-banner__bg {
-  position: absolute;
-  inset: 0;
-  background: url('../images/optimized/fleet-convoy-winch-truck.webp') center / cover no-repeat;
-  opacity: 0.14;
-  pointer-events: none;
 }
 
 .stats-banner__overlay {
@@ -636,9 +621,8 @@ html[data-theme="dark"] .lift-platform {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(30, 22, 18, 0.78) 0%,
-    rgba(30, 22, 18, 0.94) 52%,
-    rgba(30, 22, 18, 0.98) 100%
+    rgba(30, 22, 18, 0.1) 0%,
+    rgba(30, 22, 18, 0.35) 100%
   );
   pointer-events: none;
 }
@@ -730,27 +714,12 @@ html[data-theme="dark"] .lift-platform {
   z-index: 2;
 }
 
-/* Staggered Entrance & Counter Completion Pop */
+/* Keep proof metrics visible immediately — no opacity: 0 hide gate */
 html.js-motion .stats-banner__pill,
 html.js-motion .stats-banner__item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 560ms var(--ease-out-expo), transform 560ms var(--ease-out-expo);
-}
-
-html.js-motion .stats-banner.is-inview .stats-banner__pill,
-html.js-motion .stats-banner.is-inview .stats-banner__item {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
-
-html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(2) { transition-delay: 50ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(3) { transition-delay: 100ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(4) { transition-delay: 150ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(5) { transition-delay: 200ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(1) { transition-delay: 80ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(2) { transition-delay: 160ms; }
-html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(3) { transition-delay: 240ms; }
 
 .stats-banner__plus {
   display: inline-block;
@@ -768,9 +737,33 @@ html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(3) { transi
 }
 
 @media (max-width: 640px) {
+  .stats-banner {
+    padding: 1.6rem 0 2.6rem;
+    margin-top: var(--space-2);
+  }
+  .stats-banner__pills {
+    gap: 0.4rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .stats-banner__pill {
+    padding: 0.32rem 0.7rem;
+    font-size: 0.75rem;
+  }
   .stats-banner__grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .stats-banner__num {
+    font-size: clamp(1.3rem, 5.4vw, 1.75rem);
+  }
+  .stats-banner__plus {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+  }
+  .stats-banner__label {
+    margin-top: 0.25rem;
+    font-size: 0.74rem;
+    line-height: 1.35;
   }
 }
 

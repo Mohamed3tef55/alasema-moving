@@ -99,20 +99,24 @@
     trigger.setAttribute('aria-haspopup', 'listbox');
     trigger.setAttribute('aria-expanded', 'false');
 
+    const valueEl = document.createElement('span');
+    valueEl.className = 'cselect__value';
+    if (selectEl.id) {
+      valueEl.id = selectEl.id + '-value';
+    }
+
     const labelFor = selectEl.id
       ? document.querySelector('label[for="' + selectEl.id + '"]')
       : null;
     if (labelFor) {
       if (!labelFor.id) labelFor.id = selectEl.id + '-label';
-      trigger.setAttribute('aria-labelledby', labelFor.id);
+      const labelled = valueEl.id ? labelFor.id + ' ' + valueEl.id : labelFor.id;
+      trigger.setAttribute('aria-labelledby', labelled);
       labelFor.addEventListener('click', function (e) {
         e.preventDefault();
         trigger.focus();
       });
     }
-
-    const valueEl = document.createElement('span');
-    valueEl.className = 'cselect__value';
 
     const chevron = document.createElement('span');
     chevron.className = 'cselect__chevron';
@@ -196,7 +200,15 @@
     };
   }
 
+  function shouldUseNativeSelect() {
+    return (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse), (max-width: 767px)').matches
+    );
+  }
+
   function enhanceAll(scope) {
+    if (shouldUseNativeSelect()) return;
     (scope || document).querySelectorAll('select.select').forEach(enhanceSelect);
   }
 
