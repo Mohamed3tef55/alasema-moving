@@ -10,7 +10,7 @@
     brandName: 'شركة العاصمة لنقل الأثاث',
     alternateBrandName: 'العاصمة جروب لنقل الأثاث',
     brandShortName: 'شركة العاصمة',
-    ga4MeasurementId: '',
+    ga4MeasurementId: 'G-0V89464GMH',
     gbpUrl: '',
     gbpReviewUrl: '',
     tagline: 'لنقل الأثاث • منذ 2014',
