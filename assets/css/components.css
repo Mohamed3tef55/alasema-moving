@@ -1237,6 +1237,33 @@
 .mobile-sticky-bar__btn--wa {
   background-color: var(--whatsapp);
   color: #FFFFFF;
+  animation: waStickyPulse 5s ease-in-out infinite;
+}
+
+.mobile-sticky-bar__btn--wa:hover,
+.mobile-sticky-bar__btn--wa:active {
+  animation-play-state: paused;
+}
+
+@keyframes waStickyPulse {
+  0%, 76%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+  82% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52);
+  }
+  92% {
+    transform: scale(1);
+    box-shadow: 0 0 0 11px rgba(37, 211, 102, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sticky-bar__btn--wa {
+    animation: none;
+  }
 }
 
 @media (max-width: 767px) {

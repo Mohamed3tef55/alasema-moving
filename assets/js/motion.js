@@ -47,17 +47,13 @@
     });
   }
 
-  /* 2. Tabular Metric Counters (smooth 0 → target with comma formatting) */
+  /* 2. Tabular Metric Counters (smooth 0 → target on desktop & mobile) */
   function initMetricCounters() {
     const counters = document.querySelectorAll('[data-count-target]');
     const banners = document.querySelectorAll('.stats-banner');
     if (!counters.length) return;
 
-    const isMobileViewport =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(max-width: 767px)').matches;
-
-    if (prefersReduced() || isMobileViewport || !('IntersectionObserver' in window)) {
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
       banners.forEach(function (b) {
         b.classList.add('is-inview');
       });
@@ -78,8 +74,8 @@
       const prefix = el.getAttribute('data-count-prefix') || '';
       const suffix = el.getAttribute('data-count-suffix') || '';
       const useComma = el.getAttribute('data-count-format') === 'comma';
-      const duration = 650;
-      const delay = idx * 60;
+      const duration = 1400;
+      const delay = idx * 80;
       const itemWrap = el.closest('.stats-banner__item');
 
       function formatVal(v) {
@@ -93,7 +89,7 @@
 
         function step(now) {
           const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 4);
+          const eased = 1 - Math.pow(1 - progress, 3);
           const val = progress >= 1 ? target : Math.round(eased * target);
           el.textContent = formatVal(val);
           if (progress < 1) {
@@ -117,27 +113,26 @@
             animateCounter(el, idx);
           });
         },
-        { rootMargin: '100px 0px', threshold: 0.1 }
+        { rootMargin: '0px 0px -30px 0px', threshold: 0.2 }
       );
       observer.observe(container);
     });
   }
 
-  /* 3. Pointer-Tracked Antique Brass Sheen (mouse only) */
-  function initBrassSheen() {
-    if (prefersReduced()) return;
+  /* 3. Interactive Before & After Room Comparison Slider */
+  function initBeforeAfterSlider() {
+    document.querySelectorAll('[data-ba-slider]').forEach(function (slider) {
+      const range = slider.querySelector('.ba-slider__range');
+      if (!range) return;
 
-    document.querySelectorAll('.sheen-card').forEach(function (card) {
-      card.addEventListener(
-        'pointermove',
-        function (e) {
-          if (e.pointerType !== 'mouse') return;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', Math.round(e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', Math.round(e.clientY - rect.top) + 'px');
-        },
-        { passive: true }
-      );
+      const update = function () {
+        const val = Math.max(0, Math.min(100, Number(range.value) || 0));
+        slider.style.setProperty('--ba-pos', val + '%');
+      };
+
+      range.addEventListener('input', update);
+      range.addEventListener('change', update);
+      update();
     });
   }
 
@@ -386,7 +381,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initCurtainReveals();
     initMetricCounters();
-    initBrassSheen();
+    initBeforeAfterSlider();
     initFloorAdvisor();
     initHydraulicLift();
     initFilmstrip();

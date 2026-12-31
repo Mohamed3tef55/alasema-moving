@@ -47,11 +47,11 @@
   <!-- Modular RTL Design System CSS (Royal Walnut & Warm Travertine) -->
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261231d" />
   <link rel="stylesheet" href="assets/css/base.css?v=20261231d" />
-  <link rel="stylesheet" href="assets/css/components.css?v=20261231d" />
+  <link rel="stylesheet" href="assets/css/components.css?v=20261231f" />
   <link rel="stylesheet" href="assets/css/utilities.css?v=20261231d" />
   <link rel="stylesheet" href="assets/css/hero.css?v=20261231e" />
   <link rel="stylesheet" href="assets/css/sections.css?v=20261231d" />
-  <link rel="stylesheet" href="assets/css/motion.css?v=20261231e" />
+  <link rel="stylesheet" href="assets/css/motion.css?v=20261231f" />
 
   <!-- Schema.org Structured Data (SEO & GEO) -->
   <script type="application/ld+json">
@@ -1127,6 +1127,59 @@
           </div>
         </div>
 
+        <!-- Interactive Before & After Room Comparison Slider -->
+        <div class="ba-showcase" aria-label="مقارنة نفس الغرفة قبل وبعد نقل الأثاث">
+          <div class="ba-showcase__head">
+            <div>
+              <span class="eyebrow mb-2">✦ قبل وبعد لنفس الغرفة</span>
+              <h3 class="ba-showcase__title">اسحب السهم وشوف النتيجة بنفسك</h3>
+              <p class="ba-showcase__sub">نقل وترتيب الأثاث داخل شقتك الجديدة بدون خدش واحد في الأرضيات أو الحوائط.</p>
+            </div>
+            <span class="ba-showcase__hint" aria-hidden="true">⇄ اسحب للمقارنة</span>
+          </div>
+
+          <div class="ba-slider" data-ba-slider style="--ba-pos: 50%;" dir="ltr">
+            <img
+              src="assets/images/editorial/room-after.webp"
+              alt="نفس الغرفة بعد نقل وترتيب الأثاث بدون أي خدش في الأرضيات أو الحوائط"
+              class="ba-slider__img"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="ba-slider__before">
+              <img
+                src="assets/images/editorial/room-before.webp"
+                alt="الغرفة فارغة قبل نقل الأثاث مباشرة"
+                class="ba-slider__img"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="ba-slider__divider" aria-hidden="true">
+              <div class="ba-slider__handle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 3 12 9 6"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-slider__badge ba-slider__badge--before" dir="rtl">قبل النقل</span>
+            <span class="ba-slider__badge ba-slider__badge--after" dir="rtl">بعد النقل</span>
+            <input
+              type="range"
+              class="ba-slider__range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="سلايدر مقارنة الغرفة قبل وبعد نقل الأثاث"
+            />
+          </div>
+        </div>
+
         <div class="gallery-grid">
           <button
             type="button"
@@ -1479,6 +1532,6 @@
   <script src="assets/js/hero-quote.js?v=20261231b"></script>
   <script src="assets/js/custom-select.js?v=20261231b"></script>
   <script src="assets/js/gallery.js?v=20261231b"></script>
-  <script src="assets/js/motion.js?v=20261231e"></script>
+  <script src="assets/js/motion.js?v=20261231f"></script>
 </body>
 </html>
