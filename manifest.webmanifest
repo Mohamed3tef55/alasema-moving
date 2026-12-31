@@ -1,6 +1,6 @@
 {
   "name": "شركة العاصمة لنقل الأثاث",
-  "short_name": "العاصمة",
+  "short_name": "العاصمة جروب",
   "description": "نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي بالقاهرة الكبرى والمحافظات — خبرة أكثر من 12 سنة.",
   "lang": "ar",
   "dir": "rtl",
@@ -9,6 +9,12 @@
   "theme_color": "#1E1612",
   "background_color": "#F5EFE6",
   "icons": [
+    {
+      "src": "assets/brand/logo-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "assets/brand/favicon.svg",
       "sizes": "any",

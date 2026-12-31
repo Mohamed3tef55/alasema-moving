@@ -30,6 +30,41 @@
   window.alasemaTrack = trackEvent;
 
   /**
+   * Lazy-loads GA4 (gtag.js) only when a real Measurement ID is configured,
+   * deferred to idle time so LCP/INP stay completely unaffected.
+   */
+  function initAnalytics() {
+    const cfg = window.ALASEMA_CONFIG;
+    if (!cfg || !cfg.ga4MeasurementId || !/^G-[A-Z0-9]+$/i.test(cfg.ga4MeasurementId)) {
+      return;
+    }
+    if (typeof window.gtag === 'function') {
+      return;
+    }
+
+    const measurementId = cfg.ga4MeasurementId;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    const loadScript = function () {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(s);
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(loadScript, { timeout: 2500 });
+    } else {
+      window.setTimeout(loadScript, 1500);
+    }
+  }
+
+  /**
    * Hydrates [data-wa-message] and [data-call-link] elements from config.
    */
   function hydrateContactLinks() {
@@ -290,6 +325,38 @@
     applyTheme(initialTheme, toggleBtn, drawerToggleBtn);
   }
 
+  /**
+   * Scroll-gated mobile sticky conversion bar on homepage (hidden while hero is visible).
+   */
+  function initScrollGatedMobileBar() {
+    if (!document.body.classList.contains('home-page')) return;
+    const bar = document.querySelector('.mobile-sticky-bar');
+    const hero = document.querySelector('.hero');
+    if (!bar || !hero) return;
+
+    const setVisible = function (show) {
+      bar.classList.toggle('is-visible', show);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          setVisible(!entries[0].isIntersecting);
+        },
+        { threshold: 0.08 }
+      );
+      observer.observe(hero);
+      return;
+    }
+
+    const onScroll = function () {
+      const threshold = Math.max(120, hero.offsetHeight - 80);
+      setVisible(window.scrollY > threshold);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     hydrateContactLinks();
@@ -297,5 +364,7 @@
     initMobileDrawer();
     initAccordions();
     initSegmentGroups();
+    initScrollGatedMobileBar();
+    initAnalytics();
   });
 })();

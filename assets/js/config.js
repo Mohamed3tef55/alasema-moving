@@ -8,7 +8,11 @@
 
   const ALASEMA_CONFIG = {
     brandName: 'شركة العاصمة لنقل الأثاث',
+    alternateBrandName: 'العاصمة جروب لنقل الأثاث',
     brandShortName: 'شركة العاصمة',
+    ga4MeasurementId: '',
+    gbpUrl: '',
+    gbpReviewUrl: '',
     tagline: 'لنقل الأثاث • منذ 2014',
     foundingYear: 2014,
     yearsExperience: 12,

@@ -17,15 +17,20 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:url" content="https://www.alasemagroup.com/areas/sheikh-zayed.html" />
-  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/editorial/hero-compound-lift.webp" />
+  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="شركة نقل أثاث بالشيخ زايد | فيلات وكمبوندات وونش رفع | شركة العاصمة" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="شركة نقل أثاث بالشيخ زايد | فيلات وكمبوندات وونش رفع | شركة العاصمة" />
   <meta name="twitter:description" content="شركة نقل أثاث بالشيخ زايد (الأحياء، بيفرلي هيلز، كمبوندات زايد، زايد الجديدة). سيارات صندوق مغلقة وونش هيدروليك. اتصل: 01030058104." />
-  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/editorial/hero-compound-lift.webp" />
+  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/brand/logo-mark-512.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,46 +40,55 @@
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
-  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231" />
-  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231" />
+  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231d" />
+  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231d" />
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MovingCompany",
-  "@id": "https://www.alasemagroup.com/#organization",
-  "name": "شركة العاصمة لنقل الأثاث",
+  "@type": "Service",
+  "serviceType": "نقل أثاث",
+  "name": "شركة نقل أثاث في الشيخ زايد",
+  "description": "شركة نقل أثاث بالشيخ زايد (الأحياء، بيفرلي هيلز، كمبوندات زايد، زايد الجديدة). سيارات صندوق مغلقة وونش هيدروليك. اتصل: 01030058104.",
   "url": "https://www.alasemagroup.com/areas/sheikh-zayed.html",
-  "telephone": "+201030058104",
-  "foundingDate": "2014",
-  "priceRange": "$$",
-  "image": "https://www.alasemagroup.com/assets/images/editorial/hero-compound-lift.webp",
-  "logo": "https://www.alasemagroup.com/assets/brand/logo-mark-dark.svg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "المقطم",
-    "addressRegion": "القاهرة",
-    "addressCountry": "EG"
+  "image": [
+    "https://www.alasemagroup.com/assets/images/editorial/hero-compound-lift.webp",
+    "https://www.alasemagroup.com/assets/images/og-cover.jpg"
+  ],
+  "provider": {
+    "@type": "MovingCompany",
+    "@id": "https://www.alasemagroup.com/#organization",
+    "name": "شركة العاصمة لنقل الأثاث",
+    "alternateName": "العاصمة جروب لنقل الأثاث",
+    "url": "https://www.alasemagroup.com/",
+    "telephone": "+201030058104"
   },
-  "openingHours": "Mo-Su 00:00-23:59",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "الشيخ زايد"
-  }
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "الشيخ زايد"
+    },
+    {
+      "@type": "Place",
+      "name": "الأحياء 1 إلى 16"
+    },
+    {
+      "@type": "Place",
+      "name": "كمبوندات الشيخ زايد"
+    },
+    {
+      "@type": "Place",
+      "name": "بيفرلي هيلز ومحيطها"
+    },
+    {
+      "@type": "Place",
+      "name": "زايد الجديدة"
+    },
+    {
+      "@type": "Place",
+      "name": "وصلة دهشور"
+    }
+  ]
 }
   </script>
   <script type="application/ld+json">
@@ -110,26 +124,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "إزاي أعرف سعر نقل الأثاث في الشيخ زايد؟",
+      "name": "هل تخدمون بيفرلي هيلز وكمبوندات الشيخ زايد وزايد الجديدة؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت."
+        "text": "أيوه، بنغطي الأحياء من 1 إلى 16 وكل كمبوندات الشيخ زايد وبيفرلي هيلز وزايد الجديدة ومحيط وصلة دهشور."
       }
     },
     {
       "@type": "Question",
-      "name": "هل بتوفروا سيارات مغلقة وونش رفع أثاث في الشيخ زايد؟",
+      "name": "إزاي بنخلص تصريح دخول الكمبوند في الشيخ زايد؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في الشيخ زايد."
+        "text": "فور تأكيد الموعد بنبعتلك أرقام لوحات السيارة المغلقة والونش وأسماء الفريق على واتساب 01030058104 عشان تستخرج تصريح البوابة بسهولة."
       }
     },
     {
       "@type": "Question",
-      "name": "هل شركة العاصمة شغالة الجمعة والإجازات في الشيخ زايد؟",
+      "name": "هل بتنقلوا أثاث من الشيخ زايد للساحل الشمالي أو الإسكندرية؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا."
+        "text": "أيوه، بننطلق الساعة 8 صباحًا عبر الطريق الصحراوي بسيارات صندوق مغلقة ومبطنة لحماية الأثاث والتسليم في نفس اليوم."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "إمتى الفيلات في الشيخ زايد بتحتاج معاينة قبل التسعير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الشقق العادية بتتسعر فورًا بفيديو قصير على واتساب، والمعاينة بنوفرها فقط في حالات الفيلات الكبيرة أو مقرات الشركات لتحديد عدد السيارات والفريق بدقة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل شغالين يوم الجمعة والإجازات الرسمية في الشيخ زايد؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، فريقنا متاح طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك، مع مراعاة قواعد كل كمبوند."
       }
     }
   ]
@@ -140,7 +170,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+      <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
         <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
@@ -149,16 +179,16 @@
       </a>
 
       <nav class="nav-links" aria-label="القائمة الرئيسية">
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas" class="is-active">المناطق</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas" class="is-active">المناطق</a>
         <a href="../gallery.html">أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
         <a href="tel:+201030058104" class="header-phone" data-call-link><span class="phone-ltr">01030058104</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
+        <a href="../#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -181,12 +211,12 @@
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
-        <a href="../index.html">الرئيسية</a>
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas">المناطق والمحافظات</a>
+        <a href="../">الرئيسية</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas">المناطق والمحافظات</a>
         <a href="../gallery.html">معرض أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل والمقالات</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل والمقالات</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
         <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link>اتصال: <span class="phone-ltr">01030058104</span></a>
@@ -198,9 +228,9 @@
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="../index.html#areas">المناطق</a>
+          <a href="../#areas">المناطق</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">الشيخ زايد</span>
         </nav>
@@ -225,6 +255,23 @@
       <div class="container">
         <div class="content-grid">
           <div class="content-main">
+            
+            <article class="checklist-card article-prose">
+              <div class="takeaways-box">
+                <h2 class="takeaways-box__title">✦ إجابة سريعة عن نقل الأثاث في الشيخ زايد</h2>
+                <ul>
+                  <li>شركة العاصمة لنقل الأثاث (العاصمة جروب) تقدم خدمة نقل أثاث الشقق والفيلات والمكاتب في جميع أحياء وكمبوندات الشيخ زايد وزايد الجديدة.</li>
+<li>ننسق بيانات السيارات الصندوق المغلقة والونش وأسماء الفريق مسبقًا لدخول بوابات كمبوندات زايد وبيفرلي هيلز بدون تعطيل.</li>
+<li>سيارات مجهزة للمحور ووصلة دهشور والطريق الصحراوي، ومتاحون 24/7 بدون إجازات بسعر نهائي واضح على واتساب 01030058104.</li>
+                </ul>
+              </div>
+              <h2 id="zayed-compounds">نقل أثاث الفيلات والكمبوندات في الشيخ زايد وزايد الجديدة</h2>
+<p>الشيخ زايد من أكثر مناطق غرب القاهرة تنظيمًا في قواعد دخول البوابات والحفاظ على المداخل والتشطيبات، سواء داخل الأحياء من الأول حتى السادس عشر أو في كمبوندات زايد وبيفرلي هيلز وزايد الجديدة ومحيط وصلة دهشور. فريقنا يلتزم بالهدوء والنظام الكامل أثناء التحميل والتنزيل.</p><p>لضمان دخول سلس بدون تأخير نرسل لك بيانات السيارة الصندوق المغلقة والفريق مسبقًا لتسليمها لأمن الكمبوند. وللإجراءات العملية الكاملة راجع <a href="../blog/compound-moving-permits.html">دليل استخراج تصاريح نقل الأثاث في الكمبوندات</a>.</p>
+<h2 id="zayed-villas-winch">تجهيز الفيلات الكبيرة والقطع الضخمة بالونش الهيدروليكي</h2>
+<p>في نقلات الفيلات والدوبلكس بالشيخ زايد نوفر عدد سيارات صندوق مغلقة ومبطنة مناسب لحجم الأثاث مع فريق مدرب لإنهاء النقل في يوم واحد. في الحالات الكبيرة (مثل الفيلات متعددة الأدوار أو مقرات الشركات) نرتب معاينة مسبقة لتحديد الاحتياجات بدقة، وتفاصيل ذلك تجدها في <a href="../blog/new-cairo-villa-moving-guide.html">دليل نقل أثاث الفيلات والدوبلكس</a>.</p><p>أما للقطع الضخمة أو الأدوار المرتفعة في عمارات الشيخ زايد فنوفر <a href="../services/furniture-winch.html">ونش رفع أثاث هيدروليكي</a> بعد مراجعة صورة سريعة للمبنى والشارع عبر واتساب 01030058104.</p>
+<h2 id="zayed-routes">ربط مباشر بين الشيخ زايد والإسكندرية والساحل الشمالي والقاهرة الجديدة</h2>
+<p>موقع الشيخ زايد على الطريق الصحراوي والمحور ووصلة دهشور يجعله نقطة انطلاق مثالية لعدة خطوط سفر يومية لدينا، ومنها:</p><ul><li><strong>غرب القاهرة:</strong> <a href="../areas/october.html">6 أكتوبر</a> وحدائق أكتوبر ووصلة دهشور.</li><li><strong>طرق السفر والسواحل:</strong> <a href="../areas/alexandria.html">الإسكندرية</a> و<a href="../areas/coasts.html">الساحل الشمالي والعلمين الجديدة</a> بسيارات صندوق مغلقة تحمي الأثاث من الرطوبة والأتربة.</li><li><strong>شرق ووسط القاهرة:</strong> <a href="../areas/tagamoa-5.html">التجمع الخامس</a>، <a href="../areas/madinaty.html">مدينتي</a>، <a href="../areas/mokattam.html">المقطم</a>، <a href="../areas/maadi.html">المعادي</a>، و<a href="../areas/new-capital.html">العاصمة الإدارية</a>.</li></ul>
+            </article>
             <div class="checklist-card">
               <h2 class="checklist-card__title">مميزات شركة العاصمة في الشيخ زايد</h2>
               <ul class="check-list">
@@ -255,28 +302,50 @@
               <div class="accordion" data-single="true">
                           <div class="accordion-item is-open">
             <button type="button" class="accordion-trigger" aria-expanded="true">
-              <span>إزاي أعرف سعر نقل الأثاث في الشيخ زايد؟</span>
+              <span>هل تخدمون بيفرلي هيلز وكمبوندات الشيخ زايد وزايد الجديدة؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت.</div>
+            <div class="accordion-panel">أيوه، بنغطي الأحياء من 1 إلى 16 وكل كمبوندات الشيخ زايد وبيفرلي هيلز وزايد الجديدة ومحيط وصلة دهشور.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل بتوفروا سيارات مغلقة وونش رفع أثاث في الشيخ زايد؟</span>
+              <span>إزاي بنخلص تصريح دخول الكمبوند في الشيخ زايد؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في الشيخ زايد.</div>
+            <div class="accordion-panel">فور تأكيد الموعد بنبعتلك أرقام لوحات السيارة المغلقة والونش وأسماء الفريق على واتساب 01030058104 عشان تستخرج تصريح البوابة بسهولة.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل شركة العاصمة شغالة الجمعة والإجازات في الشيخ زايد؟</span>
+              <span>هل بتنقلوا أثاث من الشيخ زايد للساحل الشمالي أو الإسكندرية؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا.</div>
+            <div class="accordion-panel">أيوه، بننطلق الساعة 8 صباحًا عبر الطريق الصحراوي بسيارات صندوق مغلقة ومبطنة لحماية الأثاث والتسليم في نفس اليوم.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>إمتى الفيلات في الشيخ زايد بتحتاج معاينة قبل التسعير؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">الشقق العادية بتتسعر فورًا بفيديو قصير على واتساب، والمعاينة بنوفرها فقط في حالات الفيلات الكبيرة أو مقرات الشركات لتحديد عدد السيارات والفريق بدقة.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>هل شغالين يوم الجمعة والإجازات الرسمية في الشيخ زايد؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">أيوه، فريقنا متاح طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك، مع مراعاة قواعد كل كمبوند.</div>
           </div>
               </div>
             </div>
-
+            
+            <div class="checklist-card">
+              <h3 class="checklist-card__title">أدلة عملية مرتبطة بـ الشيخ زايد</h3>
+              <div class="related-links-grid">
+                <a href="../blog/compound-moving-permits.html" class="related-link-card"><span>دليل استخراج تصاريح نقل الأثاث في التجمع الخامس ومدينتي والرحاب والشيخ زايد</span><span aria-hidden="true">←</span></a>
+<a href="../blog/new-cairo-villa-moving-guide.html" class="related-link-card"><span>دليل نقل أثاث الفيلات والدوبلكس في التجمع الخامس ومدينتي والشيخ زايد</span><span aria-hidden="true">←</span></a>
+<a href="../blog/cairo-alexandria-north-coast-moving.html" class="related-link-card"><span>دليل نقل الأثاث من القاهرة إلى الإسكندرية والساحل الشمالي والعكس</span><span aria-hidden="true">←</span></a>
+              </div>
+            </div>
             <div class="checklist-card">
               <h3 class="checklist-card__title">مناطق وخطوط قريبة نخدمها أيضًا</h3>
               <div class="related-links-grid">
@@ -338,14 +407,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+          <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
             <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="46" height="46" />
             <span class="brand-lockup__text">
               <span class="brand-lockup__name" style="font-size: 1.2rem;">شركة العاصمة</span>
               <span class="brand-lockup__tagline">لنقل الأثاث • منذ 2014</span>
             </span>
           </a>
-          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات.</p>
+          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات — العاصمة جروب لنقل الأثاث.</p>
         </div>
         <div>
           <h3 class="footer-title">الخدمات</h3>
@@ -363,7 +432,7 @@
             <li><a href="../areas/madinaty.html">مدينتي</a></li>
             <li><a href="../areas/rehab.html">الرحاب</a></li>
             <li><a href="../areas/sheikh-zayed.html">الشيخ زايد</a></li>
-            <li><a href="../blog/index.html">دليل النقل والمقالات</a></li>
+            <li><a href="../blog/">دليل النقل والمقالات</a></li>
           </ul>
         </div>
         <div>
@@ -378,7 +447,7 @@
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 شركة العاصمة لنقل الأثاث — جميع الحقوق محفوظة</span>
-        <a href="../index.html">العودة للصفحة الرئيسية</a>
+        <a href="../">العودة للصفحة الرئيسية</a>
       </div>
     </div>
   </footer>
@@ -389,6 +458,6 @@
   </div>
 
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261231e"></script>
 </body>
 </html>

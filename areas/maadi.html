@@ -17,15 +17,20 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:url" content="https://www.alasemagroup.com/areas/maadi.html" />
-  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/optimized/winch-tall-tower-lift.webp" />
+  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="شركة نقل أثاث بالمعادي | سيارات مغلقة وونش رفع | شركة العاصمة" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="شركة نقل أثاث بالمعادي | سيارات مغلقة وونش رفع | شركة العاصمة" />
   <meta name="twitter:description" content="شركة نقل أثاث بالمعادي (دجلة، ثكنات المعادي، المعادي الجديدة، الكورنيش). سيارات صندوق مغلقة وأوناش للأبراج المرتفعة. متاح يوميًا بدون إجازات: 01030058104." />
-  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/optimized/winch-tall-tower-lift.webp" />
+  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/brand/logo-mark-512.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,46 +40,59 @@
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
-  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231" />
-  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231" />
+  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231d" />
+  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231d" />
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MovingCompany",
-  "@id": "https://www.alasemagroup.com/#organization",
-  "name": "شركة العاصمة لنقل الأثاث",
+  "@type": "Service",
+  "serviceType": "نقل أثاث",
+  "name": "شركة نقل أثاث في المعادي",
+  "description": "شركة نقل أثاث بالمعادي (دجلة، ثكنات المعادي، المعادي الجديدة، الكورنيش). سيارات صندوق مغلقة وأوناش للأبراج المرتفعة. متاح يوميًا بدون إجازات: 01030058104.",
   "url": "https://www.alasemagroup.com/areas/maadi.html",
-  "telephone": "+201030058104",
-  "foundingDate": "2014",
-  "priceRange": "$$",
-  "image": "https://www.alasemagroup.com/assets/images/optimized/winch-tall-tower-lift.webp",
-  "logo": "https://www.alasemagroup.com/assets/brand/logo-mark-dark.svg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "المقطم",
-    "addressRegion": "القاهرة",
-    "addressCountry": "EG"
+  "image": [
+    "https://www.alasemagroup.com/assets/images/optimized/winch-tall-tower-lift.webp",
+    "https://www.alasemagroup.com/assets/images/og-cover.jpg"
+  ],
+  "provider": {
+    "@type": "MovingCompany",
+    "@id": "https://www.alasemagroup.com/#organization",
+    "name": "شركة العاصمة لنقل الأثاث",
+    "alternateName": "العاصمة جروب لنقل الأثاث",
+    "url": "https://www.alasemagroup.com/",
+    "telephone": "+201030058104"
   },
-  "openingHours": "Mo-Su 00:00-23:59",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "المعادي"
-  }
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "المعادي"
+    },
+    {
+      "@type": "Place",
+      "name": "دجلة المعادي"
+    },
+    {
+      "@type": "Place",
+      "name": "ثكنات المعادي"
+    },
+    {
+      "@type": "Place",
+      "name": "المعادي الجديدة"
+    },
+    {
+      "@type": "Place",
+      "name": "كورنيش المعادي"
+    },
+    {
+      "@type": "Place",
+      "name": "حدائق المعادي"
+    },
+    {
+      "@type": "Place",
+      "name": "المعادي القديمة"
+    }
+  ]
 }
   </script>
   <script type="application/ld+json">
@@ -110,26 +128,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "إزاي أعرف سعر نقل الأثاث في المعادي؟",
+      "name": "هل تخدمون دجلة وثكنات المعادي وكورنيش المعادي وحدائق المعادي؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت."
+        "text": "أيوه، بنغطي جميع أحياء المعادي بالإضافة إلى زهراء المعادي، وبننطلق بسرعة من مقرنا الرئيسي القريب في المقطم."
       }
     },
     {
       "@type": "Question",
-      "name": "هل بتوفروا سيارات مغلقة وونش رفع أثاث في المعادي؟",
+      "name": "إزاي بتتعاملوا مع الأشجار والشوارع الضيقة في المعادي عند استخدام الونش؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في المعادي."
+        "text": "قبل يوم النقلة بنطلب صورة للشارع والبلكونة على واتساب 01030058104 عشان نحدد أفضل زاوية وقوف للونش الهيدروليكي بعيدًا عن الأشجار والأسلاك."
       }
     },
     {
       "@type": "Question",
-      "name": "هل شركة العاصمة شغالة الجمعة والإجازات في المعادي؟",
+      "name": "إيه أفضل موعد لبداية نقل أثاث في المعادي؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا."
+        "text": "الساعة 8 صباحًا هي الأنسب لتأمين مكان وقوف العربية والونش وتفادي زحام الكورنيش والاتوستراد والدائري."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل متاح نقل أثاث مكاتب وشركات في دجلة المعادي والمعادي الجديدة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، بننقل أثاث المكاتب والشركات داخل المعادي أو إلى التجمع الخامس والعاصمة الإدارية يوم الجمعة أو بعد ساعات العمل الرسمية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل السعر النهائي بيتحدد قبل ما تبدأوا الشغل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، بنبعتلك السعر النهائي واضح على واتساب بناءً على تفاصيل شقتك الفعلية بدون أي مصاريف مخفية يوم النقلة."
       }
     }
   ]
@@ -140,7 +174,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+      <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
         <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
@@ -149,16 +183,16 @@
       </a>
 
       <nav class="nav-links" aria-label="القائمة الرئيسية">
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas" class="is-active">المناطق</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas" class="is-active">المناطق</a>
         <a href="../gallery.html">أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
         <a href="tel:+201030058104" class="header-phone" data-call-link><span class="phone-ltr">01030058104</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
+        <a href="../#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -181,12 +215,12 @@
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
-        <a href="../index.html">الرئيسية</a>
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas">المناطق والمحافظات</a>
+        <a href="../">الرئيسية</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas">المناطق والمحافظات</a>
         <a href="../gallery.html">معرض أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل والمقالات</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل والمقالات</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
         <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link>اتصال: <span class="phone-ltr">01030058104</span></a>
@@ -198,9 +232,9 @@
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="../index.html#areas">المناطق</a>
+          <a href="../#areas">المناطق</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">المعادي</span>
         </nav>
@@ -225,6 +259,23 @@
       <div class="container">
         <div class="content-grid">
           <div class="content-main">
+            
+            <article class="checklist-card article-prose">
+              <div class="takeaways-box">
+                <h2 class="takeaways-box__title">✦ إجابة سريعة عن نقل الأثاث في المعادي</h2>
+                <ul>
+                  <li>شركة العاصمة لنقل الأثاث (العاصمة جروب) تبعد دقائق معدودة عن المعادي انطلاقًا من مقرنا الرئيسي في المقطم منذ عام 2014.</li>
+<li>خبرة يومية في التعامل مع أبراج كورنيش المعادي، دجلة المعادي، ثكنات المعادي، والمعادي الجديدة بسيارات صندوق مغلقة وأوناش رفع هيدروليكية.</li>
+<li>ننطلق الساعة 8 صباحًا لتفادي زحام الشوارع وتأمين وقوف الونش، ومتاحون 24/7 بدون إجازات على 01030058104.</li>
+                </ul>
+              </div>
+              <h2 id="maadi-districts">تفاصيل النقل داخل أحياء المعادي المختلفة</h2>
+<p>تتنوع المعادي بشكل واضح بين فيلات هادئة وشوارع مشجّرة في ثكنات المعادي والمعادي القديمة، وعمارات سكنية وأبراج مرتفعة في دجلة المعادي والمعادي الجديدة وكورنيش المعادي. كل منطقة تحتاج تخطيطًا مختلفًا لموقف سيارة النقل ومسار تنزيل ورفع الأثاث.</p><p>انطلاقنا القريب من <a href="../areas/mokattam.html">مقرنا الرئيسي في المقطم</a> يمنحنا سرعة وصول فائقة إلى جميع أحياء المعادي و<a href="../areas/zahraa-maadi.html">زهراء المعادي</a>، ويمكنك قراءة نصائح إضافية في <a href="../blog/mokattam-maadi-moving-tips.html">دليل النقل في المقطم والمعادي ومدينة نصر</a>.</p>
+<h2 id="maadi-winch">أبراج المعادي والسلالم الضيقة: دور الونش الهيدروليكي</h2>
+<p>في الأبراج المرتفعة على الكورنيش أو الشوارع الجانبية في دجلة وحدائق المعادي، قد لا يكفي الأسانسير لحمل الأنتريهات والدواليب والطاولات الكبيرة. هنا يوفر <a href="../services/furniture-winch.html">ونش رفع الأثاث الهيدروليكي</a> حماية كاملة لمدخل البرج والأثاث ويختصر وقت النقلة بشكل كبير.</p><p>نراجع معك صور الشارع والبلكونة مسبقًا على واتساب 01030058104 للتأكد من عدم وجود أغصان أشجار كثيفة أو أسلاك تعيق مسار الرفع — وهي نقطة مهمة جدًا في شوارع المعادي المشجّرة. كما نوضح لك الفروق العملية في <a href="../blog/winch-vs-stairs-comparison.html">مقارنة ونش الرفع أم السلم</a>.</p>
+<h2 id="maadi-routes">أكثر الخطوط طلبًا من المعادي إلى القاهرة الكبرى والمحافظات</h2>
+<p>ننفذ يوميًا نقل أثاث الشقق والفيلات والمكاتب من المعادي إلى <a href="../areas/zahraa-maadi.html">زهراء المعادي</a>، <a href="../areas/mokattam.html">المقطم</a>، <a href="../areas/helwan.html">حلوان</a>، <a href="../areas/nasr-city.html">مدينة نصر</a>، <a href="../areas/tagamoa-5.html">التجمع الخامس</a>، <a href="../areas/madinaty.html">مدينتي</a>، و<a href="../areas/new-capital.html">العاصمة الإدارية</a>، بالإضافة إلى <a href="../areas/october.html">6 أكتوبر</a> و<a href="../areas/sheikh-zayed.html">الشيخ زايد</a> وخطوط السفر إلى <a href="../areas/alexandria.html">الإسكندرية</a> و<a href="../areas/coasts.html">السواحل</a> بسيارات صندوق مغلقة ومبطنة.</p>
+            </article>
             <div class="checklist-card">
               <h2 class="checklist-card__title">مميزات شركة العاصمة في المعادي</h2>
               <ul class="check-list">
@@ -256,28 +307,50 @@
               <div class="accordion" data-single="true">
                           <div class="accordion-item is-open">
             <button type="button" class="accordion-trigger" aria-expanded="true">
-              <span>إزاي أعرف سعر نقل الأثاث في المعادي؟</span>
+              <span>هل تخدمون دجلة وثكنات المعادي وكورنيش المعادي وحدائق المعادي؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت.</div>
+            <div class="accordion-panel">أيوه، بنغطي جميع أحياء المعادي بالإضافة إلى زهراء المعادي، وبننطلق بسرعة من مقرنا الرئيسي القريب في المقطم.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل بتوفروا سيارات مغلقة وونش رفع أثاث في المعادي؟</span>
+              <span>إزاي بتتعاملوا مع الأشجار والشوارع الضيقة في المعادي عند استخدام الونش؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في المعادي.</div>
+            <div class="accordion-panel">قبل يوم النقلة بنطلب صورة للشارع والبلكونة على واتساب 01030058104 عشان نحدد أفضل زاوية وقوف للونش الهيدروليكي بعيدًا عن الأشجار والأسلاك.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل شركة العاصمة شغالة الجمعة والإجازات في المعادي؟</span>
+              <span>إيه أفضل موعد لبداية نقل أثاث في المعادي؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا.</div>
+            <div class="accordion-panel">الساعة 8 صباحًا هي الأنسب لتأمين مكان وقوف العربية والونش وتفادي زحام الكورنيش والاتوستراد والدائري.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>هل متاح نقل أثاث مكاتب وشركات في دجلة المعادي والمعادي الجديدة؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">أيوه، بننقل أثاث المكاتب والشركات داخل المعادي أو إلى التجمع الخامس والعاصمة الإدارية يوم الجمعة أو بعد ساعات العمل الرسمية.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>هل السعر النهائي بيتحدد قبل ما تبدأوا الشغل؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">أيوه، بنبعتلك السعر النهائي واضح على واتساب بناءً على تفاصيل شقتك الفعلية بدون أي مصاريف مخفية يوم النقلة.</div>
           </div>
               </div>
             </div>
-
+            
+            <div class="checklist-card">
+              <h3 class="checklist-card__title">أدلة عملية مرتبطة بـ المعادي</h3>
+              <div class="related-links-grid">
+                <a href="../blog/mokattam-maadi-moving-tips.html" class="related-link-card"><span>نصائح نقل الأثاث في المقطم والمعادي ومدينة نصر: التعامل مع الشوارع والأبراج</span><span aria-hidden="true">←</span></a>
+<a href="../blog/winch-vs-stairs-comparison.html" class="related-link-card"><span>ونش رفع الأثاث أم السلم؟ مقارنة شاملة للأمان والوقت وحماية العفش</span><span aria-hidden="true">←</span></a>
+<a href="../blog/high-floor-towers-moving.html" class="related-link-card"><span>نقل أثاث الأبراج والأدوار المرتفعة في مصر: كيف تحمي مداخل العمارة والأسانسير؟</span><span aria-hidden="true">←</span></a>
+              </div>
+            </div>
             <div class="checklist-card">
               <h3 class="checklist-card__title">مناطق وخطوط قريبة نخدمها أيضًا</h3>
               <div class="related-links-grid">
@@ -339,14 +412,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+          <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
             <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="46" height="46" />
             <span class="brand-lockup__text">
               <span class="brand-lockup__name" style="font-size: 1.2rem;">شركة العاصمة</span>
               <span class="brand-lockup__tagline">لنقل الأثاث • منذ 2014</span>
             </span>
           </a>
-          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات.</p>
+          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات — العاصمة جروب لنقل الأثاث.</p>
         </div>
         <div>
           <h3 class="footer-title">الخدمات</h3>
@@ -364,7 +437,7 @@
             <li><a href="../areas/madinaty.html">مدينتي</a></li>
             <li><a href="../areas/rehab.html">الرحاب</a></li>
             <li><a href="../areas/sheikh-zayed.html">الشيخ زايد</a></li>
-            <li><a href="../blog/index.html">دليل النقل والمقالات</a></li>
+            <li><a href="../blog/">دليل النقل والمقالات</a></li>
           </ul>
         </div>
         <div>
@@ -379,7 +452,7 @@
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 شركة العاصمة لنقل الأثاث — جميع الحقوق محفوظة</span>
-        <a href="../index.html">العودة للصفحة الرئيسية</a>
+        <a href="../">العودة للصفحة الرئيسية</a>
       </div>
     </div>
   </footer>
@@ -390,6 +463,6 @@
   </div>
 
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261231e"></script>
 </body>
 </html>

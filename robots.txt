@@ -1,6 +1,39 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /scripts/
 Disallow: /content/
+Disallow: /.scratch/
 
 Sitemap: https://www.alasemagroup.com/sitemap.xml
+# AI & LLM Knowledge Index: https://www.alasemagroup.com/llms.txt
+# Full Knowledge Base: https://www.alasemagroup.com/llms-full.txt

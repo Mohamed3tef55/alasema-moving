@@ -159,7 +159,7 @@
       low: {
         title: 'سيارة صندوق مغلقة + فريق نقل منظم',
         desc: 'في الأدوار المنخفضة غالبًا مش هتحتاج ونش إلا لو السلم أو المدخل ضيق أو في قطع أثاث كبيرة. ابعتلنا فيديو قصير على واتساب لتأكيد السعر النهائي فورًا.',
-        facts: ['بدون معاينة في الأغلب', 'سيارة صندوق مغلقة', 'بداية مفضلة 8 صباحًا'],
+        facts: ['بدون معاينة في الأغلب', 'سيارة صندوق مغلقة', 'تسليم في نفس اليوم'],
         img: 'assets/images/optimized/fleet-convoy-winch-truck.webp',
         alt: 'سيارة نقل أثاث مغلقة وونش هيدروليكي جاهزان للنقل',
         msg: 'السلام عليكم شركة العاصمة، نقلي في دور أرضي إلى ثالث ومحتاج تسعير لنقل أثاث.'
@@ -334,6 +334,55 @@
     });
   }
 
+  /* 7. Seamless Infinite Customer Reviews Marquee */
+  function initReviewsMarquee() {
+    const marquee = document.getElementById('reviews-marquee');
+    if (!marquee) return;
+
+    const track = marquee.querySelector('.reviews-marquee__track');
+    const group = marquee.querySelector('.reviews-marquee__group');
+    const toggleBtn = document.getElementById('reviews-toggle');
+
+    if (track && group && !prefersReduced() && !track.querySelector('[aria-hidden="true"]')) {
+      const clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+
+    if (toggleBtn) {
+      const labelEl = toggleBtn.querySelector('[data-label]');
+      const setLabel = function (paused) {
+        const text = paused ? 'تشغيل الحركة' : 'إيقاف الحركة';
+        if (labelEl) {
+          labelEl.textContent = text;
+        } else {
+          toggleBtn.textContent = text;
+        }
+        toggleBtn.setAttribute('aria-pressed', String(paused));
+        toggleBtn.setAttribute('aria-label', paused ? 'تشغيل حركة آراء العملاء' : 'إيقاف حركة آراء العملاء');
+      };
+
+      toggleBtn.addEventListener('click', function () {
+        const paused = marquee.classList.toggle('is-paused');
+        setLabel(paused);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          marquee.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+        },
+        { threshold: 0.02 }
+      );
+      observer.observe(marquee);
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      marquee.classList.toggle('is-offscreen', document.hidden);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initCurtainReveals();
     initMetricCounters();
@@ -341,5 +390,6 @@
     initFloorAdvisor();
     initHydraulicLift();
     initFilmstrip();
+    initReviewsMarquee();
   });
 })();

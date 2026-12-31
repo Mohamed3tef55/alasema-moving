@@ -17,15 +17,20 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:url" content="https://www.alasemagroup.com/areas/mokattam.html" />
-  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/optimized/fleet-winch-highrise-hero.webp" />
+  <meta property="og:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="شركة نقل أثاث بالمقطم | مقرنا الرئيسي + ونش رفع | شركة العاصمة" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="شركة نقل أثاث بالمقطم | مقرنا الرئيسي + ونش رفع | شركة العاصمة" />
   <meta name="twitter:description" content="أفضل شركة نقل أثاث بالمقطم (الهضبة العليا والوسطى وشارع 9). مقرنا الرئيسي بالمقطم، وصول فوري، سيارات مغلقة وونش رفع هيدروليك بدون إجازات: 01030058104." />
-  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/optimized/fleet-winch-highrise-hero.webp" />
+  <meta name="twitter:image" content="https://www.alasemagroup.com/assets/images/og-cover.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/brand/logo-mark-512.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,46 +40,59 @@
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
-  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231" />
-  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231" />
+  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231d" />
+  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231d" />
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MovingCompany",
-  "@id": "https://www.alasemagroup.com/#organization",
-  "name": "شركة العاصمة لنقل الأثاث",
+  "@type": "Service",
+  "serviceType": "نقل أثاث",
+  "name": "شركة نقل أثاث في المقطم",
+  "description": "أفضل شركة نقل أثاث بالمقطم (الهضبة العليا والوسطى وشارع 9). مقرنا الرئيسي بالمقطم، وصول فوري، سيارات مغلقة وونش رفع هيدروليك بدون إجازات: 01030058104.",
   "url": "https://www.alasemagroup.com/areas/mokattam.html",
-  "telephone": "+201030058104",
-  "foundingDate": "2014",
-  "priceRange": "$$",
-  "image": "https://www.alasemagroup.com/assets/images/optimized/fleet-winch-highrise-hero.webp",
-  "logo": "https://www.alasemagroup.com/assets/brand/logo-mark-dark.svg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "المقطم",
-    "addressRegion": "القاهرة",
-    "addressCountry": "EG"
+  "image": [
+    "https://www.alasemagroup.com/assets/images/optimized/fleet-winch-highrise-hero.webp",
+    "https://www.alasemagroup.com/assets/images/og-cover.jpg"
+  ],
+  "provider": {
+    "@type": "MovingCompany",
+    "@id": "https://www.alasemagroup.com/#organization",
+    "name": "شركة العاصمة لنقل الأثاث",
+    "alternateName": "العاصمة جروب لنقل الأثاث",
+    "url": "https://www.alasemagroup.com/",
+    "telephone": "+201030058104"
   },
-  "openingHours": "Mo-Su 00:00-23:59",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "areaServed": {
-    "@type": "Place",
-    "name": "المقطم"
-  }
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "المقطم"
+    },
+    {
+      "@type": "Place",
+      "name": "الهضبة العليا"
+    },
+    {
+      "@type": "Place",
+      "name": "الهضبة الوسطى"
+    },
+    {
+      "@type": "Place",
+      "name": "شارع 9"
+    },
+    {
+      "@type": "Place",
+      "name": "الأسمرات"
+    },
+    {
+      "@type": "Place",
+      "name": "ميدان النافورة"
+    },
+    {
+      "@type": "Place",
+      "name": "حي السفارات"
+    }
+  ]
 }
   </script>
   <script type="application/ld+json">
@@ -110,26 +128,42 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "إزاي أعرف سعر نقل الأثاث في المقطم؟",
+      "name": "هل فعلًا مقر شركة العاصمة الرئيسي في المقطم؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت."
+        "text": "أيوه، مقرنا الرئيسي وأسطول السيارات والأوناش في المقطم، وده بيضمن أسرع وصول للهضبة العليا والوسطى وشارع 9 وبدء النقلة في الموعد المتفق عليه."
       }
     },
     {
       "@type": "Question",
-      "name": "هل بتوفروا سيارات مغلقة وونش رفع أثاث في المقطم؟",
+      "name": "إزاي أعرف سعر نقل الأثاث داخل المقطم أو من المقطم لمنطقة تانية؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في المقطم."
+        "text": "ابعتلنا المنطقة الجديدة، عدد الغرف، رقم الدور وحالة الأسانسير، وهل محتاج ونش على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون أي مصاريف مخفية."
       }
     },
     {
       "@type": "Question",
-      "name": "هل شركة العاصمة شغالة الجمعة والإجازات في المقطم؟",
+      "name": "هل الونش الهيدروليكي متاح في شوارع الهضبة الوسطى وشارع 9؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا."
+        "text": "أيوه، أوناشنا الهيدروليكية بتشتغل يوميًا في الهضبة العليا والوسطى وشارع 9. ابعت صورة للشارع والبلكونة قبل الحجز عشان نحددلك الونش المناسب فورًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "إيه أفضل موعد لبداية نقل عفش في المقطم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بنرشح دايمًا البداية الساعة 8 صباحًا لتفادي زحام شارع 9 وصلاح سالم وإنهاء النقلة كاملة بهدوء في نفس اليوم، ومع ذلك متاحون 24/7 بدون إجازات."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل بتعملوا نقل أثاث مكاتب وشركات داخل المقطم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أيوه، بننفذ نقل أثاث المكاتب والشركات والمقرات الإدارية داخل المقطم أو للانتقال إلى التجمع الخامس والعاصمة الإدارية يوم الجمعة أو بعد مواعيد العمل."
       }
     }
   ]
@@ -140,7 +174,7 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+      <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
         <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
@@ -149,16 +183,16 @@
       </a>
 
       <nav class="nav-links" aria-label="القائمة الرئيسية">
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas" class="is-active">المناطق</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas" class="is-active">المناطق</a>
         <a href="../gallery.html">أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
         <a href="tel:+201030058104" class="header-phone" data-call-link><span class="phone-ltr">01030058104</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
+        <a href="../#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -181,12 +215,12 @@
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
-        <a href="../index.html">الرئيسية</a>
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas">المناطق والمحافظات</a>
+        <a href="../">الرئيسية</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas">المناطق والمحافظات</a>
         <a href="../gallery.html">معرض أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل والمقالات</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل والمقالات</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
         <a href="tel:+201030058104" class="btn btn--gold btn--block" data-call-link>اتصال: <span class="phone-ltr">01030058104</span></a>
@@ -198,9 +232,9 @@
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="../index.html#areas">المناطق</a>
+          <a href="../#areas">المناطق</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">المقطم</span>
         </nav>
@@ -225,6 +259,23 @@
       <div class="container">
         <div class="content-grid">
           <div class="content-main">
+            
+            <article class="checklist-card article-prose">
+              <div class="takeaways-box">
+                <h2 class="takeaways-box__title">✦ إجابة سريعة عن نقل الأثاث في المقطم</h2>
+                <ul>
+                  <li>مقر وأسطول شركة العاصمة لنقل الأثاث (العاصمة جروب) داخل المقطم نفسه، ما يعني وصولًا أسرع وانطلاقًا فوريًا في الساعة 8 صباحًا بدون تأخير.</li>
+<li>ننقل أثاث الشقق والفيلات والمكاتب في الهضبة العليا والوسطى وشارع 9 بسيارات صندوق مغلقة ومبطنة وأوناش رفع هيدروليكية للأدوار المرتفعة.</li>
+<li>السعر النهائي يتحدد على واتساب 01030058104 حسب المسافة وحجم الأثاث ورقم الدور والأسانسير والحاجة للونش بدون أي مصاريف مخفية.</li>
+                </ul>
+              </div>
+              <h2 id="mokattam-streets">طبيعة النقل داخل شوارع ومرتفعات المقطم</h2>
+<p>العمل داخل المقطم يحتاج فريقًا يعرف تفاصيل الهضبة العليا والهضبة الوسطى وميدان النافورة وشارع 9 والمناطق المحيطة بطريق صلاح سالم والدائري. وجود مقرنا الرئيسي وأسطولنا داخل المقطم يمنحك ميزة مباشرة في الالتزام بالموعد وتجنب زحام الكباري والمحاور في أوقات الذروة.</p><p>مع تنوع العمارات بين أبراج مرتفعة في شارع 9 والهضبة الوسطى ومبانٍ سكنية وكمبوندات حديثة، نستخدم <a href="../services/apartments-villas.html">سيارات صندوق مغلقة ومبطنة</a> تتحمل المنحدرات والمسافات وتثبّت قطع الأثاث داخليًا بعناية تامة لحماية كل قطعة أثناء الحركة.</p>
+<h2 id="mokattam-winch">متى تحتاج ونش رفع أثاث في المقطم؟</h2>
+<p>كثير من عمارات الهضبة العليا والوسطى تتميز بسلالم ضيقة أو أدوار مرتفعة بدون أسانسير واسع يكفي للأنتريهات والكنب والدواليب الكبيرة. في هذه الحالات يكون <a href="../services/furniture-winch.html">ونش رفع الأثاث الهيدروليكي</a> هو الخيار الأسرع والأكثر أمانًا لحماية الأثاث وحوائط المدخل.</p><p>قبل يوم النقلة نراجع معك صورة سريعة للشارع من أمام العمارة وصورة البلكونة أو الشباك على واتساب 01030058104 لتحديد زاوية تثبيت الونش والتأكد من خلو المسار الرأسي من الأسلاك والأشجار، ويمكنك الاطلاع على التفاصيل العملية في <a href="../blog/winch-guide-egypt.html">دليل ونش رفع الأثاث في مصر</a>.</p>
+<h2 id="mokattam-routes">أكثر خطوط النقل طلبًا من المقطم وإليه</h2>
+<p>موقع المقطم على مقربة مباشرة من الطريق الدائري يختصر زمن الرحلة إلى شرق وجنوب وغرب القاهرة، ولذلك ننفذ يوميًا نقلات منتظمة من المقطم إلى:</p><ul><li><strong>القاهرة الجديدة وشرق القاهرة:</strong> <a href="../areas/tagamoa-5.html">التجمع الخامس</a>، <a href="../areas/madinaty.html">مدينتي</a>، <a href="../areas/rehab.html">الرحاب</a>، <a href="../areas/shorouk.html">الشروق</a>، و<a href="../areas/new-capital.html">العاصمة الإدارية</a>.</li><li><strong>جنوب ووسط القاهرة:</strong> <a href="../areas/maadi.html">المعادي</a>، <a href="../areas/zahraa-maadi.html">زهراء المعادي</a>، <a href="../areas/nasr-city.html">مدينة نصر</a>، و<a href="../areas/helwan.html">حلوان</a>.</li><li><strong>غرب القاهرة والمحافظات:</strong> <a href="../areas/october.html">6 أكتوبر</a>، <a href="../areas/sheikh-zayed.html">الشيخ زايد</a>، وكذلك خطوط <a href="../areas/alexandria.html">الإسكندرية</a> و<a href="../areas/coasts.html">السواحل</a> و<a href="../areas/suez.html">السويس</a>.</li></ul>
+            </article>
             <div class="checklist-card">
               <h2 class="checklist-card__title">مميزات شركة العاصمة في المقطم</h2>
               <ul class="check-list">
@@ -256,28 +307,50 @@
               <div class="accordion" data-single="true">
                           <div class="accordion-item is-open">
             <button type="button" class="accordion-trigger" aria-expanded="true">
-              <span>إزاي أعرف سعر نقل الأثاث في المقطم؟</span>
+              <span>هل فعلًا مقر شركة العاصمة الرئيسي في المقطم؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون مفاجآت.</div>
+            <div class="accordion-panel">أيوه، مقرنا الرئيسي وأسطول السيارات والأوناش في المقطم، وده بيضمن أسرع وصول للهضبة العليا والوسطى وشارع 9 وبدء النقلة في الموعد المتفق عليه.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل بتوفروا سيارات مغلقة وونش رفع أثاث في المقطم؟</span>
+              <span>إزاي أعرف سعر نقل الأثاث داخل المقطم أو من المقطم لمنطقة تانية؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في المقطم.</div>
+            <div class="accordion-panel">ابعتلنا المنطقة الجديدة، عدد الغرف، رقم الدور وحالة الأسانسير، وهل محتاج ونش على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون أي مصاريف مخفية.</div>
           </div>
           <div class="accordion-item">
             <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>هل شركة العاصمة شغالة الجمعة والإجازات في المقطم؟</span>
+              <span>هل الونش الهيدروليكي متاح في شوارع الهضبة الوسطى وشارع 9؟</span>
               <span class="accordion-trigger__icon" aria-hidden="true">+</span>
             </button>
-            <div class="accordion-panel">أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا.</div>
+            <div class="accordion-panel">أيوه، أوناشنا الهيدروليكية بتشتغل يوميًا في الهضبة العليا والوسطى وشارع 9. ابعت صورة للشارع والبلكونة قبل الحجز عشان نحددلك الونش المناسب فورًا.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>إيه أفضل موعد لبداية نقل عفش في المقطم؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">بنرشح دايمًا البداية الساعة 8 صباحًا لتفادي زحام شارع 9 وصلاح سالم وإنهاء النقلة كاملة بهدوء في نفس اليوم، ومع ذلك متاحون 24/7 بدون إجازات.</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>هل بتعملوا نقل أثاث مكاتب وشركات داخل المقطم؟</span>
+              <span class="accordion-trigger__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">أيوه، بننفذ نقل أثاث المكاتب والشركات والمقرات الإدارية داخل المقطم أو للانتقال إلى التجمع الخامس والعاصمة الإدارية يوم الجمعة أو بعد مواعيد العمل.</div>
           </div>
               </div>
             </div>
-
+            
+            <div class="checklist-card">
+              <h3 class="checklist-card__title">أدلة عملية مرتبطة بـ المقطم</h3>
+              <div class="related-links-grid">
+                <a href="../blog/mokattam-maadi-moving-tips.html" class="related-link-card"><span>نصائح نقل الأثاث في المقطم والمعادي ومدينة نصر: التعامل مع الشوارع والأبراج</span><span aria-hidden="true">←</span></a>
+<a href="../blog/winch-guide-egypt.html" class="related-link-card"><span>متى تحتاج ونش رفع أثاث؟ وكيف تتأكد أن شارعك وبلكونتك مناسبين للونش؟</span><span aria-hidden="true">←</span></a>
+<a href="../blog/moving-cost-factors-egypt.html" class="related-link-card"><span>كيف يتحدد سعر نقل الأثاث في مصر بدون مفاجآت أو مصاريف مخفية؟</span><span aria-hidden="true">←</span></a>
+              </div>
+            </div>
             <div class="checklist-card">
               <h3 class="checklist-card__title">مناطق وخطوط قريبة نخدمها أيضًا</h3>
               <div class="related-links-grid">
@@ -339,14 +412,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
+          <a href="../" class="brand-lockup" aria-label="شركة العاصمة لنقل الأثاث - الرئيسية">
             <img src="../assets/brand/logo-mark-dark.svg" alt="شعار شركة العاصمة لنقل الأثاث" class="brand-lockup__mark" width="46" height="46" />
             <span class="brand-lockup__text">
               <span class="brand-lockup__name" style="font-size: 1.2rem;">شركة العاصمة</span>
               <span class="brand-lockup__tagline">لنقل الأثاث • منذ 2014</span>
             </span>
           </a>
-          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات.</p>
+          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات — العاصمة جروب لنقل الأثاث.</p>
         </div>
         <div>
           <h3 class="footer-title">الخدمات</h3>
@@ -364,7 +437,7 @@
             <li><a href="../areas/madinaty.html">مدينتي</a></li>
             <li><a href="../areas/rehab.html">الرحاب</a></li>
             <li><a href="../areas/sheikh-zayed.html">الشيخ زايد</a></li>
-            <li><a href="../blog/index.html">دليل النقل والمقالات</a></li>
+            <li><a href="../blog/">دليل النقل والمقالات</a></li>
           </ul>
         </div>
         <div>
@@ -379,7 +452,7 @@
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 شركة العاصمة لنقل الأثاث — جميع الحقوق محفوظة</span>
-        <a href="../index.html">العودة للصفحة الرئيسية</a>
+        <a href="../">العودة للصفحة الرئيسية</a>
       </div>
     </div>
   </footer>
@@ -390,6 +463,6 @@
   </div>
 
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261231e"></script>
 </body>
 </html>

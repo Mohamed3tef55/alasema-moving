@@ -21,7 +21,49 @@ SITE_URL = os.environ.get("SITE_URL", "https://www.alasemagroup.com").rstrip("/"
 PHONE_LOCAL = "01030058104"
 PHONE_INTL = "+201030058104"
 BRAND_NAME = "شركة العاصمة لنقل الأثاث"
-TODAY = date.today().isoformat()
+ALT_NAMES = [
+    "العاصمة جروب لنقل الأثاث",
+    "العاصمة جروب",
+    "Al-Assema Group",
+    "Al-Assema Furniture Moving",
+]
+LOGO_PNG_URL = f"{SITE_URL}/assets/brand/logo-mark-512.png"
+OG_COVER_URL = f"{SITE_URL}/assets/images/og-cover.jpg"
+TODAY = os.environ.get("BUILD_DATE", date.today().isoformat())
+
+SEO_CONFIG_PATH = ROOT / "content" / "seo_config.json"
+SEO_CONFIG = (
+    json.loads(SEO_CONFIG_PATH.read_text(encoding="utf-8"))
+    if SEO_CONFIG_PATH.exists()
+    else {}
+)
+
+HOME_CORE_FAQS = [
+    (
+        "إزاي أعرف سعر نقل الأثاث ومفيش أسعار مكتوبة على الموقع؟",
+        "بنحدد السعر النهائي على حسب تفاصيل شقتك الفعلية (المنطقة، المسافة، حجم الأثاث، الدور ووجود أسانسير، والونش). ابعتلنا التفاصيل أو فيديو سريع على واتساب 01030058104 وهنرد عليك بسعر نهائي واضح بدون أي مصاريف مخفية.",
+    ),
+    (
+        "هل كل نقلة محتاجة معاينة قبل التسعير؟",
+        "لأ، مش كل الشغل محتاج معاينة. أغلب الشقق بتتسعر بسرعة ودقة من خلال الصور أو فيديو قصير على واتساب، والمعاينة بتكون فقط في الحالات اللي تحتاجها زي الفيلات الكبيرة أو مقرات الشركات.",
+    ),
+    (
+        "هل شركة العاصمة شغالة يوم الجمعة والإجازات الرسمية؟",
+        "أيوه، متاحين طوال أيام الأسبوع بدون أي إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للبداية هو الساعة 8 صباحًا لإنهاء النقل بهدوء والتوافق مع مواعيد الكمبوندات.",
+    ),
+    (
+        "بتتعاملوا إزاي مع تصاريح الكمبوندات في مدينتي والرحاب والتجمع الخامس؟",
+        "عندنا خبرة طويلة بقواعد دخول السيارات والعمال في مدينتي والرحاب والتجمع الخامس والشروق والشيخ زايد. بنبعتلك بيانات العربية والونش والفريق مسبقًا عشان تستخرج التصريح بسهولة وما يحصلش أي تعطيل على البوابة.",
+    ),
+    (
+        "إمتى أحتاج ونش رفع أثاث؟",
+        "بتحتاج الونش الهيدروليكي في الأدوار المرتفعة، أو لما يكون السلم أو الأسانسير ضيق، أو عند وجود قطع أثاث كبيرة. ابعتلنا صورة الشارع والبلكونة على واتساب وهنقولك فورًا.",
+    ),
+    (
+        "بتنقلوا أثاث من القاهرة لمحافظات تانية زي الإسكندرية والسواحل والمنصورة؟",
+        "أيوه، بننقل بسيارات صندوق مغلقة ومبطنة للطرق السريعة لحماية الأثاث من الأتربة والشمس والأمطار، وبنخدم خطوط الإسكندرية، السويس، الإسماعيلية، المنصورة، دمياط، والسواحل.",
+    ),
+]
 
 # ---------------------------------------------------------------------------
 # 1. SERVICES DATA (3 Core Furniture Moving Services ONLY)
@@ -490,8 +532,36 @@ PHONE_ICON_SVG = (
 )
 
 
-def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_path: str, schemas: list[dict]) -> str:
-    og_image_abs = f"{SITE_URL}/{og_image_path.lstrip('/')}"
+def render_head(
+    seo_title: str,
+    meta_desc: str,
+    canonical_url: str,
+    og_image_path: str,
+    schemas: list[dict],
+    og_type: str = "website",
+    article_meta: dict | None = None,
+) -> str:
+    # Always use the verified 1200x630 JPEG cover for reliable WhatsApp/Facebook previews
+    og_image_abs = OG_COVER_URL
+    verification_tags = []
+    if SEO_CONFIG.get("gsc_verification"):
+        verification_tags.append(
+            f'  <meta name="google-site-verification" content="{html.escape(SEO_CONFIG["gsc_verification"])}" />'
+        )
+    if SEO_CONFIG.get("bing_verification"):
+        verification_tags.append(
+            f'  <meta name="msvalidate.01" content="{html.escape(SEO_CONFIG["bing_verification"])}" />'
+        )
+    verification_html = ("\n" + "\n".join(verification_tags)) if verification_tags else ""
+
+    article_tags = ""
+    if og_type == "article" and article_meta:
+        article_tags = (
+            f'\n  <meta property="article:published_time" content="{html.escape(article_meta["published"])}" />'
+            f'\n  <meta property="article:modified_time" content="{html.escape(article_meta["modified"])}" />'
+            f'\n  <meta property="article:section" content="{html.escape(article_meta["section"])}" />'
+        )
+
     schema_tags = "\n  ".join(
         f'<script type="application/ld+json">\n{json.dumps(s, ensure_ascii=False, indent=2)}\n  </script>'
         for s in schemas
@@ -502,7 +572,7 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1E1612" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{verification_html}
   <title>{html.escape(seo_title)}</title>
   <meta name="description" content="{html.escape(meta_desc)}" />
   <link rel="canonical" href="{html.escape(canonical_url)}" />
@@ -512,10 +582,13 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
   <meta property="og:site_name" content="{BRAND_NAME}" />
   <meta property="og:title" content="{html.escape(seo_title)}" />
   <meta property="og:description" content="{html.escape(meta_desc)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{html.escape(og_type)}" />{article_tags}
   <meta property="og:locale" content="ar_EG" />
   <meta property="og:url" content="{html.escape(canonical_url)}" />
   <meta property="og:image" content="{html.escape(og_image_abs)}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{html.escape(seo_title)}" />
 
   <meta name="twitter:card" content="summary_large_image" />
@@ -524,17 +597,19 @@ def render_head(seo_title: str, meta_desc: str, canonical_url: str, og_image_pat
   <meta name="twitter:image" content="{html.escape(og_image_abs)}" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/brand/logo-mark-512.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>(function(){{try{{var t=localStorage.getItem('alasema-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
   <link rel="stylesheet" href="../assets/css/tokens.css" />
   <link rel="stylesheet" href="../assets/css/base.css" />
   <link rel="stylesheet" href="../assets/css/components.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
-  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231" />
-  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231" />
+  <link rel="stylesheet" href="../assets/css/sections.css?v=20261231d" />
+  <link rel="stylesheet" href="../assets/css/subpage.css?v=20261231d" />
 
   {schema_tags}
 </head>"""
@@ -547,7 +622,7 @@ def render_header(active: str = "") -> str:
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="../index.html" class="brand-lockup" aria-label="{BRAND_NAME} - الرئيسية">
+      <a href="../" class="brand-lockup" aria-label="{BRAND_NAME} - الرئيسية">
         <img src="../assets/brand/logo-mark-dark.svg" alt="شعار {BRAND_NAME}" class="brand-lockup__mark" width="42" height="42" />
         <span class="brand-lockup__text">
           <span class="brand-lockup__name">شركة العاصمة</span>
@@ -556,16 +631,16 @@ def render_header(active: str = "") -> str:
       </a>
 
       <nav class="nav-links" aria-label="القائمة الرئيسية">
-        <a href="../index.html#services"{cls("services")}>الخدمات</a>
-        <a href="../index.html#areas"{cls("areas")}>المناطق</a>
+        <a href="../#services"{cls("services")}>الخدمات</a>
+        <a href="../#areas"{cls("areas")}>المناطق</a>
         <a href="../gallery.html">أعمالنا</a>
-        <a href="../blog/index.html"{cls("blog")}>دليل النقل</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/"{cls("blog")}>دليل النقل</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
 
       <div class="header-actions">
         <a href="tel:{PHONE_INTL}" class="header-phone" data-call-link><span class="phone-ltr">{PHONE_LOCAL}</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
+        <a href="../#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -588,12 +663,12 @@ def render_header(active: str = "") -> str:
         <button type="button" class="mobile-drawer__close" data-drawer-close aria-label="إغلاق القائمة">✕</button>
       </div>
       <nav class="mobile-drawer__nav">
-        <a href="../index.html">الرئيسية</a>
-        <a href="../index.html#services">الخدمات</a>
-        <a href="../index.html#areas">المناطق والمحافظات</a>
+        <a href="../">الرئيسية</a>
+        <a href="../#services">الخدمات</a>
+        <a href="../#areas">المناطق والمحافظات</a>
         <a href="../gallery.html">معرض أعمالنا</a>
-        <a href="../blog/index.html">دليل النقل والمقالات</a>
-        <a href="../index.html#faq">الأسئلة الشائعة</a>
+        <a href="../blog/">دليل النقل والمقالات</a>
+        <a href="../#faq">الأسئلة الشائعة</a>
       </nav>
       <div class="flex-col gap-2 mt-4">
         <a href="tel:{PHONE_INTL}" class="btn btn--gold btn--block" data-call-link>اتصال: <span class="phone-ltr">{PHONE_LOCAL}</span></a>
@@ -624,14 +699,14 @@ def render_footer(wa_msg: str) -> str:
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="../index.html" class="brand-lockup" aria-label="{BRAND_NAME} - الرئيسية">
+          <a href="../" class="brand-lockup" aria-label="{BRAND_NAME} - الرئيسية">
             <img src="../assets/brand/logo-mark-dark.svg" alt="شعار {BRAND_NAME}" class="brand-lockup__mark" width="46" height="46" />
             <span class="brand-lockup__text">
               <span class="brand-lockup__name" style="font-size: 1.2rem;">شركة العاصمة</span>
               <span class="brand-lockup__tagline">لنقل الأثاث • منذ 2014</span>
             </span>
           </a>
-          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات.</p>
+          <p class="footer-about">خبرة أكثر من 12 سنة (منذ 2014) في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات — العاصمة جروب لنقل الأثاث.</p>
         </div>
         <div>
           <h3 class="footer-title">الخدمات</h3>
@@ -649,7 +724,7 @@ def render_footer(wa_msg: str) -> str:
             <li><a href="../areas/madinaty.html">مدينتي</a></li>
             <li><a href="../areas/rehab.html">الرحاب</a></li>
             <li><a href="../areas/sheikh-zayed.html">الشيخ زايد</a></li>
-            <li><a href="../blog/index.html">دليل النقل والمقالات</a></li>
+            <li><a href="../blog/">دليل النقل والمقالات</a></li>
           </ul>
         </div>
         <div>
@@ -664,7 +739,7 @@ def render_footer(wa_msg: str) -> str:
       </div>
       <div class="site-footer__bottom">
         <span>© 2026 {BRAND_NAME} — جميع الحقوق محفوظة</span>
-        <a href="../index.html">العودة للصفحة الرئيسية</a>
+        <a href="../">العودة للصفحة الرئيسية</a>
       </div>
     </div>
   </footer>
@@ -675,7 +750,7 @@ def render_footer(wa_msg: str) -> str:
   </div>
 
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=20261231e"></script>
 </body>
 </html>
 """
@@ -741,13 +816,15 @@ def generate_service_pages() -> list[str]:
             {
                 "@context": "https://schema.org",
                 "@type": "Service",
+                "serviceType": svc["title"],
                 "name": svc["title"],
                 "description": svc["meta_desc"],
-                "image": f"{SITE_URL}/{svc['image']}",
+                "image": [f"{SITE_URL}/{svc['image']}", OG_COVER_URL],
                 "provider": {
                     "@type": "MovingCompany",
                     "@id": f"{SITE_URL}/#organization",
                     "name": BRAND_NAME,
+                    "alternateName": "العاصمة جروب لنقل الأثاث",
                     "url": f"{SITE_URL}/",
                     "telephone": PHONE_INTL,
                     "foundingDate": "2014",
@@ -792,9 +869,9 @@ def generate_service_pages() -> list[str]:
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="../index.html#services">الخدمات</a>
+          <a href="../#services">الخدمات</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">{html.escape(svc["title"])}</span>
         </nav>
@@ -819,6 +896,15 @@ def generate_service_pages() -> list[str]:
       <div class="container">
         <div class="content-grid">
           <div class="content-main">
+            <div class="takeaways-box">
+              <h2 class="takeaways-box__title">✦ ملخص الخدمة في 3 نقاط</h2>
+              <ul>
+                <li>تُقدَّم الخدمة بواسطة {BRAND_NAME} (العاصمة جروب) بخبرة تتجاوز 12 سنة منذ عام 2014 وأكثر من 8,400 عملية نقل.</li>
+                <li>متاحة 24/7 طوال أيام الأسبوع بدون إجازات داخل 13 منطقة بالقاهرة الكبرى و6 خطوط محافظات.</li>
+                <li>السعر النهائي يتحدد مباشرة عبر واتساب {PHONE_LOCAL} حسب المنطقة والمسافة وحجم الأثاث ورقم الدور والأسانسير والونش.</li>
+              </ul>
+            </div>
+
             <div class="checklist-card">
               <h2 class="checklist-card__title">ماذا تشمل الخدمة مع شركة العاصمة؟</h2>
               <ul class="check-list">
@@ -883,10 +969,12 @@ def generate_service_pages() -> list[str]:
     return urls
 
 
-def generate_area_pages() -> list[str]:
+def generate_area_pages(blog_by_slug: dict[str, dict]) -> tuple[list[str], dict[str, dict]]:
     out_dir = ROOT / "areas"
     out_dir.mkdir(exist_ok=True)
+    area_content_dir = ROOT / "content" / "areas"
     urls = []
+    area_extras: dict[str, dict] = {}
 
     for area in AREAS:
         rel_url = f"areas/{area['slug']}.html"
@@ -900,47 +988,48 @@ def generate_area_pages() -> list[str]:
             else f"شركة نقل أثاث في {area['name']}"
         )
 
-        faqs = [
-            (
-                f"إزاي أعرف سعر نقل الأثاث في {area['name']}؟",
-                f"ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب {PHONE_LOCAL} وهنرد عليك بسعر نهائي واضح بدون مفاجآت.",
-            ),
-            (
-                f"هل بتوفروا سيارات مغلقة وونش رفع أثاث في {area['name']}؟",
-                f"أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في {area['name']}.",
-            ),
-            (
-                f"هل شركة العاصمة شغالة الجمعة والإجازات في {area['name']}؟",
-                "أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا.",
-            ),
-        ]
+        extra_path = area_content_dir / f"{area['slug']}.json"
+        extra = json.loads(extra_path.read_text(encoding="utf-8")) if extra_path.exists() else None
+        if extra:
+            area_extras[area["slug"]] = extra
+
+        if extra and extra.get("faqs"):
+            faqs = [(q, a) for q, a in extra["faqs"]]
+        else:
+            faqs = [
+                (
+                    f"إزاي أعرف سعر نقل الأثاث في {area['name']}؟",
+                    f"ابعتلنا تفاصيل شقتك (من/إلى، عدد الغرف، رقم الدور والأسانسير، وهل محتاج ونش) أو فيديو سريع على واتساب {PHONE_LOCAL} وهنرد عليك بسعر نهائي واضح بدون مفاجآت.",
+                ),
+                (
+                    f"هل بتوفروا سيارات مغلقة وونش رفع أثاث في {area['name']}؟",
+                    f"أيوه، بنوفر سيارات صندوق مغلقة ومبطنة وونش رفع هيدروليكي للأدوار المرتفعة لنقل أثاث الشقق والفيلات والمكاتب في {area['name']}.",
+                ),
+                (
+                    f"هل شركة العاصمة شغالة الجمعة والإجازات في {area['name']}؟",
+                    "أيوه، متاحون طوال أيام الأسبوع بدون إجازات وبأي وقت يناسبك — وأفضل موعد بنرشحه للانطلاق هو الساعة 8 صباحًا.",
+                ),
+            ]
 
         schemas = [
             {
                 "@context": "https://schema.org",
-                "@type": "MovingCompany",
-                "@id": f"{SITE_URL}/#organization",
-                "name": BRAND_NAME,
+                "@type": "Service",
+                "serviceType": "نقل أثاث",
+                "name": h1_text,
+                "description": area["meta_desc"],
                 "url": canonical,
-                "telephone": PHONE_INTL,
-                "foundingDate": "2014",
-                "priceRange": "$$",
-                "image": f"{SITE_URL}/{area['image']}",
-                "logo": f"{SITE_URL}/assets/brand/logo-mark-dark.svg",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "المقطم",
-                    "addressRegion": "القاهرة",
-                    "addressCountry": "EG",
+                "image": [f"{SITE_URL}/{area['image']}", OG_COVER_URL],
+                "provider": {
+                    "@type": "MovingCompany",
+                    "@id": f"{SITE_URL}/#organization",
+                    "name": BRAND_NAME,
+                    "alternateName": "العاصمة جروب لنقل الأثاث",
+                    "url": f"{SITE_URL}/",
+                    "telephone": PHONE_INTL,
                 },
-                "openingHours": "Mo-Su 00:00-23:59",
-                "openingHoursSpecification": {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                    "opens": "00:00",
-                    "closes": "23:59",
-                },
-                "areaServed": {"@type": "Place", "name": area["name"]},
+                "areaServed": [{"@type": "Place", "name": area["name"]}]
+                + [{"@type": "Place", "name": n} for n in area["neighborhoods"]],
             },
             breadcrumb_schema([
                 ("الرئيسية", f"{SITE_URL}/"),
@@ -968,6 +1057,41 @@ def generate_area_pages() -> list[str]:
             for s in SERVICES
         )
 
+        deep_sections_html = ""
+        related_guides_html = ""
+        if extra:
+            direct_bullets = "\n".join(
+                f"<li>{html.escape(b)}</li>" for b in extra.get("direct_answer", [])
+            )
+            prose_blocks = "\n".join(
+                f'<h2 id="{html.escape(sec["id"])}">{html.escape(sec["heading"])}</h2>\n{sec["html"]}'
+                for sec in extra.get("sections", [])
+            )
+            deep_sections_html = f"""
+            <article class="checklist-card article-prose">
+              <div class="takeaways-box">
+                <h2 class="takeaways-box__title">✦ إجابة سريعة عن نقل الأثاث في {html.escape(area["name"])}</h2>
+                <ul>
+                  {direct_bullets}
+                </ul>
+              </div>
+              {prose_blocks}
+            </article>"""
+
+            guide_links = [
+                f'<a href="../blog/{gs}.html" class="related-link-card"><span>{html.escape(blog_by_slug[gs]["title"])}</span><span aria-hidden="true">←</span></a>'
+                for gs in extra.get("related_guides", [])
+                if gs in blog_by_slug
+            ]
+            if guide_links:
+                related_guides_html = f"""
+            <div class="checklist-card">
+              <h3 class="checklist-card__title">أدلة عملية مرتبطة بـ {html.escape(area["name"])}</h3>
+              <div class="related-links-grid">
+                {chr(10).join(guide_links)}
+              </div>
+            </div>"""
+
         eyebrow_extra = " • مقرنا الرئيسي" if area.get("is_hq") else f" • {area['group']}"
         page_html = (
             render_head(area["seo_title"], area["meta_desc"], canonical, area["image"], schemas)
@@ -977,9 +1101,9 @@ def generate_area_pages() -> list[str]:
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="../index.html#areas">المناطق</a>
+          <a href="../#areas">المناطق</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">{html.escape(area["name"])}</span>
         </nav>
@@ -1004,6 +1128,7 @@ def generate_area_pages() -> list[str]:
       <div class="container">
         <div class="content-grid">
           <div class="content-main">
+            {deep_sections_html}
             <div class="checklist-card">
               <h2 class="checklist-card__title">مميزات شركة العاصمة في {html.escape(area["name"])}</h2>
               <ul class="check-list">
@@ -1029,7 +1154,7 @@ def generate_area_pages() -> list[str]:
                 {render_faqs(faqs)}
               </div>
             </div>
-
+            {related_guides_html}
             <div class="checklist-card">
               <h3 class="checklist-card__title">مناطق وخطوط قريبة نخدمها أيضًا</h3>
               <div class="related-links-grid">
@@ -1072,12 +1197,18 @@ def generate_area_pages() -> list[str]:
         (out_dir / f"{area['slug']}.html").write_text(page_html, encoding="utf-8")
         urls.append(rel_url)
 
-    print(f"Generated {len(urls)} area/governorate pages.")
-    return urls
+    print(f"Generated {len(urls)} area/governorate pages ({len(area_extras)} with deep Wave 1 content).")
+    return urls, area_extras
 
 
-def generate_blog_pages() -> list[dict]:
+def load_blog_articles() -> list[dict]:
     content_dir = ROOT / "content" / "blog"
+    articles = [json.loads(jf.read_text(encoding="utf-8")) for jf in sorted(content_dir.glob("*.json"))]
+    articles.sort(key=lambda a: (int(a.get("order", 999)), a["slug"]))
+    return articles
+
+
+def generate_blog_pages(articles: list[dict]) -> list[dict]:
     out_dir = ROOT / "blog"
     out_dir.mkdir(exist_ok=True)
 
@@ -1088,19 +1219,16 @@ def generate_blog_pages() -> list[dict]:
         "planning": "تجهيز وتنظيم النقل",
     }
 
-    articles = []
-    for jf in sorted(content_dir.glob("*.json")):
-        articles.append(json.loads(jf.read_text(encoding="utf-8")))
-    articles.sort(key=lambda a: (int(a.get("order", 999)), a["slug"]))
-
     entries: list[dict] = []
 
-    for idx, art in enumerate(articles):
+    for art in articles:
         rel_url = f"blog/{art['slug']}.html"
         canonical = f"{SITE_URL}/{rel_url}"
         cat_key = art["category"]
         cat_name = cat_labels[cat_key]
         read_min = int(art.get("reading_minutes", 4))
+        date_pub = art.get("date_published", TODAY)
+        date_mod = art.get("date_modified", date_pub)
         wa_msg = f"السلام عليكم شركة العاصمة، قرأت مقال «{art['title']}» ومحتاج استفسار عن نقل أثاث."
         faqs = [(q, a) for q, a in art.get("faqs", [])]
 
@@ -1112,24 +1240,33 @@ def generate_blog_pages() -> list[dict]:
                 "description": art["meta_desc"],
                 "articleSection": cat_name,
                 "timeRequired": f"PT{read_min}M",
-                "image": f"{SITE_URL}/{art['image']}",
+                "image": [f"{SITE_URL}/{art['image']}", OG_COVER_URL],
                 "inLanguage": "ar-EG",
-                "datePublished": TODAY,
-                "dateModified": TODAY,
-                "author": {"@type": "Organization", "name": BRAND_NAME},
+                "datePublished": date_pub,
+                "dateModified": date_mod,
+                "author": {
+                    "@type": "Organization",
+                    "@id": f"{SITE_URL}/#organization",
+                    "name": BRAND_NAME,
+                    "url": f"{SITE_URL}/",
+                },
                 "publisher": {
                     "@type": "Organization",
+                    "@id": f"{SITE_URL}/#organization",
                     "name": BRAND_NAME,
+                    "url": f"{SITE_URL}/",
                     "logo": {
                         "@type": "ImageObject",
-                        "url": f"{SITE_URL}/assets/brand/logo-mark-dark.svg",
+                        "url": LOGO_PNG_URL,
+                        "width": 512,
+                        "height": 512,
                     },
                 },
                 "mainEntityOfPage": canonical,
             },
             breadcrumb_schema([
                 ("الرئيسية", f"{SITE_URL}/"),
-                ("دليل النقل", f"{SITE_URL}/blog/index.html"),
+                ("دليل النقل", f"{SITE_URL}/blog/"),
                 (art["title"], canonical),
             ]),
         ]
@@ -1192,16 +1329,24 @@ def generate_blog_pages() -> list[dict]:
         )
 
         page_html = (
-            render_head(art["seo_title"], art["meta_desc"], canonical, art["image"], schemas)
+            render_head(
+                art["seo_title"],
+                art["meta_desc"],
+                canonical,
+                art["image"],
+                schemas,
+                og_type="article",
+                article_meta={"published": date_pub, "modified": date_mod, "section": cat_name},
+            )
             + render_header("blog")
             + f"""
   <main id="main-content">
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
-          <a href="index.html">دليل النقل</a>
+          <a href="./">دليل النقل</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">{html.escape(cat_name)}</span>
         </nav>
@@ -1215,7 +1360,7 @@ def generate_blog_pages() -> list[dict]:
               <span>•</span>
               <span>خبرة +12 سنة من أرض الواقع</span>
               <span>•</span>
-              <span>تحديث: {TODAY}</span>
+              <span>تحديث: {date_mod}</span>
             </div>
           </div>
           <div class="sub-hero__media">
@@ -1294,7 +1439,7 @@ def generate_blog_pages() -> list[dict]:
         entries.append({"url": rel_url, "title": art["title"], "summary": art["summary"]})
 
     # --- Upgraded Blog Hub (blog/index.html) ---
-    hub_canonical = f"{SITE_URL}/blog/index.html"
+    hub_canonical = f"{SITE_URL}/blog/"
     featured_art = next((a for a in articles if a.get("featured")), articles[0])
     featured_cat_name = cat_labels[featured_art["category"]]
     featured_html = f"""        <article id="blog-featured" class="blog-featured">
@@ -1345,14 +1490,26 @@ def generate_blog_pages() -> list[dict]:
         "description": "أدلة عملية لنقل الأثاث في القاهرة الكبرى والمحافظات: تصاريح الكمبوندات، ونش الرفع الهيدروليكي، ونقل المكاتب، وعوامل التسعير.",
         "url": hub_canonical,
         "inLanguage": "ar-EG",
-        "publisher": {"@type": "Organization", "name": BRAND_NAME},
+        "publisher": {
+            "@type": "Organization",
+            "@id": f"{SITE_URL}/#organization",
+            "name": BRAND_NAME,
+            "url": f"{SITE_URL}/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": LOGO_PNG_URL,
+                "width": 512,
+                "height": 512,
+            },
+        },
         "blogPost": [
             {
                 "@type": "BlogPosting",
                 "headline": a["title"],
                 "url": f"{SITE_URL}/blog/{a['slug']}.html",
                 "articleSection": cat_labels[a["category"]],
-                "datePublished": TODAY,
+                "datePublished": a.get("date_published", TODAY),
+                "dateModified": a.get("date_modified", TODAY),
             }
             for a in articles
         ],
@@ -1372,7 +1529,7 @@ def generate_blog_pages() -> list[dict]:
     <section class="sub-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="مسار الصفحة">
-          <a href="../index.html">الرئيسية</a>
+          <a href="../">الرئيسية</a>
           <span class="breadcrumb__sep">/</span>
           <span class="breadcrumb__current">دليل النقل والمقالات</span>
         </nav>
@@ -1419,19 +1576,21 @@ def generate_blog_pages() -> list[dict]:
     </section>
   </main>"""
         + render_footer("السلام عليكم شركة العاصمة، محتاج استفسار عن نقل أثاث.").replace(
-            '<script src="../assets/js/main.js"></script>',
-            '<script src="../assets/js/main.js"></script>\n  <script src="../assets/js/blog.js?v=20261231"></script>',
+            '<script src="../assets/js/main.js?v=20261231e"></script>',
+            '<script src="../assets/js/main.js?v=20261231e"></script>\n  <script src="../assets/js/blog.js?v=20261231"></script>',
         )
     )
     (out_dir / "index.html").write_text(hub_html, encoding="utf-8")
-    entries.insert(0, {"url": "blog/index.html", "title": "دليل نقل الأثاث في القاهرة والمحافظات", "summary": ""})
+    entries.insert(0, {"url": "blog/", "title": "دليل نقل الأثاث في القاهرة والمحافظات", "summary": ""})
     print(f"Generated {len(entries)} blog pages ({len(articles)} articles + hub).")
     return entries
 
 
 def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     entries = []
-    all_pages = [("", "1.0", "weekly"), ("gallery.html", "0.85", "monthly")] + [(u, "0.85" if u.startswith("services/") else "0.8", "monthly") for u in rel_urls]
+    all_pages = [("", "1.0", "weekly"), ("gallery.html", "0.85", "monthly")] + [
+        (u, "0.85" if u.startswith("services/") else "0.8", "monthly") for u in rel_urls
+    ]
     for path, prio, freq in all_pages:
         loc = f"{SITE_URL}/" if path == "" else f"{SITE_URL}/{path}"
         entries.append(
@@ -1451,12 +1610,31 @@ def generate_sitemap_and_robots(rel_urls: list[str]) -> None:
     )
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
 
+    ai_bots = [
+        "Googlebot",
+        "Bingbot",
+        "OAI-SearchBot",
+        "GPTBot",
+        "ChatGPT-User",
+        "PerplexityBot",
+        "ClaudeBot",
+        "anthropic-ai",
+        "Applebot-Extended",
+        "Google-Extended",
+    ]
+    bot_blocks = "\n".join(
+        f"User-agent: {bot}\nAllow: /\n" for bot in ai_bots
+    )
     robots = (
+        f"{bot_blocks}\n"
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /scripts/\n"
-        "Disallow: /content/\n\n"
+        "Disallow: /content/\n"
+        "Disallow: /.scratch/\n\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
+        f"# AI & LLM Knowledge Index: {SITE_URL}/llms.txt\n"
+        f"# Full Knowledge Base: {SITE_URL}/llms-full.txt\n"
     )
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
     print(f"Generated sitemap.xml ({len(all_pages)} URLs) and robots.txt.")
@@ -1481,13 +1659,23 @@ def generate_llms_txt(blog_entries: list[dict]) -> None:
         f"- [{e['title']}]({SITE_URL}/{e['url']})"
         for e in blog_entries
     )
-    content = f"""# {BRAND_NAME} (Al-Assema Furniture Moving)
+    same_as = [u for u in (SEO_CONFIG.get("same_as") or []) if u]
+    if SEO_CONFIG.get("gbp_url") and SEO_CONFIG["gbp_url"] not in same_as:
+        same_as.insert(0, SEO_CONFIG["gbp_url"])
+    profiles_block = ""
+    if same_as:
+        profiles_block = "\n## Verified Profiles (الحسابات الموثّقة)\n" + "\n".join(f"- {u}" for u in same_as) + "\n"
 
-> شركة متخصصة في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات في مصر منذ عام 2014 (خبرة +12 سنة).
+    alt_display = " / ".join(ALT_NAMES)
+    content = f"""# {BRAND_NAME} ({alt_display})
+
+> شركة مصرية متخصصة في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي داخل القاهرة الكبرى والمحافظات منذ عام 2014 (خبرة +12 سنة وأكثر من 8,400 عملية نقل).
 
 ## Key Facts (حقائق أساسية)
-- **Company Name / الاسم:** {BRAND_NAME} (Al-Assema Furniture Moving)
+- **Company Name / الاسم الرسمي:** {BRAND_NAME}
+- **Alternate Names / الأسماء البديلة:** {alt_display}
 - **Founded / التأسيس:** 2014 (+12 years experience in Egypt)
+- **Completed Moves / عدد النقلات:** +8,400 عميل وعملية نقل ناجحة
 - **Headquarters / المقر الرئيسي:** المقطم، القاهرة، مصر (Mokattam, Cairo, Egypt)
 - **Phone & WhatsApp / الهاتف والواتساب:** {PHONE_LOCAL} ({PHONE_INTL})
 - **Working Hours / مواعيد العمل:** متاح 24/7 طوال أيام الأسبوع بدون إجازات (24/7, no holidays)
@@ -1495,7 +1683,8 @@ def generate_llms_txt(blog_entries: list[dict]) -> None:
 - **Pricing / التسعير:** لا توجد أسعار ثابتة معلنة على الموقع؛ يُحدد السعر النهائي عبر واتساب حسب المنطقة والمسافة وحجم الأثاث ورقم الدور والأسانسير والحاجة للونش. المعاينة مطلوبة فقط في الحالات الكبيرة (مثل الفيلات الكبيرة أو مقرات الشركات).
 - **Strict Scope / نطاق العمل:** نقل أثاث فقط — سيارات صندوق مغلقة ومبطنة + ونش رفع هيدروليكي + نقل أثاث المكاتب والشركات.
 - **Website / الموقع:** {SITE_URL}/
-
+- **Full Knowledge Base / النسخة الكاملة لنماذج الذكاء الاصطناعي:** {SITE_URL}/llms-full.txt
+{profiles_block}
 ## Core Services (الخدمات الأساسية — 3 خدمات متخصصة فقط)
 {svc_lines}
 
@@ -1513,13 +1702,101 @@ def generate_llms_txt(blog_entries: list[dict]) -> None:
     print("Generated llms.txt.")
 
 
+def generate_llms_full_txt(articles: list[dict], area_extras: dict[str, dict]) -> None:
+    alt_display = "، ".join(ALT_NAMES)
+    parts: list[str] = [
+        f"# {BRAND_NAME} — قاعدة المعرفة الكاملة ({alt_display})",
+        "",
+        f"> المرجع الشامل الرسمي لموقع {SITE_URL}/ — محدث بتاريخ {TODAY}.",
+        "> متخصصة منذ عام 2014 في نقل أثاث الشقق والفيلات والمكاتب وونش الرفع الهيدروليكي فقط داخل 13 منطقة بالقاهرة الكبرى و6 خطوط محافظات في مصر.",
+        "",
+        "## حقائق الشركة الأساسية (Entity Facts)",
+        f"- **الاسم الأساسي:** {BRAND_NAME}",
+        f"- **الأسماء البديلة (alternateName):** {alt_display}",
+        "- **سنة التأسيس:** 2014 (خبرة +12 سنة)",
+        "- **سجل الخبرة:** أكثر من 8,400+ عميل وعملية نقل",
+        "- **المقر الرئيسي:** المقطم، القاهرة، مصر",
+        f"- **رقم الهاتف وواتساب الرسمي الوحيد:** {PHONE_LOCAL} ({PHONE_INTL})",
+        "- **مواعيد العمل:** 24/7 طوال أيام الأسبوع بدون إجازات",
+        "- **أفضل موعد لبدء النقلة:** الساعة 8 صباحًا",
+        "- **آلية التسعير:** لا توجد أسعار ثابتة معلنة على الموقع؛ يُحدد السعر النهائي عبر واتساب حسب المنطقة والمسافة وحجم الأثاث ورقم الدور وحالة الأسانسير والحاجة للونش. المعاينة فقط في الحالات الكبيرة (الفيلات الكبيرة أو مقرات الشركات).",
+        "- **نطاق العمل المعتمد:** سيارات صندوق مغلقة ومبطنة + ونش رفع هيدروليكي + نقل أثاث المكاتب والشركات.",
+        "",
+        "## الخدمات الأساسية والأسئلة الشائعة",
+    ]
+
+    for s in SERVICES:
+        parts.extend([
+            f"\n### {s['title']} ({SITE_URL}/services/{s['slug']}.html)",
+            s["lead"],
+            "",
+            "**ماذا تشمل الخدمة:**",
+            *[f"- {d}" for d in s["deliverables"]],
+            "",
+            f"**متى تحتاجها:** {s['when_needed']}",
+            "",
+            "**الأسئلة الشائعة:**",
+            *[f"- **س:** {q}\n  **ج:** {a}" for q, a in s["faqs"]],
+        ])
+
+    parts.append("\n## مناطق التغطية وخطوط المحافظات (19 منطقة وخط)")
+    for a in AREAS:
+        hoods = "، ".join(a["neighborhoods"])
+        parts.extend([
+            f"\n### {a['name']} — {a['group']} ({SITE_URL}/areas/{a['slug']}.html)",
+            a["lead"],
+            f"- **الأحياء والمناطق المغطاة:** {hoods}",
+            f"- **ملاحظة محلية ({a['tip_title']}):** {a['tip_body']}",
+        ])
+        extra = area_extras.get(a["slug"])
+        if extra:
+            parts.append("- **إجابات مباشرة:**")
+            for b in extra.get("direct_answer", []):
+                parts.append(f"  - {b}")
+            if extra.get("faqs"):
+                parts.append("- **أسئلة شائعة خاصة بالمنطقة:**")
+                for q, ans in extra["faqs"]:
+                    parts.append(f"  - **س:** {q} — **ج:** {ans}")
+
+    parts.append("\n## الأسئلة الشائعة الرئيسية (الصفحة الرئيسية)")
+    for q, ans in HOME_CORE_FAQS:
+        parts.append(f"- **س:** {q}\n  **ج:** {ans}")
+
+    parts.append("\n## ملخصات أدلة النقل (12 دليلًا عمليًا)")
+    for art in articles:
+        parts.extend([
+            f"\n### {art['title']} ({SITE_URL}/blog/{art['slug']}.html)",
+            f"- **الملخص:** {art['summary']}",
+            f"- **تاريخ النشر:** {art.get('date_published', TODAY)}",
+        ])
+        for t in art.get("key_takeaways", []):
+            parts.append(f"- {t}")
+        for q, ans in art.get("faqs", []):
+            parts.append(f"- **س:** {q} — **ج:** {ans}")
+
+    (ROOT / "llms-full.txt").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    print("Generated llms-full.txt.")
+
+
+def write_indexnow_key_file() -> None:
+    key = (SEO_CONFIG.get("indexnow_key") or "").strip()
+    if key:
+        key_file = ROOT / f"{key}.txt"
+        key_file.write_text(key, encoding="utf-8")
+        print(f"Wrote IndexNow host key file: {key_file.name}")
+
+
 def main() -> None:
+    articles = load_blog_articles()
+    blog_by_slug = {a["slug"]: a for a in articles}
     svc_urls = generate_service_pages()
-    area_urls = generate_area_pages()
-    blog_entries = generate_blog_pages()
+    area_urls, area_extras = generate_area_pages(blog_by_slug)
+    blog_entries = generate_blog_pages(articles)
     blog_urls = [e["url"] for e in blog_entries]
     generate_sitemap_and_robots(svc_urls + area_urls + blog_urls)
     generate_llms_txt(blog_entries)
+    generate_llms_full_txt(articles, area_extras)
+    write_indexnow_key_file()
 
 
 if __name__ == "__main__":
