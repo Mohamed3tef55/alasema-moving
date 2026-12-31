@@ -565,7 +565,7 @@ def render_header(active: str = "") -> str:
 
       <div class="header-actions">
         <a href="tel:{PHONE_INTL}" class="header-phone" data-call-link><span class="phone-ltr">{PHONE_LOCAL}</span></a>
-        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب تسعيرك</a>
+        <a href="../index.html#quick-quote" class="btn btn--gold btn--sm">اطلب خدمتك</a>
         <button type="button" class="menu-toggle" data-drawer-open aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
