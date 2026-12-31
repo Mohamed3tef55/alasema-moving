@@ -47,10 +47,18 @@
     });
   }
 
-  /* 2. Tabular Metric Counters (supports data-count-format="comma") */
+  /* 2. Tabular Metric Counters (smooth 0 → target with comma formatting) */
   function initMetricCounters() {
     const counters = document.querySelectorAll('[data-count-target]');
-    if (!counters.length || prefersReduced() || !('IntersectionObserver' in window)) return;
+    const banners = document.querySelectorAll('.stats-banner');
+    if (!counters.length) return;
+
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
+      banners.forEach(function (b) {
+        b.classList.add('is-inview');
+      });
+      return;
+    }
 
     const groups = new Map();
     counters.forEach(function (el) {
@@ -60,27 +68,39 @@
       groups.get(container).push(el);
     });
 
-    function animateCounter(el) {
+    function animateCounter(el, idx) {
       const target = parseInt(el.getAttribute('data-count-target'), 10);
       if (isNaN(target)) return;
       const prefix = el.getAttribute('data-count-prefix') || '';
       const suffix = el.getAttribute('data-count-suffix') || '';
       const useComma = el.getAttribute('data-count-format') === 'comma';
-      const start = performance.now();
-      const duration = 900;
+      const duration = 1800;
+      const delay = idx * 120;
+      const itemWrap = el.closest('.stats-banner__item');
 
-      function step(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const val = Math.round(eased * target);
-        const formatted = useComma ? val.toLocaleString('en-US') : String(val);
-        el.textContent = prefix + formatted + suffix;
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        }
+      function formatVal(v) {
+        return prefix + (useComma ? v.toLocaleString('en-US') : String(v)) + suffix;
       }
 
-      requestAnimationFrame(step);
+      el.textContent = formatVal(0);
+
+      window.setTimeout(function () {
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const val = progress >= 1 ? target : Math.round(eased * target);
+          el.textContent = formatVal(val);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else if (itemWrap) {
+            itemWrap.classList.add('is-counted');
+          }
+        }
+
+        requestAnimationFrame(step);
+      }, delay);
     }
 
     groups.forEach(function (groupEls, container) {
@@ -88,9 +108,12 @@
         function (entries) {
           if (!entries[0].isIntersecting) return;
           observer.disconnect();
-          groupEls.forEach(animateCounter);
+          container.classList.add('is-inview');
+          groupEls.forEach(function (el, idx) {
+            animateCounter(el, idx);
+          });
         },
-        { threshold: 0.25 }
+        { threshold: 0.15 }
       );
       observer.observe(container);
     });

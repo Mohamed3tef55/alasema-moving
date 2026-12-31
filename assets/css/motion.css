@@ -619,8 +619,8 @@ html[data-theme="dark"] .lift-platform {
   overflow: hidden;
   background-color: var(--dark-obsidian);
   color: var(--text-on-dark);
-  padding: clamp(3rem, 5.5vw, 4.5rem) 0 clamp(4.25rem, 6.5vw, 5.5rem);
-  margin-top: var(--space-8);
+  padding: clamp(2.4rem, 4.5vw, 3.6rem) 0 clamp(3.6rem, 5.5vw, 4.75rem);
+  margin-top: var(--space-5);
 }
 
 .stats-banner__bg {
@@ -730,9 +730,58 @@ html[data-theme="dark"] .lift-platform {
   z-index: 2;
 }
 
+/* Staggered Entrance & Counter Completion Pop */
+html.js-motion .stats-banner__pill,
+html.js-motion .stats-banner__item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 560ms var(--ease-out-expo), transform 560ms var(--ease-out-expo);
+}
+
+html.js-motion .stats-banner.is-inview .stats-banner__pill,
+html.js-motion .stats-banner.is-inview .stats-banner__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(2) { transition-delay: 50ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(3) { transition-delay: 100ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(4) { transition-delay: 150ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__pill:nth-child(5) { transition-delay: 200ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(1) { transition-delay: 80ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(2) { transition-delay: 160ms; }
+html.js-motion .stats-banner.is-inview .stats-banner__item:nth-child(3) { transition-delay: 240ms; }
+
+.stats-banner__plus {
+  display: inline-block;
+  transform-origin: center;
+}
+
+.stats-banner__item.is-counted .stats-banner__plus {
+  animation: statsPlusPop 380ms var(--ease-out-expo);
+}
+
+@keyframes statsPlusPop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.24); }
+  100% { transform: scale(1); }
+}
+
 @media (max-width: 640px) {
   .stats-banner__grid {
     grid-template-columns: 1fr;
     gap: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion .stats-banner__pill,
+  html.js-motion .stats-banner__item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .stats-banner__item.is-counted .stats-banner__plus {
+    animation: none !important;
   }
 }
